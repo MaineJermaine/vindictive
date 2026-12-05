@@ -291,6 +291,27 @@ button:focus-visible, input:focus-visible{outline:3px solid var(--gold); outline
 .shop{position:absolute; left:0; top:0; z-index:985; width:300px; max-width:calc(100% - 12px); max-height:calc(100% - 12px); display:flex; flex-direction:column; box-sizing:border-box;
   background:#fff; color:var(--ink); border-radius:18px; border-top:6px solid #8b5cf6; box-shadow:0 5px 0 rgba(6,26,50,.35), 0 14px 28px rgba(0,0,0,.28)}
 .shop[hidden]{display:none}
+.ghostfly{position:absolute; left:0; top:0; z-index:965; pointer-events:none; display:flex; flex-direction:column; align-items:center; will-change:transform}
+.gf-body{position:relative; animation:gbob .55s ease-in-out infinite alternate}
+.gf-ghost{display:block; font-size:46px; line-height:1; filter:drop-shadow(0 0 10px rgba(200,180,255,.9)) drop-shadow(0 5px 6px rgba(0,0,0,.35))}
+.gf-item{position:absolute; right:-16px; top:-8px; font-size:24px; filter:drop-shadow(0 2px 3px rgba(0,0,0,.4))}
+.ghostfly.arrived .gf-item{animation:gdrop .5s ease-in forwards}
+.gf-tag{margin-top:3px; background:#8b5cf6; color:#fff; font:900 .8rem/1 var(--f-body); padding:4px 9px; border-radius:99px; white-space:nowrap; box-shadow:0 2px 0 #5b34c2, 0 4px 10px rgba(0,0,0,.25); max-width:130px; overflow:hidden; text-overflow:ellipsis}
+@keyframes gbob{to{translate:0 -7px}}
+@keyframes gdrop{to{translate:-10px 40px; scale:.6; opacity:0}}
+.gnotes{position:absolute; left:50%; top:10px; transform:translateX(-50%); z-index:975; display:grid; gap:6px; justify-items:center; pointer-events:none; width:min(460px, calc(100% - 16px))}
+.gnote{display:flex; align-items:center; gap:10px; background:#fff; color:var(--ink); border-radius:16px; padding:9px 14px 9px 10px; border-left:6px solid #8b5cf6;
+  box-shadow:0 5px 0 rgba(6,26,50,.3), 0 12px 24px rgba(0,0,0,.25); font:800 1rem/1.25 var(--f-body); animation:gnIn .45s cubic-bezier(.2,1.5,.4,1); transition:opacity .35s, translate .35s}
+.gnote.good{border-left-color:var(--go)}
+.gnote.bad{border-left-color:var(--stop)}
+.gnote.out{opacity:0; translate:0 -10px}
+.gn-ic{font-size:1.6rem; line-height:1}
+.gnote b{color:#5b34c2}
+.gnote.good b{color:var(--go-d)}
+.gnote.bad b{color:var(--stop-d)}
+@keyframes gnIn{from{opacity:0; scale:.7; translate:0 -12px}}
+.stage.tiny .gnote{font-size:.85rem}
+.stage.tiny .gf-ghost{font-size:34px}
 .shop-head{display:flex; align-items:center; gap:8px; padding:9px 10px 7px 14px; font:1.05rem/1 var(--f-display)}
 .shop-km{margin-left:auto; font:900 .78rem/1 var(--f-body); color:#5b34c2; background:#efe9ff; padding:5px 8px; border-radius:99px}
 .shop-x{border:0; background:#e9eef9; color:var(--ink); width:26px; height:26px; border-radius:8px; font:900 1rem/1 var(--f-body); cursor:pointer}
@@ -760,7 +781,7 @@ let isHost = false, solo = false, inTable = false;
 let room = null, roomReady = false, roomWhy = '', hookedRoom = null, tableRoom = null, myPeer = null, hostPeer = null, lastG = null, tableCode = '';
 let G = null, seatEls = [];
 const cardEls = new Map();
-let shopOpen = false, shopEvt = false, buyK = -1, buyT = -1, ghostPending = [];
+let shopOpen = false, shopEvt = false, buyK = -1, buyT = -1, ghostPending = [], shownBy = {};
 let sel = -1, mode = '', charmVictim = -1, myPicks = [], myAb = null, pickKey = '', myBet = -1, myVote = -1;
 let lastBatch = 0, holdUntil = 0, disp = [], lastRole = -2;
 let feed = [], feedVer = 0, panelKey = '';
@@ -844,7 +865,7 @@ function updateSeatsInfo() {
     else if (p.al) {
       const me = meP();
       if (me && !me.al && me.wt === i) chips.push('<span class="chipst reveal">Watching</span>');
-      if (me && (me.sees & (1 << i))) chips.push('<span class="chipst reveal">Shown to you</span>');
+      if (me && (me.sees & (1 << i))) chips.push(`<span class="chipst reveal">${shownBy[i] != null ? 'Shown by ' + esc(nameOf(shownBy[i])) : 'Shown to you'}</span>`);
       if (p.shown) chips.push('<span class="chipst reveal">Revealed</span>');
       if (p.vu) chips.push(`<span class="chipst spirit">Vanished ${p.vu}</span>`);
       if (p.boost) chips.push(`<span class="chipst boost">×2 dmg ${p.boost}</span>`);
@@ -1183,6 +1204,44 @@ function fxRing(x, y, col, R, life = 500, width = 4, delay = 0) {
     ctx.globalAlpha = 1 - k; ctx.strokeStyle = col; ctx.lineWidth = width * (1 - k) + 1; ctx.shadowColor = col; ctx.shadowBlur = 14;
     ctx.beginPath(); ctx.arc(x, y, R * (0.15 + 0.85 * easeOut(k)), 0, 7); ctx.stroke();
   }, delay);
+}
+/* ---------- Ghost visits: a named ghost flies from its seat to the player it's helping or trolling ---------- */
+const GHOST_FLY_MS = 950;
+function ghostFly(from, to, item, onArrive) {
+  const A = from >= 0 && seatEls[from] ? platePt(from) : { x: (G ? G.W : 800) / 2, y: -40 };
+  const B = to >= 0 && seatEls[to] ? handPt(to) : { x: (G ? G.W : 800) / 2, y: G ? G.panelY : 300 };
+  const el = document.createElement('div');
+  el.className = 'ghostfly';
+  el.innerHTML = `<div class="gf-body"><span class="gf-ghost">👻</span>${item ? `<span class="gf-item">${item}</span>` : ''}</div><div class="gf-tag"></div>`;
+  el.querySelector('.gf-tag').textContent = from >= 0 ? nameOf(from) : 'A ghost';
+  stage.appendChild(el);
+  const w = el.offsetWidth, h = el.offsetHeight, at = (p, dy) => `translate(${p.x - w / 2}px,${p.y - h / 2 + dy}px)`;
+  el.style.transform = at(A, -10) + ' scale(.5)'; el.style.opacity = '0';
+  void el.offsetWidth;
+  el.style.transition = `transform ${GHOST_FLY_MS}ms cubic-bezier(.35,.1,.25,1), opacity .3s`;
+  el.style.transform = at(B, -(G ? G.ch * 0.55 : 50)) + ' scale(1)'; el.style.opacity = '1';
+  setTimeout(() => {
+    el.classList.add('arrived');
+    if (onArrive) { try { onArrive(); } catch (e) {} }
+    setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 400); }, 900);
+  }, GHOST_FLY_MS);
+}
+/* A big note for the player a ghost just did something to, so nobody has to read the log mid-fight. */
+const notesEl = document.createElement('div'); notesEl.className = 'gnotes'; stage.appendChild(notesEl);
+function ghostNote(html, tone = '') {
+  const n = document.createElement('div');
+  n.className = 'gnote ' + tone;
+  n.innerHTML = `<span class="gn-ic">👻</span><span class="gn-tx">${html}</span>`;
+  notesEl.appendChild(n);
+  while (notesEl.children.length > 3) notesEl.firstChild.remove();
+  placeNotes();
+  setTimeout(() => { n.classList.add('out'); setTimeout(() => n.remove(), 350); }, 4200);
+}
+function placeNotes() {
+  if (!notesEl.children.length) return;
+  const pr = panel.getBoundingClientRect(), sr = stage.getBoundingClientRect(), hidden = panel.classList.contains('hidden');
+  const y = hidden || !pr.height ? 10 : Math.max(8, pr.top - sr.top - notesEl.offsetHeight - 10);
+  notesEl.style.top = y + 'px';
 }
 function fxText(x, y, txt, col, size = 20, life = 1100, delay = 0) {
   y = Math.max(y, 40 + size * 0.6); x = clamp(x, 60, Math.max(60, FX.w - 60));
@@ -1592,8 +1651,21 @@ function playEv(e) {
     case 'bn': (e.d || []).forEach(([t, dmg, hp, sh]) => { const B = handPt(t), P = platePt(t); fxFlames(B, COLORS[ORANGE].hex, Math.min(5, dmg), 500); fxText(P.x, P.y - 24, '-' + dmg, '#ffb27a', 18 + Math.min(dmg, 15) * 0.6); setDisp(t, hp, sh); flinch(t); }); sfx('fire', 1); pushFeed(`Burns hit ${(e.d || []).map(d => `<b>${N(d[0])}</b> <span class="dmg">-${d[1]}</span>`).join(', ')}`); break;
     case 'w': fxHowl(handPt(e.s), V.seats.map((_, i) => i).filter(i => i !== e.s).map(handPt)); sfx('howl'); say(e.s, 'AWOOOO!'); pushFeed(`<b>${N(e.s)}</b> howled. Everyone else's cards got shuffled!`); break;
     case 'pi': fxCoin(handPt(e.t), handPt(e.s)); sfx('coin'); pushFeed(`<b>${N(e.s)}</b> stole a card from <b>${N(e.t)}</b>`); break;
-    case 'sr': { const B = handPt(e.t); fxRing(B.x, B.y, '#7fb2ff', 90, 700, 6); fxText(B.x, B.y - 40, 'REVEALED!', '#cfe0ff', 24); sfx('mirror'); pushFeed(`<b>${N(e.s)}</b> revealed <b>${N(e.t)}</b>'s cards to everyone`); break; }
-    case 'gs': fxSmoke(handPt(e.t)); sfx('vanish'); pushFeed(`<b>${N(e.s)}</b> hid <b>${N(e.t)}</b> from every attack for a round`); break;
+    case 'sr': {
+      const B = handPt(e.t); fxRing(B.x, B.y, '#7fb2ff', 90, 700, 6); fxText(B.x, B.y - 40, `REVEALED BY ${nameOf(e.s).toUpperCase()}`, '#cfe0ff', 22, 1600); sfx('mirror');
+      pushFeed(`<b>${N(e.s)}</b> revealed <b>${N(e.t)}</b>'s cards to everyone`);
+      if (e.t === mySeat) ghostNote(`<b>${N(e.s)}</b> revealed <b>your</b> cards to everyone this clash!`, 'bad');
+      else ghostNote(`<b>${N(e.s)}</b> revealed <b>${N(e.t)}</b>'s cards to everyone!`);
+      break;
+    }
+    case 'gs': {
+      const go = () => { fxSmoke(handPt(e.t)); sfx('vanish'); fxText(handPt(e.t).x, handPt(e.t).y - 40, 'VANISHED', '#e2e8f5', 24, 1500); };
+      if (V.pl[e.s] && !V.pl[e.s].al) ghostFly(e.s, e.t, '💨', go); else go();
+      pushFeed(`<b>${N(e.s)}</b> hid <b>${N(e.t)}</b> from every attack for a round`);
+      if (e.t === mySeat) ghostNote(`<b>${N(e.s)}</b> made you <b>vanish</b>: nothing can hit you for ${CLASHES} clashes!`, 'good');
+      else if (e.s === mySeat) ghostNote(`You made <b>${N(e.t)}</b> vanish for ${CLASHES} clashes.`);
+      break;
+    }
     case 'bt': {
       const P0 = platePt(e.s);
       if (e.ok) { fxText(P0.x, P0.y - 26, 'CALLED IT!', '#ffe27a', 22); fxPrism(handPt(e.s), 20, 3); sfx('win'); pushFeed(`<b>${N(e.s)}</b> called it! Back in round ${e.r}`); }
@@ -1621,21 +1693,68 @@ function playEv(e) {
       pushFeed(`<b>${(e.t || []).map(N).join(', ')}</b>: 100 HP, 10 shiny cards, 5 anomaly meters half full.`);
       break;
     }
-    case 'gf': { const B = handPt(e.t); fxPrism(B, 26, 4); fxText(B.x, B.y - 34, '✦ GIFT', '#ffe27a', 22); sfx('coin'); pushFeed(`👻 <b>${N(e.s)}</b> gifted <b>${N(e.t)}</b> a shiny card`); break; }
+    case 'gf':
+      ghostFly(e.s, e.t, '🎴', () => { const B = handPt(e.t); fxPrism(B, 30, 4); fxText(B.x, B.y - 34, '✦ GIFT', '#ffe27a', 24); sfx('coin'); });
+      pushFeed(`👻 <b>${N(e.s)}</b> gifted <b>${N(e.t)}</b> a shiny card`);
+      if (e.t === mySeat) ghostNote(`<b>${N(e.s)}</b> gave you a <b>shiny card</b>!`, 'good');
+      else if (e.s === mySeat) ghostNote(`You gave <b>${N(e.t)}</b> a shiny card.`);
+      break;
     case 'wr':
-      if (e.to === mySeat) { const B = handPt(e.t); fxRing(B.x, B.y, '#b9a4ff', 90, 700, 6); fxText(B.x, B.y - 40, 'SHOWN TO YOU', '#e2d8ff', 22); sfx('mirror'); pushFeed(`👻 <b>${N(e.s)}</b> showed you <b>${N(e.t)}</b>'s cards`); }
-      else if (e.s === mySeat) pushFeed(`👻 You showed <b>${N(e.to)}</b> <b>${N(e.t)}</b>'s cards`);
-      else pushFeed(`👻 <b>${N(e.s)}</b> whispered a secret to <b>${N(e.to)}</b>`);
+      if (e.to === mySeat) {
+        shownBy[e.t] = e.s;
+        ghostFly(e.s, e.t, '👁️', () => { const B = handPt(e.t); fxRing(B.x, B.y, '#b9a4ff', 100, 800, 7); fxText(B.x, B.y - 44, `SHOWN BY ${nameOf(e.s).toUpperCase()}`, '#e2d8ff', 22, 2200); sfx('mirror'); });
+        pushFeed(`👻 <b>${N(e.s)}</b> showed you <b>${N(e.t)}</b>'s cards`);
+        ghostNote(`<b>${N(e.s)}</b> is showing you <b>${N(e.t)}</b>'s cards for this clash!`, 'good');
+      } else if (e.s === mySeat) {
+        ghostFly(e.s, e.to, '👁️');
+        pushFeed(`👻 You showed <b>${N(e.to)}</b> <b>${N(e.t)}</b>'s cards`);
+        ghostNote(`<b>${N(e.to)}</b> can see <b>${N(e.t)}</b>'s cards this clash.`);
+      } else {
+        ghostFly(e.s, e.to, '🤫');
+        pushFeed(`👻 <b>${N(e.s)}</b> whispered a secret to <b>${N(e.to)}</b>`);
+      }
       break;
     case 'kp': playShop(e); break;
     case 'ko': (e.t || []).forEach(t => { fxKO(handPt(t)); say(t, t === mySeat ? "I'm out!" : 'Noooo!'); setMood(t, 'frown'); pushFeed(`<b>${N(t)}</b> ${t === mySeat ? 'are' : 'is'} out!`); }); break;
   }
 }
 const BOO = ['AAAH!', 'Eek!', "Who's there?!", 'Not funny!', 'G-g-ghost!', 'I felt that...'];
+/* What a shop item says to the player it hit: [note for them, tone]. */
+function shopNoteFor(e) {
+  const g = `<b>${N(e.s)}</b>`, amt = e.d && e.d[0] ? e.d[0][1] : 25, other = e.to != null ? `<b>${N(e.to === mySeat ? e.t : e.to)}</b>` : '';
+  switch (e.a) {
+    case K_HEAL: return [`${g} gave you a <b>Heal Potion</b>: +${amt} HP!`, 'good'];
+    case K_SHIELD: return [`${g} gave you a <b>Shield Bubble</b>: +15 shield!`, 'good'];
+    case K_RAGE: return [`${g} gave you <b>Rage Juice</b>: double damage for 2 clashes!`, 'good'];
+    case K_CLEANSE: return [`${g} <b>cleansed</b> you: burns, curse, blind and stun are gone!`, 'good'];
+    case K_LUCKY: return [`${g} gave you a <b>Lucky Draw</b>: 2 shiny cards!`, 'good'];
+    case K_SWAP: return [`${g} <b>swapped your hand</b> with ${other}'s!`, 'bad'];
+    case K_REROLL: return [`${g} <b>re-rolled your role</b>! Check your new one.`, 'bad'];
+    case K_STUN: return [`${g} hit you with a <b>Stun Bolt</b>: you skip your next pick!`, 'bad'];
+    case K_FOG: return [`${g} <b>fogged</b> you: you pick blind next clash!`, 'bad'];
+    case K_BUTTER: return [`${g} gave you <b>Butterfingers</b>: you dropped ${(e.x || []).length} card${(e.x || []).length === 1 ? '' : 's'}!`, 'bad'];
+    case K_BOO: return [`${g} says <b>BOO!</b>`, 'bad'];
+  }
+  return null;
+}
 function playShop(e) {
   const it = SHOP[e.a]; if (!it) return;
   const who = `👻 <b>${N(e.s)}</b>`, has = e.t != null, tn = has ? `<b>${N(e.t)}</b>` : '';
   const B = has ? handPt(e.t) : null, P = has ? platePt(e.t) : null;
+  // Notes: the player it hit (both players for a swap), the ghost who bought it, and everyone for events and comebacks.
+  if (e.im) {
+    if (e.t === mySeat) ghostNote(`<b>${N(e.s)}</b> tried ${esc(it.name)} on you, but Golems are immune!`, 'good');
+    else if (e.s === mySeat) ghostNote(`${N(e.t)} is a Golem: ${esc(it.name)} had no effect. You kept your karma.`);
+  } else if (has && (e.t === mySeat || e.to === mySeat)) { const n = shopNoteFor(e); if (n) ghostNote(n[0], n[1]); }
+  else if (e.s === mySeat && has) ghostNote(`You used <b>${esc(it.name)}</b> on ${tn}${e.to != null ? ` and <b>${N(e.to)}</b>` : ''}.`);
+  else if (e.a === K_EVENT) ghostNote(`<b>${N(e.s)}</b> bought ${e.e != null && EVENTS[e.e] ? `<b>${esc(EVENTS[e.e].name)}</b>` : 'a random event'}. It hits after this clash!`);
+  else if (e.a === K_WIND) ghostNote(`<b>${N(e.s)}</b> spent 250 karma and <b>came back to life</b>!`, e.s === mySeat ? 'good' : '');
+  // The ghost flies over first; the effect lands when it arrives.
+  if (has) { const e2 = { ...e }; ghostFly(e.s, e.t, it.icon, () => shopFx(e2, it, who, tn, handPt(e.t), platePt(e.t))); if (e.to != null) ghostFly(e.s, e.to, it.icon); }
+  else if (e.a === K_EVENT) ghostFly(e.s, -1, it.icon, () => shopFx(e, it, who, tn, B, P));
+  else shopFx(e, it, who, tn, B, P);
+}
+function shopFx(e, it, who, tn, B, P) {
   if (e.im) { fxText(P.x, P.y - 24, 'IMMUNE', '#d7c4ff', 22); pushFeed(`${who} tried ${it.name} on ${tn} <span class="tag2">no effect</span>`); return; }
   switch (e.a) {
     case K_HEAL: (e.d || []).forEach(([t, amt, hp, sh]) => { fxHeal(handPt(t), amt, platePt(t)); setDisp(t, hp, sh); }); sfx('heal'); pushFeed(`${who} gave ${tn} a Heal Potion <span class="heal">+${e.d && e.d[0] ? e.d[0][1] : 25}</span>`); break;
@@ -1693,12 +1812,12 @@ function onState(s) {
   if (newGame) {
     cardEls.forEach(el => el.remove()); cardEls.clear();
     sel = -1; mode = ''; myPicks = []; myAb = null; charmVictim = -1; actQ = []; myBet = -1; myVote = -1; holdUntil = 0; disp = []; lastRole = -2;
-    shopOpen = false; shopEvt = false; buyK = -1; buyT = -1; ghostPending = [];
+    shopOpen = false; shopEvt = false; buyK = -1; buyT = -1; ghostPending = []; shownBy = {};
     feed = []; feedVer++; lastBatch = s.cx ? s.cx.i : 0; clearTimeout(overTimer); resetMarks();
     seatEls.forEach(se => { se.k = {}; se.ams.forEach(am => { am._f = null; }); });
   }
   const pk = `${s.id}:${s.r}:${s.cl}`;
-  if (s.ph === 'pick' && pk !== pickKey) { pickKey = pk; sel = -1; if (!['gift', 'whisper', 'buy', 'buy2'].includes(mode)) mode = ''; myPicks = []; myAb = null; charmVictim = -1; tipCid = -1; ghostPending = []; }
+  if (s.ph === 'pick' && pk !== pickKey) { pickKey = pk; sel = -1; if (!['gift', 'whisper', 'buy', 'buy2'].includes(mode)) mode = ''; myPicks = []; myAb = null; charmVictim = -1; tipCid = -1; ghostPending = []; shownBy = {}; }
   // A ghost can swap or knock cards out of your hand mid-pick: forget picks for cards you no longer hold.
   if (mySeat >= 0 && s.h[mySeat]) { const hand = s.h[mySeat]; myPicks = myPicks.filter(x => hand.includes(x.cid)); if (sel >= 0 && !hand.includes(sel)) sel = -1; }
   let batch = null;
@@ -2050,7 +2169,7 @@ document.addEventListener('keydown', e => {
 });
 setInterval(() => {
   if (!V || V.ph === 'lobby' || !inTable) { if (!tipEl.hidden) tipEl.hidden = true; if (!shopEl.hidden) shopEl.hidden = true; return; }
-  updateSeatsInfo(); renderAct(); renderPanel(); renderTip(); renderShop();
+  updateSeatsInfo(); renderAct(); renderPanel(); renderTip(); renderShop(); placeNotes();
 }, 200);
 
 /* ============================================================
