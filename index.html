@@ -89,6 +89,7 @@ button:focus-visible, input:focus-visible{outline:3px solid var(--gold); outline
 
 /* ---------- Cards ---------- */
 .card{
+  user-select:none; -webkit-user-select:none; touch-action:none;
   position:absolute; left:0; top:0; width:var(--cw); height:calc(var(--cw) * 1.4);
   font-size:calc(var(--cw) / 7); transform-origin:50% 50%;
   transition:transform .55s cubic-bezier(.22,1,.36,1), opacity .35s, filter .2s;
@@ -446,6 +447,11 @@ button:focus-visible, input:focus-visible{outline:3px solid var(--gold); outline
 .cfg-tog.on{background:var(--go)}
 .cfg-tog.on i{left:25px}
 .chip.chaos{background:#efe9ff; color:#5b34c2}
+.sel-all{position:absolute; left:0; top:0; z-index:330; border:0; cursor:pointer; padding:6px 12px; border-radius:99px; white-space:nowrap;
+  background:rgba(11,36,69,.72); color:#fff; font:900 .78rem/1 var(--f-body); box-shadow:0 3px 0 rgba(0,0,0,.25); backdrop-filter:blur(3px)}
+.sel-all:hover{background:rgba(11,36,69,.9)}
+.sel-all[hidden]{display:none}
+.sel-all[data-key]::after{display:none}
 .shop-tip{font-size:.68rem; font-weight:800; color:var(--ink-soft); padding:0 14px 4px}
 .si-key{flex:none; font:900 .7rem/1 var(--f-body); color:#5b34c2; background:#efe9ff; border:1px solid #cdbdfb; border-bottom-width:2px; border-radius:6px; padding:3px 6px}
 .shop-menu{position:absolute; left:0; top:0; z-index:990; min-width:180px; background:#fff; color:var(--ink); border-radius:14px; padding:6px; display:grid; gap:4px; box-shadow:0 5px 0 rgba(6,26,50,.3), 0 12px 24px rgba(0,0,0,.3)}
@@ -577,7 +583,7 @@ button:focus-visible, input:focus-visible{outline:3px solid var(--gold); outline
     <p class="note" style="margin-bottom:16px">Be the last player standing. The numbers below are the defaults: the host can change them under <b>Game settings</b> when setting up a table.</p>
     <p class="section-label">Clash turns</p>
     <p class="rules-p">Everyone picks one card and a target (plus any shiny extras) at the same time, in secret, within 8 seconds. Then every card fires at once. That's one clash. After each clash you draw 1 card (up to 7). A round is 5 clashes. At the start of each round, roles reshuffle, hands refill to 5, and a random event hits the table.</p>
-    <p class="rules-p"><b>Quick controls:</b> click several shiny cards (or a second card with double throws), then tap a player to throw them all. Press <b>A</b> to select every card you can throw, <b>G</b> and <b>H</b> for your role abilities, and <b>Esc</b> to cancel. <b>Any button can have a hotkey:</b> right-click it (or long-press it) and choose <b>Set a hotkey</b>. A, G and H can be changed the same way. In the ghost shop, the same menu also lets you keep buying an item.</p>
+    <p class="rules-p"><b>Quick controls:</b> click several shiny cards (or a second card with double throws), drag across them while holding the mouse button, or hover a card and press <b>Space</b>, then tap a player to throw them all. Press <b>A</b> to select every card you can throw, <b>G</b> and <b>H</b> for your role abilities, and <b>Esc</b> to cancel. <b>Any button can have a hotkey:</b> right-click it (or long-press it) and choose <b>Set a hotkey</b>. A, G and H can be changed the same way. In the ghost shop, the same menu also lets you keep buying an item.</p>
     <p class="section-label">Secret roles</p>
     <ul class="rule-list" id="rulesRoles"></ul>
     <p class="section-label">Cards (numbered 1 to 5)</p>
@@ -925,6 +931,23 @@ const nameOf = i => (i === mySeat ? 'You' : (V.seats[i] ? V.seats[i].nm : 'Someo
 const aliveIdx = () => (V.pl || []).map((p, i) => (p.al ? i : -1)).filter(i => i >= 0);
 const aliveCount = () => aliveIdx().filter(i => !(V.seats[i] && V.seats[i].boss)).length;
 const isBossSeat = i => !!(V && V.seats[i] && V.seats[i].boss);
+/* "Select all cards" button above your hand, showing its hotkey (A unless you changed it). */
+const selAllEl = document.createElement('button');
+selAllEl.type = 'button'; selAllEl.className = 'sel-all'; selAllEl.dataset.hk = 'selall'; selAllEl.hidden = true;
+selAllEl.addEventListener('click', () => selectAll());
+stage.appendChild(selAllEl);
+function placeSelAll() {
+  const p = meP(), se = mySeat >= 0 ? seatEls[mySeat] : null, g = mySeat >= 0 && G ? seatGeom(mySeat) : null;
+  const can = !!V && !!p && p.al && !p.sk && V.ph === 'pick' && seated() && !myBlind() && !!se && !!se.hc && !!g
+    && (V.h[mySeat] || []).some(id => !myPicks.some(x => x.cid === id) && kinfo(kindOfId(id)).ty !== GEM);
+  if (!can) { if (!selAllEl.hidden) selAllEl.hidden = true; return; }
+  const k = (typeof keyOf === 'function' ? keyOf('selall') : '').toUpperCase();
+  const txt = (sel >= 0 && selList().length > 1 ? 'Unselect all' : 'Select all cards') + (k ? ` (${k})` : '');
+  if (selAllEl.textContent !== txt) selAllEl.textContent = txt;
+  selAllEl.hidden = false;
+  const w = selAllEl.offsetWidth, h = selAllEl.offsetHeight, top = se.hc.y - G.ch * g.s / 2;
+  selAllEl.style.transform = `translate(${clamp(se.hc.x - w / 2, 6, G.W - w - 6)}px,${Math.max(6, top - h - 26)}px)`;
+}
 const normalsMax = () => (cc('double') ? 2 : 1);
 const kindOfId = id => kindOf(V.sd, id);
 const myBlind = () => { const p = meP(); return !!p && !!p.bl && V.ph === 'pick'; };
@@ -1146,6 +1169,7 @@ function layout() {
     });
   });
   stage.classList.toggle('stunned', !!p && p.sk && V.ph === 'pick');
+  placeSelAll();
   layoutAct();
   panel.style.top = G.panelY + 'px'; panel.style.setProperty('--pw', G.panelW + 'px');
   banner.style.top = G.panelY + 'px';
@@ -1222,7 +1246,12 @@ function makeCard(id) {
   const sh = isShiny(V.sd, id);
   el.className = 'card down' + (sh ? ' shiny' : '');
   el.innerHTML = `<div class="lift"><div class="inner">${frontHTML(kindOfId(id), sh)}<div class="face back"><div class="back-mark"></div></div></div></div>`;
-  el.addEventListener('click', () => onCardClick(id));
+  el._cid = id;
+  // Selecting is handled on press (so you can drag across cards); the click that follows is skipped.
+  el.addEventListener('click', () => { if (dragSkipClick === id) { dragSkipClick = -1; return; } onCardClick(id); });
+  el.addEventListener('pointerdown', e => startCardDrag(e, id));
+  el.addEventListener('pointerenter', () => { hoverCid = id; });
+  el.addEventListener('pointerleave', () => { if (hoverCid === id) hoverCid = -1; });
   stage.appendChild(el);
   return el;
 }
@@ -2388,6 +2417,33 @@ function selectAll() {
   sfx('click'); refreshUI();
 }
 /* (hotkey() lives with the hotkey system above) */
+/* Drag to select: press on a card and slide across others. Starting on an unselected card adds, on a selected one removes. */
+let cardDrag = null, dragSkipClick = -1, hoverCid = -1;
+function startCardDrag(e, id) {
+  dragSkipClick = -1;
+  if (e.button !== 0 || !V) return;
+  const p = meP();
+  if (!p || !p.al || V.ph !== 'pick' || p.sk || !V.h[mySeat] || !V.h[mySeat].includes(id)) return;
+  onCardClick(id); dragSkipClick = id;
+  cardDrag = { adding: selList().includes(id), seen: new Set([id]) };
+}
+function dragVisit(id, adding) {
+  if (!V.h[mySeat] || !V.h[mySeat].includes(id) || myPicks.some(x => x.cid === id) || kinfo(kindOfId(id)).ty === GEM) return;
+  const on = selList().includes(id);
+  if (adding && !on) { if (sel < 0) { sel = id; selMore = []; } else if (canJoin(id)) selMore.push(id); else return; }
+  else if (!adding && on) { if (id === sel) { sel = selMore.length ? selMore[0] : -1; selMore = selMore.slice(1); } else selMore = selMore.filter(x => x !== id); }
+  else return;
+  sfx('click'); refreshUI();
+}
+document.addEventListener('pointermove', e => {
+  if (!cardDrag) return;
+  if (!(e.buttons & 1)) { cardDrag = null; return; }
+  const hit = document.elementFromPoint(e.clientX, e.clientY), c = hit && hit.closest('.card');
+  if (!c || c._cid == null || cardDrag.seen.has(c._cid)) return;
+  cardDrag.seen.add(c._cid); dragVisit(c._cid, cardDrag.adding);
+});
+document.addEventListener('pointerup', () => { cardDrag = null; });
+document.addEventListener('pointercancel', () => { cardDrag = null; });
 function lockMany(ids, tgt) { ids.forEach(id => lockPick(id, tgt, true)); sel = -1; selMore = []; sfx('lock'); refreshUI(); }
 function lockPick(cid, tgt, quiet) {
   if (myBlind()) { myPicks.forEach(x => sendAct(['u', x.cid])); myPicks = []; }
@@ -2408,7 +2464,7 @@ function onCardClick(id) {
   if (V.ph !== 'pick' || p.sk) { tipCid = tipCid === id ? -1 : id; sfx('click'); renderTip(); return; }
   mode = ''; charmVictim = -1;
   if (myPicks.some(x => x.cid === id)) { myPicks = myPicks.filter(x => x.cid !== id); sel = -1; tipCid = -1; sendAct(['u', id]); sfx('click'); refreshUI(); return; }
-  if (!myBlind() && kinfo(kindOfId(id)).ty === GEM) { tipCid = id; lockPick(id, mySeat); return; }
+  if (!myBlind() && kinfo(kindOfId(id)).ty === GEM) { tipCid = id; lockPick(id, mySeat, true); sfx('lock'); refreshUI(); return; }   // a Mirror locks on you and keeps the rest of your selection
   tipCid = -1;
   // Click more cards to throw them together (shiny extras, or a second card with double throws); click one again to drop it.
   if (selList().includes(id)) { if (id === sel) { sel = selMore.length ? selMore[0] : -1; selMore = selMore.slice(1); } else selMore = selMore.filter(x => x !== id); }
@@ -2468,6 +2524,11 @@ document.addEventListener('keydown', e => {
   }
   // Hotkeys (A selects all cards, G and H use role abilities, plus any the player set)
   const typing = e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.isContentEditable);
+  // Space selects the card under the mouse
+  if (e.key === ' ' && !typing && hoverCid >= 0 && V && V.h[mySeat] && V.h[mySeat].includes(hoverCid)) {
+    const p = meP();
+    if (p && p.al && V.ph === 'pick') { e.preventDefault(); if (!e.repeat) onCardClick(hoverCid); return; }
+  }
   if (!typing && !e.ctrlKey && !e.metaKey && !e.altKey && !e.repeat && hotkey(e.key.toLowerCase())) { e.preventDefault(); return; }
   if (e.key !== 'Escape') return;
   if ($('#rules').classList.contains('open')) { $('#rules').classList.remove('open'); return; }
@@ -2475,7 +2536,7 @@ document.addEventListener('keydown', e => {
 });
 setInterval(() => {
   if (!V || V.ph === 'lobby' || !inTable) { if (!tipEl.hidden) tipEl.hidden = true; if (!shopEl.hidden) shopEl.hidden = true; return; }
-  updateSeatsInfo(); renderAct(); renderPanel(); renderTip(); renderShop(); placeNotes();
+  updateSeatsInfo(); renderAct(); renderPanel(); renderTip(); renderShop(); placeNotes(); placeSelAll();
 }, 200);
 
 /* ============================================================
