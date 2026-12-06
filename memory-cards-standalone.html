@@ -445,6 +445,26 @@ button:focus-visible, input:focus-visible{outline:3px solid var(--gold); outline
 .cfg-tog i{position:absolute; left:3px; top:3px; width:24px; height:24px; border-radius:50%; background:#fff; box-shadow:0 2px 4px rgba(0,0,0,.25); transition:left .2s}
 .cfg-tog.on{background:var(--go)}
 .cfg-tog.on i{left:25px}
+.chip.chaos{background:#efe9ff; color:#5b34c2}
+.shop-tip{font-size:.68rem; font-weight:800; color:var(--ink-soft); padding:0 14px 4px}
+.si-key{flex:none; font:900 .7rem/1 var(--f-body); color:#5b34c2; background:#efe9ff; border:1px solid #cdbdfb; border-bottom-width:2px; border-radius:6px; padding:3px 6px}
+.shop-menu{position:absolute; left:0; top:0; z-index:990; min-width:180px; background:#fff; color:var(--ink); border-radius:14px; padding:6px; display:grid; gap:4px; box-shadow:0 5px 0 rgba(6,26,50,.3), 0 12px 24px rgba(0,0,0,.3)}
+.shop-menu[hidden]{display:none}
+.sm-title{font:900 .78rem/1.2 var(--f-body); color:var(--ink-soft); padding:4px 8px 2px}
+.shop-menu button{border:0; background:#f3f6fc; border-radius:10px; padding:9px 10px; text-align:left; font:800 .85rem/1.1 var(--f-body); color:var(--ink); cursor:pointer}
+.shop-menu button:hover:not(:disabled){background:#efe9ff}
+.shop-menu button:disabled{opacity:.45; cursor:default}
+@media (hover:hover) and (pointer:fine){
+  .act [data-key]::after{content:attr(data-key); display:inline-block; margin-left:8px; font:900 .66rem/1 var(--f-body); padding:3px 6px; border-radius:6px; background:rgba(255,255,255,.28); vertical-align:2px}
+}
+.chipst.hunt{background:#ff2d55}
+.plate.boss{background:linear-gradient(180deg,#3a0d22,#24081a); color:#ffe3ec; box-shadow:0 0 0 3px #ff4a5c, 0 4px 0 3px #8a1030, 0 8px 18px rgba(255,40,80,.35)}
+.plate.boss .hpt, .plate.boss .hpt b{color:#ffc2d1}
+.plate.boss .hpbar{background:#4b1530}
+.plate.boss .hpbar .hpf{background:linear-gradient(90deg,#ff2d55,#ff8a3d)}
+.avatar.boss .head{fill:#c8143e}
+.avatar.boss .eyes{fill:#ffe14d}
+.avatar.boss .bot-ant{fill:#ffe14d}
 .seg{display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:16px}
 .seg button{
   border:3px solid var(--line); background:#f6f8fd; border-radius:15px; padding:10px 6px 9px; cursor:pointer; color:var(--ink);
@@ -557,6 +577,7 @@ button:focus-visible, input:focus-visible{outline:3px solid var(--gold); outline
     <p class="note" style="margin-bottom:16px">Be the last player standing. The numbers below are the defaults: the host can change them under <b>Game settings</b> when setting up a table.</p>
     <p class="section-label">Clash turns</p>
     <p class="rules-p">Everyone picks one card and a target (plus any shiny extras) at the same time, in secret, within 8 seconds. Then every card fires at once. That's one clash. After each clash you draw 1 card (up to 7). A round is 5 clashes. At the start of each round, roles reshuffle, hands refill to 5, and a random event hits the table.</p>
+    <p class="rules-p"><b>Quick controls:</b> click several shiny cards (or a second card with double throws), then tap a player to throw them all. Press <b>A</b> to select every card you can throw, <b>G</b> and <b>H</b> for your role abilities, and <b>Esc</b> to cancel. In the ghost shop, right-click an item to keep buying it or to give it your own hotkey for quick buys.</p>
     <p class="section-label">Secret roles</p>
     <ul class="rule-list" id="rulesRoles"></ul>
     <p class="section-label">Cards (numbered 1 to 5)</p>
@@ -577,6 +598,16 @@ button:focus-visible, input:focus-visible{outline:3px solid var(--gold); outline
     <p class="section-label">Ghosts and karma</p>
     <p class="rules-p">Knocked-out players are <b>ghosts</b>. Every clash, each ghost can <b>gift one shiny card</b> to any player still alive, and earns <b>10 karma</b>. A ghost watching someone (their <b>watchee</b>) can, up to 3 times, show the watchee another player's cards. Only the watchee sees them, for that clash. A player who comes back from a bet keeps the old reveal instead: it shows the watchee's cards to everyone for a clash. Moves made between picks happen when the next pick starts.</p>
     <ul class="rule-list" id="rulesShop"></ul>
+    <p class="section-label">Chaos at small tables</p>
+    <p class="rules-p">Small fights get extra chaos. Each twist below can be set to Off, <b>Small tables</b> (on when the fight starts with the set number of players or fewer, 6 by default) or Always, under <b>Game settings</b>.</p>
+    <ul class="rule-list">
+      <li><span>🎭</span><span><b>Dual roles.</b> Everyone gets two secret roles each round, with both abilities.</span></li>
+      <li><span>🃏</span><span><b>Double throws.</b> Throw 2 normal cards each clash (plus shiny extras), and draw 2 after.</span></li>
+      <li><span>🌀</span><span><b>Mini events.</b> A small twist every clash: Ricochet, Hot Potato, Sudden Shine, Glass Cannon, Fog of War, Quick Draw, Anomaly Surge, Mirror Maze or Speed Round.</span></li>
+      <li><span>👹</span><span><b>The Vindicator.</b> A boss takes a seat and throws 2 cards at random players every clash. It can't win. Hit it for a shiny card; knock it out for 3. It comes back 2 rounds later, tougher.</span></li>
+      <li><span>👻</span><span><b>Restless spirits.</b> 1 to 3 ghosts of nobody gift shiny cards and use shop items at random from the first clash.</span></li>
+      <li><span>🎯</span><span><b>Bounty.</b> Each clash one player is hunted: every hit on them earns the thrower a shiny card.</span></li>
+    </ul>
     <p class="section-label">Round events</p>
     <ul class="rule-list" id="rulesEvents"></ul>
     <div class="btn-row" id="rulesBtns">
@@ -626,13 +657,22 @@ const CFG_DEF = [
   { k: 'gifts', grp: 'Ghosts', label: 'Ghost gifts', bool: 1, def: 1, hint: 'One shiny card per clash' },
   { k: 'shop', grp: 'Ghosts', label: 'Ghost shop', bool: 1, def: 1 },
   { k: 'ultra', grp: 'Ghosts', label: 'Gifts for Ultra Deathmatch', min: 1, max: 20, def: 5 },
+  { k: 'small', grp: 'Chaos', label: 'Small table means', pre: 'Up to ', min: 4, max: 10, def: 6, hint: '"Small tables" twists switch on at this many players or fewer' },
+  { k: 'dual', grp: 'Chaos', label: 'Dual roles', tri: 1, def: 1, hint: 'Two secret roles each round' },
+  { k: 'double', grp: 'Chaos', label: 'Double throws', tri: 1, def: 1, hint: '2 normal cards per clash, and draw 2' },
+  { k: 'mini', grp: 'Chaos', label: 'Mini events', tri: 1, def: 1, hint: 'A small twist every clash' },
+  { k: 'boss', grp: 'Chaos', label: 'The Vindicator', tri: 1, def: 1, hint: 'A boss throws cards at everyone. Hit it for shiny cards' },
+  { k: 'spirits', grp: 'Chaos', label: 'Restless spirits', tri: 1, def: 1, hint: "Nobody's ghosts gift and troll from the first clash" },
+  { k: 'bounty', grp: 'Chaos', label: 'Bounty', tri: 1, def: 1, hint: 'Each clash, hits on the hunted player earn shiny cards' },
 ];
+const TRI = ['Off', 'Small tables', 'Always'];
 const cfgDefaults = () => Object.fromEntries(CFG_DEF.map(d => [d.k, d.def]));
 function cleanCfg(c) {
   const o = cfgDefaults(); c = c && typeof c === 'object' ? c : {};
   CFG_DEF.forEach(d => {
     if (c[d.k] === undefined) return;
     if (d.bool) { o[d.k] = c[d.k] ? 1 : 0; return; }
+    if (d.tri) { o[d.k] = clampInt(c[d.k], 0, 2); return; }
     const lo = d.vals ? d.vals[0] : d.min, hi = d.vals ? d.vals[d.vals.length - 1] : d.max;
     o[d.k] = clampInt(c[d.k], lo, hi);
   });
@@ -647,6 +687,10 @@ function applyCfg(c) {
   KARMA_PER = CFG.karma; ULTRA_MIN = CFG.ultra; GIFT_CAP = Math.max(10, HAND_MAX);
 }
 const maxHpFor = n => CFG.hp || 60 + 5 * n;
+/* Chaos twists: "Small tables" (1) means on when the fight started with this many players or fewer; "Always" is 2. */
+const chaosOn = (k, fn) => CFG[k] === 2 || (CFG[k] === 1 && fn <= CFG.small);
+const hc = k => chaosOn(k, HS ? HS.st.fn : 99);                                  // on the host
+const cc = k => chaosOn(k, (V && V.fn) || (V ? V.seats.filter(s => !s.boss).length : 99));   // on any player's page
 const YELLOW = 0, PURPLE = 1, BLUE = 2, RED = 3, GREEN = 4, ORANGE = 5, TEAL = 6, PINK = 7, BROWN = 8, GRAY = 9;
 const BRUTE = 0, WIZARD = 1, SWORDS = 2, WOLF = 3, SAINT = 4, DRAGON = 5, PIRATE = 6, CHARMER = 7, GOLEM = 8, PHANTOM = 9;
 const STAR = 0, MOON = 1, CROWN = 2, BOLT = 3, FLAME = 4, GEM = 5, HEART = 6, DROP = 7, RING = 8, PEAK = 9;
@@ -676,6 +720,9 @@ const ROLES = [
   { name: 'Golem', ab: null, desc: "Can't be stunned or blinded. Every hit on you does 1 less damage." },
   { name: 'Phantom', ab: 'vanish', desc: 'Once per round, Vanish: nothing can hit you this clash.' },
 ];
+/* With dual roles a player holds a second role (ro2). Every role check goes through these. */
+const hasRole = (p, r) => !!p && (p.ro === r || p.ro2 === r);
+const rolesOf = p => (p ? [p.ro, p.ro2].filter(r => r >= 0) : []);
 const SVG = {
   star: '<polygon points="50,6 61.5,37.5 95,38 68.5,58.5 78,92 50,72 22,92 31.5,58.5 5,38 38.5,37.5"/>',
   moon: '<path d="M70 10 A41 41 0 1 0 90 72 A31 31 0 0 1 70 10 Z"/>',
@@ -710,6 +757,22 @@ const EVENTS = [
   { name: 'Double Trouble', desc: 'All card damage is doubled this round.' },
   { name: 'Wild Draw', desc: 'Everyone draws 3 extra cards.' },
 ];
+/* Mini events: one small twist at the start of every clash (a chaos setting). */
+const MINI = [
+  { name: 'Ricochet', desc: 'Every card also hits a random second player.' },
+  { name: 'Hot Potato', desc: 'Everyone passed a random card to the left.' },
+  { name: 'Sudden Shine', desc: 'One card in every hand turned shiny.' },
+  { name: 'Glass Cannon', desc: 'Every shield shattered, and damage is doubled this clash.' },
+  { name: 'Fog of War', desc: 'Everyone picks blind this clash.' },
+  { name: 'Quick Draw', desc: 'Everyone drew 2 cards.' },
+  { name: 'Anomaly Surge', desc: 'Everyone got +2 on 3 random anomaly meters.' },
+  { name: 'Mirror Maze', desc: 'Everyone got a Mirror: the next hit on them bounces back.' },
+  { name: 'Speed Round', desc: 'Half the usual pick time!' },
+];
+const MINI_RICOCHET = 0, MINI_GLASS = 3;
+/* Restless spirits: ghosts of nobody, named so you know who did what. */
+const SPIRITS = ['Wisp', 'Mortimer', 'Boo-Boo', 'Lady Gloom', 'Whisper', 'Sir Spooks', 'Old Nell', 'Flicker', 'Moaning Ted', 'Pale Pete'];
+const BOSS_NAME = 'The Vindicator';
 /* Ghosts (knocked-out players) earn karma every clash and spend it here on the players still alive. */
 let KARMA_PER = 10, GIFT_CAP = 10, ULTRA_MIN = 5; const EVENT_PICK = 15;   // ULTRA_MIN: gifts to the winner needed for an Ultra Deathmatch
 const K_HEAL = 0, K_SHIELD = 1, K_RAGE = 2, K_CLEANSE = 3, K_LUCKY = 4, K_SWAP = 5, K_REROLL = 6, K_EVENT = 7, K_STUN = 8, K_FOG = 9, K_BUTTER = 10, K_BOO = 11, K_WIND = 12;
@@ -839,8 +902,8 @@ let isHost = false, solo = false, inTable = false;
 let room = null, roomReady = false, roomWhy = '', hookedRoom = null, tableRoom = null, myPeer = null, hostPeer = null, lastG = null, tableCode = '';
 let G = null, seatEls = [];
 const cardEls = new Map();
-let shopOpen = false, shopEvt = false, buyK = -1, buyT = -1, ghostPending = [], shownBy = {};
-let sel = -1, mode = '', charmVictim = -1, myPicks = [], myAb = null, pickKey = '', myBet = -1, myVote = -1;
+let shopOpen = false, shopEvt = false, buyK = -1, buyT = -1, buyRepeat = false, ghostPending = [], shownBy = {};
+let sel = -1, selMore = [], mode = '', charmVictim = -1, myPicks = [], myAbs = {}, pickKey = '', myBet = -1, myVote = -1;
 let lastBatch = 0, holdUntil = 0, disp = [], lastRole = -2;
 let feed = [], feedVer = 0, panelKey = '';
 let overTimer = 0, overShown = '', noHostT = 0, hostGoneT = 0;
@@ -849,10 +912,10 @@ let menuScreen = 'menu', chosenDiff = 'normal', myNick = '';
 try { const d = localStorage.getItem('vd-diff'); if (DIFF[d]) chosenDiff = d; myNick = localStorage.getItem('vd-nick') || ''; } catch (e) {}
 const myName = () => cleanName(myNick);
 
-const idleState = () => decode({ cfg: cfgDefaults(), id: 'idle', sd: 1, n: 4, df: chosenDiff, ph: 'lobby', r: 0, cl: 0, tl: 0, ev: -1, dbl: 0, mx: maxHpFor(4), seats: [], P: [], h: [], cx: null, wn: [], sc: [], ko: [] });
+const idleState = () => decode({ cfg: cfgDefaults(), fn: 4, mini: -1, hunt: -1, bm: 1, id: 'idle', sd: 1, n: 4, df: chosenDiff, ph: 'lobby', r: 0, cl: 0, tl: 0, ev: -1, dbl: 0, mx: maxHpFor(4), seats: [], P: [], h: [], cx: null, wn: [], sc: [], ko: [] });
 function decode(s) {
   const now = nowMs();
-  s.pl = (s.P || []).map(a => ({ hp: a[0], sh: a[1], ro: a[2], rg: a[3], su: a[4], bl: a[5], bn: a[6], cu: a[7], mr: a[8], cm: a[9], st: a[10], ab: a[11], al: a[12], pk: a[13], sk: a[14], an: a.slice(15, 25), boost: a[25] || 0, bt: a[26] || 0, ra: a[27] || 0, wt: a[28] == null ? -1 : a[28], rvl: a[29] || 0, sp: a[30] || 0, vu: a[31] || 0, shown: a[32] || 0, ns: a[33] || 0, voted: a[34] || 0, km: a[35] || 0, gf: a[36] || 0, sees: a[37] || 0 }));
+  s.pl = (s.P || []).map(a => ({ hp: a[0], sh: a[1], ro: a[2], rg: a[3], su: a[4], bl: a[5], bn: a[6], cu: a[7], mr: a[8], cm: a[9], st: a[10], ab: a[11], al: a[12], pk: a[13], sk: a[14], an: a.slice(15, 25), boost: a[25] || 0, bt: a[26] || 0, ra: a[27] || 0, wt: a[28] == null ? -1 : a[28], rvl: a[29] || 0, sp: a[30] || 0, vu: a[31] || 0, shown: a[32] || 0, ns: a[33] || 0, voted: a[34] || 0, km: a[35] || 0, gf: a[36] || 0, sees: a[37] || 0, ro2: a[38] == null ? -1 : a[38] }));
   s.phaseEnd = now + (s.tl || 0);
   return s;
 }
@@ -860,7 +923,9 @@ const meP = () => (V && mySeat >= 0 && V.pl && V.pl[mySeat]) || null;
 const seated = () => mySeat >= 0 && V.seats[mySeat] && !V.seats[mySeat].b;
 const nameOf = i => (i === mySeat ? 'You' : (V.seats[i] ? V.seats[i].nm : 'Someone'));
 const aliveIdx = () => (V.pl || []).map((p, i) => (p.al ? i : -1)).filter(i => i >= 0);
-const aliveCount = () => aliveIdx().length;
+const aliveCount = () => aliveIdx().filter(i => !(V.seats[i] && V.seats[i].boss)).length;
+const isBossSeat = i => !!(V && V.seats[i] && V.seats[i].boss);
+const normalsMax = () => (cc('double') ? 2 : 1);
 const kindOfId = id => kindOf(V.sd, id);
 const myBlind = () => { const p = meP(); return !!p && !!p.bl && V.ph === 'pick'; };
 
@@ -896,7 +961,8 @@ function updateSeatsInfo() {
     se.avatar.classList.toggle('bot', !!s.b);
     const p = game ? V.pl[i] : null;
     const showRole = !!p && i === mySeat && p.al && p.ro >= 0;
-    setTxt(se.role, showRole ? ROLES[p.ro].name : '');
+    setTxt(se.role, showRole ? rolesOf(p).map(r => ROLES[r].name).join(' + ') : '');
+    se.avatar.classList.toggle('boss', !!s.boss); se.plate.classList.toggle('boss', !!s.boss);
     if (showRole) se.role.style.setProperty('--rc', COLORS[p.ro].dark);
     const badge = !!p && V.ph === 'pick' && p.al && !!p.pk;
     if (se.badge.classList.contains('show') !== badge) se.badge.classList.toggle('show', badge);
@@ -907,7 +973,7 @@ function updateSeatsInfo() {
       return;
     }
     const d = holding && disp[i] ? disp[i] : p;
-    const f = clamp(d.hp / V.mx, 0, 1), hk = `${d.hp}|${d.sh}`;
+    const f = clamp(d.hp / (s.boss ? V.bm || 1 : V.mx), 0, 1), hk = `${d.hp}|${d.sh}`;
     if (se.k.hp !== hk) {
       se.k.hp = hk;
       se.hpf.style.width = (f * 100).toFixed(1) + '%';
@@ -924,6 +990,7 @@ function updateSeatsInfo() {
       const me = meP();
       if (me && !me.al && me.wt === i) chips.push('<span class="chipst reveal">Watching</span>');
       if (me && (me.sees & (1 << i))) chips.push(`<span class="chipst reveal">${shownBy[i] != null ? 'Shown by ' + esc(nameOf(shownBy[i])) : 'Shown to you'}</span>`);
+      if (V.hunt === i) chips.push('<span class="chipst hunt">🎯 Hunted</span>');
       if (p.shown) chips.push('<span class="chipst reveal">Revealed</span>');
       if (p.vu) chips.push(`<span class="chipst spirit">Vanished ${p.vu}</span>`);
       if (p.boost) chips.push(`<span class="chipst boost">×2 dmg ${p.boost}</span>`);
@@ -1074,7 +1141,7 @@ function layout() {
       el.classList.toggle('small', cw * g.s < 60);
       el.classList.toggle('mine', mine && canPick);
       el.classList.toggle('inspect', mine && !canPick && !!meP() && meP().al && V.ph !== 'lobby');
-      el.classList.toggle('picked', mine && id === sel);
+      el.classList.toggle('picked', mine && (id === sel || (sel >= 0 && selMore.includes(id))));
       el.classList.toggle('locked', mine && V.ph === 'pick' && myPicks.some(x => x.cid === id));
     });
   });
@@ -1265,13 +1332,16 @@ function fxRing(x, y, col, R, life = 500, width = 4, delay = 0) {
 }
 /* ---------- Ghost visits: a named ghost flies from its seat to the player it's helping or trolling ---------- */
 const GHOST_FLY_MS = 950;
-function ghostFly(from, to, item, onArrive) {
+/* A ghost's name in notes: a player's name, or a restless spirit's. */
+const spiritName = e => (e.s < 0 ? SPIRITS[e.sp] || 'A spirit' : '');
+const GN = e => (e.s >= 0 ? N(e.s) : esc(spiritName(e)));
+function ghostFly(from, to, item, onArrive, name) {
   const A = from >= 0 && seatEls[from] ? platePt(from) : { x: (G ? G.W : 800) / 2, y: -40 };
   const B = to >= 0 && seatEls[to] ? handPt(to) : { x: (G ? G.W : 800) / 2, y: G ? G.panelY : 300 };
   const el = document.createElement('div');
   el.className = 'ghostfly';
   el.innerHTML = `<div class="gf-body"><span class="gf-ghost">👻</span>${item ? `<span class="gf-item">${item}</span>` : ''}</div><div class="gf-tag"></div>`;
-  el.querySelector('.gf-tag').textContent = from >= 0 ? nameOf(from) : 'A ghost';
+  el.querySelector('.gf-tag').textContent = name || (from >= 0 ? nameOf(from) : 'A ghost');
   stage.appendChild(el);
   const w = el.offsetWidth, h = el.offsetHeight, at = (p, dy) => `translate(${p.x - w / 2}px,${p.y - h / 2 + dy}px)`;
   el.style.transform = at(A, -10) + ' scale(.5)'; el.style.opacity = '0';
@@ -1286,10 +1356,10 @@ function ghostFly(from, to, item, onArrive) {
 }
 /* A big note for the player a ghost just did something to, so nobody has to read the log mid-fight. */
 const notesEl = document.createElement('div'); notesEl.className = 'gnotes'; stage.appendChild(notesEl);
-function ghostNote(html, tone = '') {
+function ghostNote(html, tone = '', icon = '👻') {
   const n = document.createElement('div');
   n.className = 'gnote ' + tone;
-  n.innerHTML = `<span class="gn-ic">👻</span><span class="gn-tx">${html}</span>`;
+  n.innerHTML = `<span class="gn-ic">${icon}</span><span class="gn-tx">${html}</span>`;
   notesEl.appendChild(n);
   while (notesEl.children.length > 3) notesEl.firstChild.remove();
   placeNotes();
@@ -1730,7 +1800,8 @@ function playEv(e) {
       else { const B = handPt(e.t); fxRing(B.x, B.y, '#ff2d55', 80, 700, 7); fxText(B.x, B.y - 40, '×2 DMG', '#ff9aa5', 24); sfx('rage'); pushFeed(`<b>${N(e.s)}</b> bet wrong. <b>${N(e.t)}</b> deals double damage for 3 clashes`); }
       break;
     }
-    case 'rv': { const B = handPt(e.s); fxPrism(B, 50, 5); fxRing(B.x, B.y, '#ffe27a', 120, 900, 9); fxText(B.x, B.y - 40, 'REVIVED!', '#ffe27a', 32, 1600); sfx('heal'); setMood(e.s, 'grin'); say(e.s, "I'M BACK!"); pushFeed(`<b>${N(e.s)}</b> ${e.s === mySeat ? 'are' : 'is'} back ${e.f === 4 ? 'for the Ultra Deathmatch' : e.f === 2 ? 'for the Deathmatch' : e.f ? 'for the Final Showdown' : 'with a hand full of shiny cards'}!`); break; }
+    case 'rv': if (e.f === 5) { const B = handPt(e.s); fxRing(B.x, B.y, '#ff4a5c', 140, 1000, 10); fxText(B.x, B.y - 40, 'IT\'S BACK!', '#ffb3bd', 30, 1600); sfx('rage'); say(e.s, 'Miss me?'); pushFeed(`👹 <b>${BOSS_NAME}</b> is back, and tougher!`); ghostNote(`<b>${BOSS_NAME}</b> is back, and tougher!`, 'bad', '👹'); break; }
+    { const B = handPt(e.s); fxPrism(B, 50, 5); fxRing(B.x, B.y, '#ffe27a', 120, 900, 9); fxText(B.x, B.y - 40, 'REVIVED!', '#ffe27a', 32, 1600); sfx('heal'); setMood(e.s, 'grin'); say(e.s, "I'M BACK!"); pushFeed(`<b>${N(e.s)}</b> ${e.s === mySeat ? 'are' : 'is'} back ${e.f === 4 ? 'for the Ultra Deathmatch' : e.f === 2 ? 'for the Deathmatch' : e.f ? 'for the Final Showdown' : 'with a hand full of shiny cards'}!`); break; }
     case 'dm': {
       showBanner('DEATHMATCH'); sfx('event'); sfx('burst');
       const W = handPt(e.s);
@@ -1752,9 +1823,9 @@ function playEv(e) {
       break;
     }
     case 'gf':
-      ghostFly(e.s, e.t, '🎴', () => { const B = handPt(e.t); fxPrism(B, 30, 4); fxText(B.x, B.y - 34, '✦ GIFT', '#ffe27a', 24); sfx('coin'); });
-      pushFeed(`👻 <b>${N(e.s)}</b> gifted <b>${N(e.t)}</b> a shiny card`);
-      if (e.t === mySeat) ghostNote(`<b>${N(e.s)}</b> gave you a <b>shiny card</b>!`, 'good');
+      ghostFly(e.s, e.t, '🎴', () => { const B = handPt(e.t); fxPrism(B, 30, 4); fxText(B.x, B.y - 34, '✦ GIFT', '#ffe27a', 24); sfx('coin'); }, spiritName(e));
+      pushFeed(`👻 <b>${GN(e)}</b> gifted <b>${N(e.t)}</b> a shiny card`);
+      if (e.t === mySeat) ghostNote(`<b>${GN(e)}</b> gave you a <b>shiny card</b>!`, 'good');
       else if (e.s === mySeat) ghostNote(`You gave <b>${N(e.t)}</b> a shiny card.`);
       break;
     case 'wr':
@@ -1773,13 +1844,39 @@ function playEv(e) {
       }
       break;
     case 'kp': playShop(e); break;
+    case 'M': {
+      const m = MINI[e.e]; if (!m) break;
+      showBanner(m.name); sfx('event');
+      pushFeed(`🌀 <b>${esc(m.name)}</b>: ${esc(m.desc)}`);
+      ghostNote(`<b>${esc(m.name)}</b>: ${esc(m.desc)}`, '', '🌀');
+      break;
+    }
+    case 'hu': {
+      const B = handPt(e.t); fxRing(B.x, B.y, '#ff4a5c', 90, 800, 6); fxText(B.x, B.y - 44, '🎯 BOUNTY', '#ffb3bd', 22, 1600); sfx('rage');
+      pushFeed(`🎯 Bounty on <b>${N(e.t)}</b>: every hit on them earns a shiny card`);
+      if (e.t === mySeat) ghostNote('There\'s a <b>bounty</b> on you! Every hit on you earns a shiny card.', 'bad', '🎯');
+      else ghostNote(`Bounty on <b>${N(e.t)}</b>: hit them for shiny cards!`, '', '🎯');
+      break;
+    }
+    case 'lt': (e.d || []).forEach(([s0, got, boss, hunt]) => {
+      const B = handPt(s0); fxPrism(B, 24, 4); fxText(B.x, B.y - 40, `+${got} ✦`, '#ffe27a', 24); sfx('coin');
+      const why = boss && hunt ? 'the bounty and The Vindicator' : boss ? 'hitting The Vindicator' : 'the bounty';
+      pushFeed(`<b>${N(s0)}</b> looted ${got} shiny card${got > 1 ? 's' : ''} from ${why}`);
+      if (s0 === mySeat) ghostNote(`You looted <b>${got} shiny card${got > 1 ? 's' : ''}</b> from ${why}!`, 'good', '💰');
+    }); break;
+    case 'bk': {
+      const B = handPt(e.t), k = (e.n || 0) - 1; fxKO(B); fxPrism(B, 60, 6); fxText(B.x, B.y - 50, 'DEFEATED!', '#ffd2dc', 30, 1800); say(e.t, 'I will return...'); setMood(e.t, 'frown');
+      pushFeed(`👹 <b>${BOSS_NAME}</b> is defeated${k >= 0 ? `! <b>${N(k)}</b> looted 3 shiny cards` : ''}. It returns in 2 rounds.`);
+      ghostNote(k === mySeat ? `You defeated <b>${BOSS_NAME}</b> and looted <b>3 shiny cards</b>!` : `<b>${BOSS_NAME}</b> is defeated${k >= 0 ? ` by <b>${N(k)}</b>` : ''}! It returns in 2 rounds.`, k === mySeat ? 'good' : '', '👹');
+      break;
+    }
     case 'ko': (e.t || []).forEach(t => { fxKO(handPt(t)); say(t, t === mySeat ? "I'm out!" : 'Noooo!'); setMood(t, 'frown'); pushFeed(`<b>${N(t)}</b> ${t === mySeat ? 'are' : 'is'} out!`); }); break;
   }
 }
 const BOO = ['AAAH!', 'Eek!', "Who's there?!", 'Not funny!', 'G-g-ghost!', 'I felt that...'];
 /* What a shop item says to the player it hit: [note for them, tone]. */
 function shopNoteFor(e) {
-  const g = `<b>${N(e.s)}</b>`, amt = e.d && e.d[0] ? e.d[0][1] : 25, other = e.to != null ? `<b>${N(e.to === mySeat ? e.t : e.to)}</b>` : '';
+  const g = `<b>${GN(e)}</b>`, amt = e.d && e.d[0] ? e.d[0][1] : 25, other = e.to != null ? `<b>${N(e.to === mySeat ? e.t : e.to)}</b>` : '';
   switch (e.a) {
     case K_HEAL: return [`${g} gave you a <b>Heal Potion</b>: +${amt} HP!`, 'good'];
     case K_SHIELD: return [`${g} gave you a <b>Shield Bubble</b>: +15 shield!`, 'good'];
@@ -1797,18 +1894,18 @@ function shopNoteFor(e) {
 }
 function playShop(e) {
   const it = SHOP[e.a]; if (!it) return;
-  const who = `👻 <b>${N(e.s)}</b>`, has = e.t != null, tn = has ? `<b>${N(e.t)}</b>` : '';
+  const who = `👻 <b>${GN(e)}</b>`, has = e.t != null, tn = has ? `<b>${N(e.t)}</b>` : '';
   const B = has ? handPt(e.t) : null, P = has ? platePt(e.t) : null;
   // Notes: the player it hit (both players for a swap), the ghost who bought it, and everyone for events and comebacks.
   if (e.im) {
-    if (e.t === mySeat) ghostNote(`<b>${N(e.s)}</b> tried ${esc(it.name)} on you, but Golems are immune!`, 'good');
+    if (e.t === mySeat) ghostNote(`<b>${GN(e)}</b> tried ${esc(it.name)} on you, but Golems are immune!`, 'good');
     else if (e.s === mySeat) ghostNote(`${N(e.t)} is a Golem: ${esc(it.name)} had no effect. You kept your karma.`);
   } else if (has && (e.t === mySeat || e.to === mySeat)) { const n = shopNoteFor(e); if (n) ghostNote(n[0], n[1]); }
   else if (e.s === mySeat && has) ghostNote(`You used <b>${esc(it.name)}</b> on ${tn}${e.to != null ? ` and <b>${N(e.to)}</b>` : ''}.`);
   else if (e.a === K_EVENT) ghostNote(`<b>${N(e.s)}</b> bought ${e.e != null && EVENTS[e.e] ? `<b>${esc(EVENTS[e.e].name)}</b>` : 'a random event'}. It hits after this clash!`);
   else if (e.a === K_WIND) ghostNote(`<b>${N(e.s)}</b> spent 250 karma and <b>came back to life</b>!`, e.s === mySeat ? 'good' : '');
   // The ghost flies over first; the effect lands when it arrives.
-  if (has) { const e2 = { ...e }; ghostFly(e.s, e.t, it.icon, () => shopFx(e2, it, who, tn, handPt(e.t), platePt(e.t))); if (e.to != null) ghostFly(e.s, e.to, it.icon); }
+  if (has) { const e2 = { ...e }; ghostFly(e.s, e.t, it.icon, () => shopFx(e2, it, who, tn, handPt(e.t), platePt(e.t)), spiritName(e)); if (e.to != null) ghostFly(e.s, e.to, it.icon, null, spiritName(e)); }
   else if (e.a === K_EVENT) ghostFly(e.s, -1, it.icon, () => shopFx(e, it, who, tn, B, P));
   else shopFx(e, it, who, tn, B, P);
 }
@@ -1870,13 +1967,13 @@ function onState(s) {
   buildSeats();
   if (newGame) {
     cardEls.forEach(el => el.remove()); cardEls.clear();
-    sel = -1; mode = ''; myPicks = []; myAb = null; charmVictim = -1; actQ = []; myBet = -1; myVote = -1; holdUntil = 0; disp = []; lastRole = -2;
+    sel = -1; mode = ''; myPicks = []; myAbs = {}; charmVictim = -1; actQ = []; myBet = -1; myVote = -1; holdUntil = 0; disp = []; lastRole = -2;
     shopOpen = false; shopEvt = false; buyK = -1; buyT = -1; ghostPending = []; shownBy = {};
     feed = []; feedVer++; lastBatch = s.cx ? s.cx.i : 0; clearTimeout(overTimer); resetMarks();
     seatEls.forEach(se => { se.k = {}; se.ams.forEach(am => { am._f = null; }); });
   }
   const pk = `${s.id}:${s.r}:${s.cl}`;
-  if (s.ph === 'pick' && pk !== pickKey) { pickKey = pk; sel = -1; if (!['gift', 'whisper', 'buy', 'buy2'].includes(mode)) mode = ''; myPicks = []; myAb = null; charmVictim = -1; tipCid = -1; ghostPending = []; shownBy = {}; }
+  if (s.ph === 'pick' && pk !== pickKey) { pickKey = pk; sel = -1; if (!['gift', 'whisper', 'buy', 'buy2'].includes(mode)) mode = ''; myPicks = []; myAbs = {}; charmVictim = -1; tipCid = -1; ghostPending = []; shownBy = {}; }
   // A ghost can swap or knock cards out of your hand mid-pick: forget picks for cards you no longer hold.
   if (mySeat >= 0 && s.h[mySeat]) { const hand = s.h[mySeat]; myPicks = myPicks.filter(x => hand.includes(x.cid)); if (sel >= 0 && !hand.includes(sel)) sel = -1; }
   let batch = null;
@@ -1899,7 +1996,8 @@ function onState(s) {
   } else if (newGame && s.ph === 'ready') { showBanner('Get ready'); sfx('tick'); }
   else if (newGame && s.ph === 'over') overShown = s.id;
   const me = meP();
-  if (me && me.ro !== lastRole) { if (lastRole !== -2 && me.ro >= 0) { actEl.classList.remove('pop'); void actEl.offsetWidth; actEl.classList.add('pop'); } lastRole = me.ro; actEl._key = ''; }
+  const rk = me ? (me.ro >= 0 ? me.ro * 16 + me.ro2 + 1 : -1) : -2;
+  if (me && rk !== lastRole) { if (lastRole !== -2 && me.ro >= 0) { actEl.classList.remove('pop'); void actEl.offsetWidth; actEl.classList.add('pop'); } lastRole = rk; actEl._key = ''; }
   syncTargets(); renderAct(); renderPanel(); updatePips(); syncOverlays();
 }
 function onGameOver() {
@@ -1916,20 +2014,20 @@ function onGameOver() {
 }
 
 /* ---------- Your role box ---------- */
-function abilityButton(p) {
-  const ab = p.ro >= 0 ? ROLES[p.ro].ab : null;
+function abilityButton(p, ro) {
+  const ab = ro >= 0 ? ROLES[ro].ab : null;
   if (!ab) return null;
   if (V.ph !== 'pick') return { label: ab === 'rage' ? (p.rg ? 'Rage is ON' : 'Rage is off') : 'Wait for the next pick', kind: 'ghost', off: true };
   if (p.sk) return { label: 'Stunned this clash', kind: 'ghost', off: true };
   if (ab === 'rage') return { label: p.rg ? 'Rage is ON' : 'Rage is off', kind: p.rg ? 'red' : 'gold' };
   if (ab === 'sweep') return sel >= 0 ? { label: 'Sweep everyone with this card', kind: 'blue' } : myPicks.some(x => x.tgt === -1) ? { label: 'Sweeping everyone', kind: 'armed', off: true } : { label: 'Pick a card to Sweep', kind: 'blue', off: true };
-  if (p.ab) return { label: 'Used this round', kind: 'ghost', off: true };
-  const nm = t => (t >= 0 ? nameOf(t) : '');
-  if (myAb) {
-    const lbl = { stun: `Stun on ${nm(myAb.t)}`, steal: `Robbing ${nm(myAb.t)}`, charm: `${nm(myAb.t)} → ${nm(myAb.to)}`, vanish: 'Vanish ready', breath: 'Fire breath ready', howl: 'Howl ready' }[ab];
+  if (p.ab & (1 << ro)) return { label: 'Used this round', kind: 'ghost', off: true };
+  const nm = t => (t >= 0 ? nameOf(t) : ''), mine = myAbs[ro];
+  if (mine) {
+    const lbl = { stun: `Stun on ${nm(mine.t)}`, steal: `Robbing ${nm(mine.t)}`, charm: `${nm(mine.t)} → ${nm(mine.to)}`, vanish: 'Vanish ready', breath: 'Fire breath ready', howl: 'Howl ready' }[ab];
     return { label: `${lbl} (tap to cancel)`, kind: 'armed' };
   }
-  if (mode) return { label: 'Cancel', kind: 'ghost' };
+  if (mode === ab || (ab === 'charm' && mode === 'charm2')) return { label: 'Cancel', kind: 'ghost' };
   return { label: { stun: 'Cast Stun', steal: 'Steal a card', charm: 'Charm someone', vanish: 'Vanish this clash', breath: 'Breathe fire', howl: 'Howl' }[ab], kind: ab === 'howl' || ab === 'breath' ? 'red' : 'blue' };
 }
 function renderAct() {
@@ -1937,26 +2035,29 @@ function renderAct() {
   const show = inTable && !!V && V.ph !== 'lobby' && !!p && seated();
   if (actEl.hidden !== !show) { actEl.hidden = !show; actEl._key = ''; }
   if (!show) return;
-  const role = p.ro >= 0 ? ROLES[p.ro] : null;
-  const btn = p.al ? abilityButton(p) : null;
+  const roles = rolesOf(p).map(r => ROLES[r]);
+  const btns = p.al ? rolesOf(p).map(ro => { const b = abilityButton(p, ro); return b && { ...b, ro }; }).filter(Boolean) : [];
   const state = !p.al ? '' : (p.sk && V.ph === 'pick') ? 'Stunned: you skip this clash' : (p.bl && V.ph === 'pick') ? 'Blind: your cards are hidden' : '';
   const spec = !p.al ? [...spectatorButtons(p), ...ghostButtons(p)] : p.wt >= 0 && !p.ns ? spectatorButtons(p) : [];
   const gstate = !p.al ? ghostHint(p) : '';
-  const key = [p.ro, p.al, p.bt, myBet, p.wt, p.ns, p.voted, myVote, V.fin, karmaLeft(p), btn && btn.label, btn && btn.kind, btn && btn.off, state, gstate, JSON.stringify(spec)].join('|');
+  const key = [p.ro, p.ro2, p.al, p.bt, myBet, p.wt, p.ns, p.voted, myVote, V.fin, karmaLeft(p), JSON.stringify(btns), state, gstate, JSON.stringify(spec)].join('|');
   if (actEl._key === key) return;
   actEl._key = key;
   const C = p.ro >= 0 ? COLORS[p.ro] : { hex: '#c3cee8', dark: '#5a6688' };
   actEl.style.setProperty('--rc', C.hex); actEl.style.setProperty('--rcd', C.dark);
   actEl.innerHTML = `<span class="act-grip" title="Drag to move. Double-click to reset.">⠿</span>` + (p.al
-      ? `<div class="act-label">Your secret role</div><div class="act-head"><span class="act-dot"></span><span class="act-name">${role ? role.name : 'None'}</span></div>`
+      ? `<div class="act-label">Your secret role${roles.length > 1 ? 's' : ''}</div><div class="act-head"><span class="act-dot"></span><span class="act-name">${roles.length ? roles.map(r => r.name).join(' + ') : 'None'}</span></div>`
       : `<div class="act-label">You're a ghost</div><div class="act-head"><span class="act-name ghost-km">👻 ${karmaLeft(p)} karma</span></div>`) +
-    (!p.al ? `<p class="act-desc">${esc(outHint(p))}</p>` : role ? `<p class="act-desc">${esc(role.desc)}</p>` : '') +
-    (btn ? `<button type="button" class="btn sm ${btn.kind}" id="abilityBtn"${btn.off ? ' disabled' : ''}></button>` : '') +
+    (!p.al ? `<p class="act-desc">${esc(outHint(p))}</p>` : roles.map(r => `<p class="act-desc">${roles.length > 1 ? `<b>${r.name}:</b> ` : ''}${esc(r.desc)}</p>`).join('')) +
+    (btns.length ? `<div class="stack-gap" style="gap:8px">${btns.map((b, k) => `<button type="button" class="btn sm ${b.kind}"${k === 0 ? ' id="abilityBtn"' : ''} data-ab="${b.ro}"${b.off ? ' disabled' : ''}></button>`).join('')}</div>` : '') +
     (p.al && spec.length ? `<div class="act-label" style="margin-top:10px">Spectator powers kept</div>` : '') +
     (spec.length ? `<div class="stack-gap" style="gap:8px">${spec.map((s, k) => `<button type="button" class="btn sm ${s.kind}" data-sp="${k}"${s.off ? ' disabled' : ''}></button>`).join('')}</div>` : '') +
     `<div class="act-state">${esc(state)}</div>` + (gstate ? `<div class="act-state info">${esc(gstate)}</div>` : '');
-  const b = document.getElementById('abilityBtn');
-  if (b) { b.textContent = btn.label; b.addEventListener('click', onAbility); }
+  actEl.querySelectorAll('[data-ab]').forEach(el => {
+    const b = btns.find(x => x.ro === Number(el.dataset.ab)); if (!b) return;
+    el.textContent = b.label; el.dataset.key = rolesOf(p).indexOf(b.ro) === 0 ? 'G' : 'H';
+    el.addEventListener('click', () => onAbility(b.ro));
+  });
   actEl.querySelectorAll('[data-sp]').forEach(el => { const s = spec[Number(el.dataset.sp)]; el.textContent = s.label; el.addEventListener('click', () => onSpectate(s.act)); });
   layoutAct();
 }
@@ -2012,7 +2113,7 @@ function ghostButtons(p) {
 function ghostHint(p) {
   if (mode === 'gift') return 'Tap a player to gift them a shiny card';
   if (mode === 'whisper') return `Tap whose cards ${nameOf(p.wt)} should see`;
-  if (mode === 'buy' && SHOP[buyK]) return `Tap a player: ${SHOP[buyK].name}`;
+  if (mode === 'buy' && SHOP[buyK]) return buyRepeat ? `Tap players to keep buying ${SHOP[buyK].name} (${SHOP[buyK].cost} karma each). Esc to stop` : `Tap a player: ${SHOP[buyK].name}`;
   if (mode === 'buy2') return `Now tap who ${nameOf(buyT)} swaps hands with`;
   return ghostPending.length ? 'Happens when the next pick starts: ' + ghostPending.map(x => x.label).join(', ') : '';
 }
@@ -2035,10 +2136,11 @@ function renderShop() {
       ...EVENTS.map((E, j) => `<button type="button" class="shop-ev" data-e="${j}"${km < evCost + EVENT_PICK ? ' disabled' : ''} title="${esc(E.desc)}"><span>${esc(E.name)}</span><span class="si-cost">${evCost + EVENT_PICK}</span></button>`)].join('')}</div>`;
     const row = k => {
       const it = SHOP[k], why = shopWhyNot(k, me, V);
-      return `<button type="button" class="shop-item${k === K_EVENT && shopEvt ? ' open' : ''}" data-k="${k}"${why ? ' disabled' : ''}><span class="si-ic">${it.icon}</span><span class="si-txt"><b>${esc(it.name)}</b><small>${esc(why && !why.startsWith('Needs') ? why : it.desc)}</small></span><span class="si-cost">${it.cost}</span></button>` + (k === K_EVENT && shopEvt ? evs : '');
+      const hk = shopKeyOf(k);
+      return `<button type="button" class="shop-item${k === K_EVENT && shopEvt ? ' open' : ''}" data-k="${k}"${why ? ' disabled' : ''}><span class="si-ic">${it.icon}</span><span class="si-txt"><b>${esc(it.name)}</b><small>${esc(why && !why.startsWith('Needs') ? why : it.desc)}</small></span>${hk ? `<kbd class="si-key">${esc(hk.toUpperCase())}</kbd>` : ''}<span class="si-cost">${it.cost}</span></button>` + (k === K_EVENT && shopEvt ? evs : '');
     };
     const grp = (title, g) => `<div class="shop-grp">${title}</div>` + SHOP.map((it, k) => (it.grp === g ? row(k) : '')).join('');
-    shopEl.innerHTML = `<div class="shop-head"><span>👻 Ghost shop</span><span class="shop-km">${km} karma</span><button type="button" class="shop-x" aria-label="Close the shop">×</button></div><div class="shop-body">${grp('Help the living', 'help')}${grp('Troll the living', 'troll')}${grp('Special', 'self')}</div>`;
+    shopEl.innerHTML = `<div class="shop-head"><span>👻 Ghost shop</span><span class="shop-km">${km} karma</span><button type="button" class="shop-x" aria-label="Close the shop">×</button></div><div class="shop-tip">Right-click an item to keep buying it or give it a hotkey.</div><div class="shop-body">${grp('Help the living', 'help')}${grp('Troll the living', 'troll')}${grp('Special', 'self')}</div>`;
   }
   shopEl.hidden = false;
   const a = actEl.getBoundingClientRect(), sr = stage.getBoundingClientRect(), w = shopEl.offsetWidth, h = shopEl.offsetHeight;
@@ -2047,6 +2149,58 @@ function renderShop() {
   const y = clamp(a.bottom - sr.top - h, 6, Math.max(6, sr.height - h - 6));
   shopEl.style.transform = `translate(${x}px,${y}px)`;
 }
+/* Shop hotkeys: your own key per item, remembered on this device. A, G and H stay the game's own. */
+let shopKeys = {}, keyWait = -1;
+try { shopKeys = JSON.parse(localStorage.getItem('vd-shopkeys') || '{}') || {}; } catch (e) { shopKeys = {}; }
+const shopKeyOf = k => Object.keys(shopKeys).find(c => shopKeys[c] === k) || '';
+function setShopKey(c, k) {
+  Object.keys(shopKeys).forEach(x => { if (shopKeys[x] === k || x === c) delete shopKeys[x]; });
+  if (c) shopKeys[c] = k;
+  try { localStorage.setItem('vd-shopkeys', JSON.stringify(shopKeys)); } catch (e) {}
+  shopEl._key = ''; renderShop();
+}
+/* Buy an item as if it was clicked: items with a target arm it (tap a player), others buy right away. */
+function quickBuy(k, repeat) {
+  const p = meP(), it = SHOP[k]; if (!p || !it) return;
+  const why = shopWhyNot(k, { km: karmaLeft(p), bt: p.bt }, V);
+  if (why) { toast(`${it.name}: ${why}.`); return; }
+  sfx('click');
+  if (k === K_EVENT) { ghostSend(['kb', K_EVENT, -1, -1], 'Random event', it.cost); refreshUI(); return; }
+  if (!it.tg) { ghostSend(['kb', k, -1, -1], it.name, it.cost); refreshUI(); return; }
+  buyK = k; buyT = -1; buyRepeat = !!repeat; mode = 'buy'; shopOpen = false; refreshUI();
+}
+// Right-click (or long-press) an item: keep buying it, or give it a hotkey.
+const shopMenu = document.createElement('div'); shopMenu.className = 'shop-menu'; shopMenu.hidden = true; stage.appendChild(shopMenu);
+function closeShopMenu() { shopMenu.hidden = true; }
+shopEl.addEventListener('contextmenu', e => {
+  const b = e.target.closest('.shop-item'), ev = e.target.closest('.shop-ev');
+  if (!b && !ev) return;
+  e.preventDefault();
+  if (ev) {
+    if (ev.disabled) return;
+    const j = Number(ev.dataset.e);
+    ghostSend(['kb', K_EVENT, j, -1], j >= 0 ? `Event: ${EVENTS[j].name}` : 'Random event', SHOP[K_EVENT].cost + (j >= 0 ? EVENT_PICK : 0));
+    renderShop(); return;
+  }
+  const k = Number(b.dataset.k), it = SHOP[k], key = shopKeyOf(k);
+  sfx('click');
+  shopMenu.innerHTML = `<div class="sm-title">${it.icon} ${esc(it.name)}</div>` +
+    (it.tg ? `<button type="button" data-m="keep"${b.disabled ? ' disabled' : ''}>Keep buying it</button>` : '') +
+    `<button type="button" data-m="key">${key ? `Change hotkey (${esc(key.toUpperCase())})` : 'Set a hotkey'}</button>` +
+    (key ? '<button type="button" data-m="clear">Remove hotkey</button>' : '');
+  shopMenu.dataset.k = k; shopMenu.hidden = false;
+  const sr = stage.getBoundingClientRect(), w = shopMenu.offsetWidth, h = shopMenu.offsetHeight;
+  shopMenu.style.transform = `translate(${clamp(e.clientX - sr.left, 6, sr.width - w - 6)}px,${clamp(e.clientY - sr.top, 6, sr.height - h - 6)}px)`;
+});
+shopMenu.addEventListener('click', e => {
+  const m = e.target.closest('[data-m]'); if (!m || m.disabled) return;
+  const k = Number(shopMenu.dataset.k);
+  closeShopMenu(); sfx('click');
+  if (m.dataset.m === 'keep') quickBuy(k, true);
+  else if (m.dataset.m === 'clear') setShopKey('', k);
+  else { keyWait = k; toast(`Press a letter or number key for ${SHOP[k].name}. Esc cancels.`); }
+});
+document.addEventListener('pointerdown', e => { if (!shopMenu.hidden && !shopMenu.contains(e.target)) closeShopMenu(); }, true);
 shopEl.addEventListener('click', e => {
   if (e.target.closest('.shop-x')) { shopOpen = false; sfx('click'); refreshUI(); return; }
   const b = e.target.closest('.shop-item');
@@ -2055,7 +2209,7 @@ shopEl.addEventListener('click', e => {
     sfx('click');
     if (k === K_EVENT) { shopEvt = !shopEvt; renderShop(); return; }
     if (!it.tg) { ghostSend(['kb', k, -1, -1], it.name, it.cost); shopOpen = false; refreshUI(); return; }
-    buyK = k; buyT = -1; mode = 'buy'; shopOpen = false; refreshUI(); return;
+    buyK = k; buyT = -1; buyRepeat = false; mode = 'buy'; shopOpen = false; refreshUI(); return;
   }
   const ev = e.target.closest('.shop-ev');
   if (ev && !ev.disabled) {
@@ -2073,18 +2227,21 @@ function pickHint(p) {
   if (mode === 'charm') return 'Tap the opponent to charm';
   if (mode === 'charm2') return `Now tap who ${nameOf(charmVictim)}'s card should hit`;
   if (sel >= 0) {
-    const k = kindOfId(sel), blind = myBlind(), heal = !blind && p.ro === SAINT && kinfo(k).c === GREEN;
+    if (selList().length > 1) return `Tap an opponent to throw these ${selList().length} cards`;
+    const k = kindOfId(sel), blind = myBlind(), heal = !blind && hasRole(p, SAINT) && kinfo(k).c === GREEN;
     return `Tap ${heal ? 'an opponent, or yourself to heal,' : 'an opponent'} for ${blind ? 'this card' : cardName(k, isShiny(V.sd, sel))}`;
   }
   const tn = t => (t === -1 ? 'everyone' : t === mySeat ? 'yourself' : nameOf(t));
   const spare = !myBlind() && V.h[mySeat].some(id => isShiny(V.sd, id) && !myPicks.some(x => x.cid === id));
   if (myPicks.length) {
     if (myBlind()) return `Locked in: a mystery card → ${tn(myPicks[0].tgt)}`;
-    const main = myPicks.find(x => !isShiny(V.sd, x.cid)) || myPicks[0], extra = myPicks.length - 1;
-    return `Locked in: ${cardName(kindOfId(main.cid), isShiny(V.sd, main.cid))} → ${tn(main.tgt)}${extra ? ` + ${extra} shiny extra${extra > 1 ? 's' : ''}` : ''}${spare ? '. Add a shiny card as an extra?' : ''}`;
+    const norms = myPicks.filter(x => !isShiny(V.sd, x.cid)), main = norms.length ? norms : [myPicks[0]], extra = myPicks.length - main.length;
+    const more = normalsMax() > 1 && norms.length < 2 && V.h[mySeat].some(id => !isShiny(V.sd, id) && !myPicks.some(x => x.cid === id));
+    return `Locked in: ${main.map(x => `${cardName(kindOfId(x.cid), isShiny(V.sd, x.cid))} → ${tn(x.tgt)}`).join(', ')}${extra ? ` + ${extra} shiny extra${extra > 1 ? 's' : ''}` : ''}${more ? '. Pick a second card' : spare ? '. Add a shiny card as an extra?' : ''}`;
   }
   if (myBlind()) return "You're blind! Pick a card by feel";
-  return spare ? 'Pick a card, then a target. Shiny cards can go as extras' : 'Pick a card, then a target';
+  const first = normalsMax() > 1 ? 'Pick 2 cards, each with a target' : 'Pick a card, then a target';
+  return spare ? `${first}. Shiny cards can go as extras` : first;
 }
 function renderPanel() {
   if (!V || V.ph === 'lobby' || (V.ph === 'over' && overShown === V.id)) { panel.classList.add('hidden'); panelKey = 'none'; return; }
@@ -2092,16 +2249,17 @@ function renderPanel() {
   let eyebrow, title, text = '', tone = '', timer = null;
   if (V.ph === 'ready') {
     eyebrow = 'Get ready'; tone = 'warn';
-    title = p && p.ro >= 0 ? `You're the ${ROLES[p.ro].name}` : 'The fight is about to start';
-    text = p && p.ro >= 0 ? ROLES[p.ro].desc : 'Last player standing wins.';
+    title = p && p.ro >= 0 ? `You're the ${rolesOf(p).map(r => ROLES[r].name).join(' and the ')}` : 'The fight is about to start';
+    text = p && p.ro >= 0 ? rolesOf(p).map(r => ROLES[r].desc).join(' ') : 'Last player standing wins.';
   } else if (V.ph === 'event') {
     const E = EVENTS[V.ev];
     eyebrow = V.xe ? 'Ghost event' : `Round ${V.r}`; tone = 'warn'; title = E ? E.name : `Round ${V.r}`;
-    text = (E ? E.desc + ' ' : '') + (V.xe ? `Summoned by ${nameOf(V.xe - 1)}.` : p && p.al && p.ro >= 0 ? `Your role this round: ${ROLES[p.ro].name}.` : '');
+    text = (E ? E.desc + ' ' : '') + (V.xe ? `Summoned by ${nameOf(V.xe - 1)}.` : p && p.al && p.ro >= 0 ? `Your role${p.ro2 >= 0 ? 's' : ''} this round: ${rolesOf(p).map(r => ROLES[r].name).join(' + ')}.` : '');
   } else if (V.ph === 'pick') {
     eyebrow = `Round ${V.r} · Clash ${V.cl} of ${CLASHES}`; title = pickHint(p);
     const need = aliveIdx().filter(i => !V.pl[i].sk), locked = need.filter(i => V.pl[i].pk).length;
-    text = `${locked} of ${need.length} locked in` + (V.dbl ? ' · Double damage this round' : '');
+    const mini = V.mini >= 0 ? MINI[V.mini] : null;
+    text = `${locked} of ${need.length} locked in` + (V.dbl ? ' · Double damage this round' : '') + (mini ? ` · 🌀 ${mini.name}: ${mini.desc}` : '');
     timer = { end: V.phaseEnd, total: PICK_MS };
   } else { eyebrow = 'Clash!'; tone = 'bad'; title = V.ph === 'over' ? 'The final clash' : 'Cards are flying'; }
   if (p && !p.al && seated() && p.bt && V.ph !== 'over') text = outHint(p);
@@ -2139,17 +2297,17 @@ function syncTargets() {
   const gmode = deadLive && ['gift', 'whisper', 'buy', 'buy2'].includes(mode) ? mode : '';
   seatEls.forEach((se, i) => {
     let on = false, label = '';
-    const opp = i !== mySeat && alive.includes(i);
-    if (gmode && opp) {
+    const opp = i !== mySeat && alive.includes(i), foe = opp && !isBossSeat(i);
+    if (gmode && foe) {
       const nm = V.seats[i].nm;
       if (gmode === 'gift') { on = (V.h[i] || []).length < GIFT_CAP; label = 'Gift ' + nm; }
       else if (gmode === 'whisper') { if (i !== p.wt) { on = true; label = `Show to ${nameOf(p.wt)}`; } }
       else if (gmode === 'buy' && SHOP[buyK]) { on = true; label = `${SHOP[buyK].name}: ${nm}`; }
       else if (gmode === 'buy2') { if (i !== buyT) { on = true; label = 'Swap with ' + nm; } }
     }
-    else if (watching && opp) { on = true; label = 'Watch ' + V.seats[i].nm; }
-    else if (betting && opp) { on = true; label = 'Bet on ' + V.seats[i].nm; }
-    else if (voting && opp) { on = true; label = 'Vote ' + V.seats[i].nm + ' to win'; }
+    else if (watching && foe) { on = true; label = 'Watch ' + V.seats[i].nm; }
+    else if (betting && foe) { on = true; label = 'Bet on ' + V.seats[i].nm; }
+    else if (voting && foe) { on = true; label = 'Vote ' + V.seats[i].nm + ' to win'; }
     if (ok) {
       if (mode === 'stun' && opp) { on = true; label = 'Stun ' + V.seats[i].nm; }
       else if (mode === 'steal' && opp) { on = true; label = 'Rob ' + V.seats[i].nm; }
@@ -2158,7 +2316,7 @@ function syncTargets() {
       else if (!mode && si) {
         if (!blind && si.ty === GEM) { if (i === mySeat) { on = true; label = 'Mirror yourself'; } }
         else if (opp && !(p.cm & (1 << i))) { on = true; label = 'Hit ' + V.seats[i].nm; }
-        else if (i === mySeat && !blind && p.ro === SAINT && si.c === GREEN) { on = true; label = 'Heal yourself'; }
+        else if (i === mySeat && !blind && hasRole(p, SAINT) && si.c === GREEN) { on = true; label = 'Heal yourself'; }
       }
     }
     se.zone.classList.toggle('targetable', on);
@@ -2169,11 +2327,55 @@ function syncTargets() {
   });
 }
 /* One normal card per clash; shiny cards stack on top as extras, each with its own target. */
-function lockPick(cid, tgt) {
+/* Everything selected: the card clicked first, then any extra cards clicked after it. */
+const selList = () => (sel >= 0 ? [sel, ...selMore.filter(id => id !== sel)] : []);
+function canJoin(id) {
+  if (myBlind() || sel < 0) return false;
+  const ids = [...selList(), id];
+  if (ids.some(x => kinfo(kindOfId(x)).ty === GEM)) return false;
+  return ids.filter(x => !isShiny(V.sd, x)).length <= normalsMax();
+}
+/* Hotkey A: select every card you can throw this clash (all shiny cards, plus your best normal ones). */
+function selectAll() {
+  const p = meP(); if (!p || p.sk || myBlind()) return;
+  const hand = (V.h[mySeat] || []).filter(id => !myPicks.some(x => x.cid === id) && kinfo(kindOfId(id)).ty !== GEM);
+  const shiny = hand.filter(id => isShiny(V.sd, id)), plain = hand.filter(id => !isShiny(V.sd, id)).sort((a, b) => kinfo(kindOfId(b)).n - kinfo(kindOfId(a)).n);
+  const lockedN = myPicks.filter(x => !isShiny(V.sd, x.cid)).length;
+  const ids = [...plain.slice(0, Math.max(0, normalsMax() - lockedN)), ...shiny];
+  if (!ids.length) { toast('No more cards to throw this clash.'); return; }
+  mode = ''; charmVictim = -1; tipCid = -1;
+  if (sel >= 0 && selList().length === ids.length) { sel = -1; selMore = []; } else { sel = ids[0]; selMore = ids.slice(1); }
+  sfx('click'); refreshUI();
+}
+function hotkey(k) {
+  const p = meP();
+  if (!V || !inTable || !p || !seated()) return false;
+  if (!p.al) {   // ghosts: shop hotkeys
+    const item = shopKeys[k];
+    if (item == null || !CFG.shop || !['pick', 'clash', 'event'].includes(V.ph)) return false;
+    quickBuy(item, false); return true;
+  }
+  if (V.ph !== 'pick') return false;
+  if (k === 'g' || k === 'h') {
+    const ro = rolesOf(p)[k === 'g' ? 0 : 1]; if (ro == null) return false;
+    const b = abilityButton(p, ro); if (b && !b.off) onAbility(ro);
+    return true;
+  }
+  if (k === 'a') { selectAll(); return true; }
+  return false;
+}
+function lockMany(ids, tgt) { ids.forEach(id => lockPick(id, tgt, true)); sel = -1; selMore = []; sfx('lock'); refreshUI(); }
+function lockPick(cid, tgt, quiet) {
   if (myBlind()) { myPicks.forEach(x => sendAct(['u', x.cid])); myPicks = []; }
-  else { const sh = isShiny(V.sd, cid); myPicks = myPicks.filter(x => x.cid !== cid && (sh || isShiny(V.sd, x.cid))); }
+  else {
+    const sh = isShiny(V.sd, cid);
+    myPicks = myPicks.filter(x => x.cid !== cid);
+    if (!sh) { const norms = myPicks.filter(x => !isShiny(V.sd, x.cid)); if (norms.length >= normalsMax()) myPicks = myPicks.filter(x => x !== norms[0]); }
+  }
   myPicks.push({ cid, tgt });
-  sel = -1; sfx('lock'); sendAct(['p', cid, tgt]); refreshUI();
+  sendAct(['p', cid, tgt]);
+  if (quiet) return;
+  sel = -1; selMore = []; sfx('lock'); refreshUI();
 }
 function onCardClick(id) {
   const p = meP();
@@ -2184,7 +2386,10 @@ function onCardClick(id) {
   if (myPicks.some(x => x.cid === id)) { myPicks = myPicks.filter(x => x.cid !== id); sel = -1; tipCid = -1; sendAct(['u', id]); sfx('click'); refreshUI(); return; }
   if (!myBlind() && kinfo(kindOfId(id)).ty === GEM) { tipCid = id; lockPick(id, mySeat); return; }
   tipCid = -1;
-  sel = sel === id ? -1 : id;
+  // Click more cards to throw them together (shiny extras, or a second card with double throws); click one again to drop it.
+  if (selList().includes(id)) { if (id === sel) { sel = selMore.length ? selMore[0] : -1; selMore = selMore.slice(1); } else selMore = selMore.filter(x => x !== id); }
+  else if (canJoin(id)) selMore.push(id);
+  else { sel = id; selMore = []; }
   sfx('click'); refreshUI();
 }
 function onSeatClick(i) {
@@ -2194,34 +2399,52 @@ function onSeatClick(i) {
   const me = meP();
   if (me && !me.al && mode === 'gift') { mode = ''; ghostSend(['gf', i], 'Gift → ' + V.seats[i].nm); refreshUI(); return; }
   if (me && !me.al && mode === 'whisper') { mode = ''; ghostSend(['wr', i], `${V.seats[i].nm}'s cards → ${nameOf(me.wt)}`); refreshUI(); return; }
+  // A right-clicked shop item stays armed: every tap buys it again until Esc or the karma runs out.
+  const again = () => (buyRepeat && SHOP[buyK] && karmaLeft(me) >= SHOP[buyK].cost ? 'buy' : '');
   if (me && !me.al && mode === 'buy' && SHOP[buyK]) {
     if (SHOP[buyK].tg === 2) { buyT = i; mode = 'buy2'; refreshUI(); return; }
-    mode = ''; ghostSend(['kb', buyK, i, -1], `${SHOP[buyK].name} → ${V.seats[i].nm}`, SHOP[buyK].cost); refreshUI(); return;
+    ghostSend(['kb', buyK, i, -1], `${SHOP[buyK].name} → ${V.seats[i].nm}`, SHOP[buyK].cost); mode = again(); refreshUI(); return;
   }
-  if (me && !me.al && mode === 'buy2' && SHOP[buyK]) { mode = ''; ghostSend(['kb', buyK, buyT, i], `${SHOP[buyK].name}: ${V.seats[buyT].nm} ↔ ${V.seats[i].nm}`, SHOP[buyK].cost); refreshUI(); return; }
+  if (me && !me.al && mode === 'buy2' && SHOP[buyK]) { ghostSend(['kb', buyK, buyT, i], `${SHOP[buyK].name}: ${V.seats[buyT].nm} ↔ ${V.seats[i].nm}`, SHOP[buyK].cost); mode = again(); refreshUI(); return; }
   if (me && !me.al && me.ns) { if (!me.voted && myVote < 0 && !V.dm) { myVote = i; sendAct(['vt', i]); sfx('lock'); refreshUI(); } return; }
   if (me && !me.al && mode === 'watch') { mode = ''; sendAct(['w', i]); sfx('lock'); refreshUI(); return; }
   if (me && !me.al && me.bt === 1) { myBet = i; sendAct(['b', i]); sfx('lock'); refreshUI(); return; }
-  if (mode === 'stun' || mode === 'steal') { myAb = { t: i }; mode = ''; sendAct(['a', i]); sfx('lock'); }
+  if (mode === 'stun' || mode === 'steal') { const ro = ROLES.findIndex(r => r.ab === mode); myAbs[ro] = { t: i }; mode = ''; sendAct(['a', i, 0, ro]); sfx('lock'); }
   else if (mode === 'charm') { charmVictim = i; mode = 'charm2'; }
-  else if (mode === 'charm2') { myAb = { t: charmVictim, to: i }; mode = ''; sendAct(['a', charmVictim, i]); sfx('lock'); }
-  else if (sel >= 0) { lockPick(sel, i); return; }
+  else if (mode === 'charm2') { myAbs[CHARMER] = { t: charmVictim, to: i }; mode = ''; sendAct(['a', charmVictim, i, CHARMER]); sfx('lock'); }
+  else if (sel >= 0) {
+    const ids = selList().filter(id => i !== mySeat || kinfo(kindOfId(id)).c === GREEN);   // only green cards can go on yourself (Saint)
+    if (ids.length > 1) lockMany(ids, i); else lockPick(ids[0] != null ? ids[0] : sel, i);
+    return;
+  }
   refreshUI();
 }
-function onAbility() {
-  const p = meP(); if (!p || p.ro < 0) return;
-  const ab = ROLES[p.ro].ab;
+function onAbility(ro) {
+  const p = meP(); if (!p || !hasRole(p, ro)) return;
+  const ab = ROLES[ro].ab;
   sfx('click');
   if (ab === 'rage') sendAct(['r']);
   else if (ab === 'sweep') { if (sel >= 0) { lockPick(sel, -1); return; } }
   else if (ab === 'stun' || ab === 'steal' || ab === 'charm') {
-    if (myAb) { myAb = null; sendAct(['a', -2]); }
-    else if (mode) { mode = ''; charmVictim = -1; }
+    if (myAbs[ro]) { delete myAbs[ro]; sendAct(['a', -2, 0, ro]); }
+    else if (mode === ab || (ab === 'charm' && mode === 'charm2')) { mode = ''; charmVictim = -1; }
     else { mode = ab; sel = -1; }
-  } else { if (myAb) { myAb = null; sendAct(['a', -2]); } else { myAb = { t: -1 }; sendAct(['a', -1]); sfx('lock'); } }
+  } else { if (myAbs[ro]) { delete myAbs[ro]; sendAct(['a', -2, 0, ro]); } else { myAbs[ro] = { t: -1 }; sendAct(['a', -1, 0, ro]); sfx('lock'); } }
   refreshUI();
 }
 document.addEventListener('keydown', e => {
+  // Waiting for a key to bind to a shop item
+  if (keyWait >= 0) {
+    e.preventDefault();
+    const c = e.key.toLowerCase(), k = keyWait;
+    if (e.key === 'Escape') { keyWait = -1; toast('No hotkey set.'); return; }
+    if (!/^[a-z0-9]$/.test(c)) { toast('Use a letter or number key. Esc cancels.'); return; }
+    if ('agh'.includes(c)) { toast('A, G and H are already used. Pick another key.'); return; }
+    keyWait = -1; setShopKey(c, k); toast(`${SHOP[k].name} is on ${c.toUpperCase()}. Press it to quick-buy.`); return;
+  }
+  // Hotkeys: A selects every card you can throw, G and H use your first and second role abilities.
+  const typing = e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.isContentEditable);
+  if (!typing && !e.ctrlKey && !e.metaKey && !e.altKey && !e.repeat && hotkey(e.key.toLowerCase())) { e.preventDefault(); return; }
   if (e.key !== 'Escape') return;
   if ($('#rules').classList.contains('open')) { $('#rules').classList.remove('open'); return; }
   if (sel >= 0 || mode || tipCid >= 0 || shopOpen) { sel = -1; mode = ''; charmVictim = -1; tipCid = -1; shopOpen = false; refreshUI(); }
@@ -2240,7 +2463,7 @@ function hostNewSession(seats, df) {
   try { saved = JSON.parse(localStorage.getItem('vd-cfg') || 'null'); } catch (e) {}
   applyCfg(saved);
   const n = Math.max(MIN_P, seats.length);
-  HS = { st: { cfg: cleanCfg(saved), v: 0, id: rid(), sd: 1, n, df, ph: 'lobby', r: 0, cl: 0, tl: 0, ev: -1, dbl: 0, mx: maxHpFor(n), seats, P: [], h: [], cx: null, wn: [], sc: [], ko: [] },
+  HS = { st: { cfg: cleanCfg(saved), fn: seats.length, mini: -1, hunt: -1, bm: 1, v: 0, id: rid(), sd: 1, n, df, ph: 'lobby', r: 0, cl: 0, tl: 0, ev: -1, dbl: 0, mx: maxHpFor(n), seats, P: [], h: [], cx: null, wn: [], sc: [], ko: [] },
          P: [], tick: 0, cxId: 0, nextId: 1, lastSeq: [], picks: [], abil: [], botAt: [], phaseEnd: 0, lockedAt: 0, lastPub: 0 };
 }
 function fitWire(w) {
@@ -2254,9 +2477,9 @@ function hpublish() {
   const st = HS.st, now = nowMs();
   applyCfg(st.cfg);
   st.v++;
-  if (st.ph === 'lobby') { st.n = Math.max(MIN_P, st.seats.length); st.mx = maxHpFor(st.n); st.P = []; st.h = []; }
+  if (st.ph === 'lobby') { st.n = Math.max(MIN_P, st.seats.length); st.fn = st.seats.length; st.mx = maxHpFor(st.n); st.P = []; st.h = []; }
   else {
-    st.P = HS.P.map((p, i) => [p.hp, p.sh, p.ro, p.rg, p.su, p.blNow ? 1 : 0, p.burns.reduce((s, b) => s + b[0], 0), p.cu, p.mr, p.cmNow, p.stone, p.ab, p.al, (HS.picks[i] || []).length ? 1 : 0, p.skip ? 1 : 0, ...p.an, p.boost, p.bt, p.reviveAt, p.wt, p.rvl, p.sp, p.vu, p.shown, p.ns, p.vote >= 0 ? 1 : 0, p.km, p.gf, p.sees]);
+    st.P = HS.P.map((p, i) => [p.hp, p.sh, p.ro, p.rg, p.su, p.blNow ? 1 : 0, p.burns.reduce((s, b) => s + b[0], 0), p.cu, p.mr, p.cmNow, p.stone, p.ab, p.al, (HS.picks[i] || []).length ? 1 : 0, p.skip ? 1 : 0, ...p.an, p.boost, p.bt, p.reviveAt, p.wt, p.rvl, p.sp, p.vu, p.shown, p.ns, p.vote >= 0 ? 1 : 0, p.km, p.gf, p.sees, p.ro2 == null ? -1 : p.ro2]);
     st.h = HS.P.map(p => p.h.slice());
     st.tl = Math.max(0, Math.round(HS.phaseEnd - now));
   }
@@ -2275,22 +2498,34 @@ const newId = () => { const id = HS.nextId++; if (HS.nextId > 46000) HS.nextId =
 function drawTo(p, n) { while (p.h.length < n) p.h.push(newId()); }
 function setBatch(ev) { HS.st.cx = { i: ++HS.cxId, ev }; }
 function assignRoles() {
-  const alive = hAlive(), pool = shuffleArr([...Array(10).keys()]);
+  const alive = hFighters(), pool = shuffleArr([...Array(10).keys()]), dual = hc('dual');
   if (HS.st.dm) { HS.P.forEach(p => { p.rg = 0; p.ab = 0; p.mr = 0; }); return; }   // roles stay locked in the Deathmatch
-  HS.P.forEach(p => { p.ro = -1; p.rg = 0; p.ab = 0; p.mr = 0; });
-  alive.forEach((i, k) => { HS.P[i].ro = pool[k % 10]; });
+  HS.P.forEach(p => { p.ro = -1; p.ro2 = -1; p.rg = 0; p.ab = 0; p.mr = 0; });
+  alive.forEach((i, k) => {
+    const p = HS.P[i]; p.ro = pool[k % 10];
+    if (dual) { let r2 = pool[(k + alive.length) % 10]; if (r2 === p.ro) r2 = (p.ro + 1 + ri(9)) % 10; p.ro2 = r2; }
+  });
 }
+/* A role (or two, with dual roles) for someone coming back mid-fight. */
+function giveRoles(p, ro = ri(10)) { p.ro = ro; p.ro2 = hc('dual') && !HS.st.dm ? (ro + 1 + ri(9)) % 10 : -1; }
+const isBoss = i => !!(HS && HS.st.seats[i] && HS.st.seats[i].boss);
+const hFighters = () => hAlive().filter(i => !isBoss(i));
 function hostStart() {
   if (!HS) return;
   const st = HS.st;
   applyCfg(st.cfg);
   clearInterval(HS.tick);
-  st.seats = st.seats.filter(s => !s.x);
+  st.seats = st.seats.filter(s => !s.x && !s.boss);
   if (st.seats.length < MIN_P) { toast(`You need at least ${MIN_P} players. Add bots to fill seats.`); hostToLobby(); return; }
+  // The Vindicator takes a seat of its own (a chaos setting); it is never a player and can't win.
+  const fn = st.seats.length; st.fn = fn;
+  if (chaosOn('boss', fn) && fn < MAX_P) st.seats.push({ p: '', nm: BOSS_NAME, b: 1, x: 0, boss: 1 });
   const n = st.seats.length, now = nowMs();
-  st.id = rid(); st.sd = ri(2147483647); st.n = n; st.mx = maxHpFor(n); st.r = 1; st.cl = 0; st.ev = -1; st.dbl = 0; st.cx = null; st.wn = []; st.ko = []; st.sc = st.seats.map(() => [0, 0]);
+  st.id = rid(); st.sd = ri(2147483647); st.n = n; st.mx = maxHpFor(fn); st.bm = 30 * fn; st.mini = -1; st.hunt = -1;
+  HS.bossBack = 0; HS.lastHunt = -1; HS.spn = chaosOn('spirits', fn) ? clamp(CFG.small - fn + 1, 1, 3) : 0; HS.spBase = ri(SPIRITS.length); st.r = 1; st.cl = 0; st.ev = -1; st.dbl = 0; st.cx = null; st.wn = []; st.ko = []; st.sc = st.seats.map(() => [0, 0]);
   HS.cxId = 0; HS.nextId = 1; HS.lastSeq = st.seats.map(() => 0); HS.picks = []; HS.abil = []; HS.firstKO = false; st.fin = 0; st.vw = []; st.dm = 0; st.xe = 0; HS.gq = []; HS.xev = []; HS.gifts = st.seats.map(() => st.seats.map(() => 0));
-  HS.P = st.seats.map(() => ({ hp: st.mx, sh: 0, ro: -1, rg: 0, su: 0, bl: 0, blNow: false, skip: false, burns: [], cu: 0, mr: 0, mrs: false, boost: 0, bt: 0, bet: -1, reviveAt: 0, wt: -1, rvl: 3, sp: 0, vu: 0, shown: 0, ns: 0, vote: -1, km: 0, gf: 0, sees: 0, cmNext: 0, cmNow: 0, stone: 0, ab: 0, al: 1, an: Array(10).fill(0), h: [], lastBy: -1, played: false }));
+  HS.P = st.seats.map(() => ({ hp: st.mx, sh: 0, ro: -1, rg: 0, su: 0, bl: 0, blNow: false, skip: false, burns: [], cu: 0, mr: 0, mrs: false, boost: 0, bt: 0, bet: -1, reviveAt: 0, wt: -1, rvl: 3, sp: 0, vu: 0, shown: 0, ns: 0, vote: -1, km: 0, gf: 0, sees: 0, ro2: -1, cmNext: 0, cmNow: 0, stone: 0, ab: 0, al: 1, an: Array(10).fill(0), h: [], lastBy: -1, played: false }));
+  HS.P.forEach((p, i) => { if (isBoss(i)) p.hp = st.bm; });
   HS.P.forEach(p => drawTo(p, HAND));
   assignRoles();
   st.ph = 'ready'; HS.phaseEnd = now + READY_MS;
@@ -2309,12 +2544,65 @@ function hostTick() {
     if (st.seats[i].b && p.al && !p.skip && !(HS.picks[i] || []).length && now >= HS.botAt[i]) { HS.botAt[i] = Infinity; botPick(i); }
   }
   const need = hAlive().filter(i => !HS.P[i].skip && HS.P[i].h.length);
-  const all = need.every(i => (HS.picks[i] || []).length);
+  const all = need.every(pickedEnough);
   if (all && !HS.lockedAt) HS.lockedAt = now;
   if (!all) HS.lockedAt = 0;
   // Once everyone is locked in, wait a moment so players can still stack shiny extras.
   if (now >= HS.phaseEnd || (HS.lockedAt && now - HS.lockedAt > 1500)) { resolveClash(now); return; }
   if (now - HS.lastPub > 1000) hpublish();
+}
+/* Done picking: with double throws, a player is done once they've thrown 2 normal cards (or every normal card they have). */
+function pickedEnough(i) {
+  const pk = HS.picks[i] || [], p = HS.P[i], sd = HS.st.sd;
+  if (!pk.length) return false;
+  if (!hc('double') || p.blNow || isBoss(i)) return true;
+  const thrown = pk.filter(x => !isShiny(sd, x.cid)).length, have = p.h.filter(id => !isShiny(sd, id)).length;
+  return thrown >= Math.min(2, have);
+}
+function applyMini(m, now) {
+  const st = HS.st, P = HS.P, f = hFighters();
+  switch (m) {
+    case 1: { const out = f.map(i => (P[i].h.length ? P[i].h.splice(ri(P[i].h.length), 1)[0] : null)); f.forEach((i, k) => { const c = out[(k - 1 + f.length) % f.length]; if (c != null) P[i].h.push(c); }); break; }
+    case 2: f.forEach(i => { const p = P[i], plain = p.h.filter(id => !isShiny(st.sd, id)); if (plain.length) p.h[p.h.indexOf(pick(plain))] = newShinyId(); }); break;
+    case 3: f.forEach(i => { P[i].sh = 0; }); break;
+    case 4: f.forEach(i => { if (!hasRole(P[i], GOLEM)) P[i].blNow = true; }); break;
+    case 5: f.forEach(i => { for (let k = 0; k < 2 && P[i].h.length < GIFT_CAP; k++) P[i].h.push(newId()); }); break;
+    case 6: f.forEach(i => { shuffleArr([...Array(10).keys()]).slice(0, 3).forEach(c => { P[i].an[c] = Math.min(ANOM_MAX, P[i].an[c] + 2); }); }); break;
+    case 7: f.forEach(i => { P[i].mr = Math.max(P[i].mr, 1); }); break;
+    case 8: HS.phaseEnd = now + Math.round(PICK_MS / 2); break;
+  }
+}
+/* Restless spirits: each one may gift a shiny card or use a random shop item on a random player. */
+const SPIRIT_ITEMS = [K_HEAL, K_SHIELD, K_RAGE, K_CLEANSE, K_LUCKY, K_BOO, K_BUTTER, K_FOG, K_STUN, K_SWAP];
+function spiritActs(bev) {
+  const P = HS.P;
+  for (let k = 0; k < (HS.spn || 0); k++) {
+    const live = hFighters();
+    if (!live.length || Math.random() > 0.55) continue;
+    const t = pick(live), sp = (HS.spBase + k) % SPIRITS.length;
+    if (Math.random() < 0.45) { if (P[t].h.length < GIFT_CAP) { P[t].h.push(newShinyId()); bev.push({ k: 'gf', s: -1, sp, t }); } continue; }
+    const a = pick(SPIRIT_ITEMS), rest = live.filter(x => x !== t);
+    if (a === K_SWAP && !rest.length) continue;
+    const e = { k: 'kp', s: -1, sp, a, t };
+    shopEffect(a, t, rest.length ? pick(rest) : -1, e);
+    bev.push(e);
+  }
+}
+function bossPick(i) {
+  const st = HS.st, p = HS.P[i], foes = hFighters().filter(x => !HS.P[x].vu);
+  const cards = shuffleArr(p.h.filter(id => kinfo(kindOf(st.sd, id)).ty !== GEM));
+  const list = [];
+  for (let k = 0; k < Math.min(2, cards.length) && foes.length; k++) list.push({ cid: cards[k], t: pick(foes) });
+  if (!list.length && p.h.length) list.push({ cid: p.h[0], t: i });
+  HS.picks[i] = list;
+  hpublish();
+}
+function bossDown(i, ev) {
+  const st = HS.st, p = HS.P[i], k = p.lastBy, killer = k >= 0 && HS.P[k] && HS.P[k].al && HS.P[k].hp > 0 && !isBoss(k) ? k : -1;
+  Object.assign(p, { al: 0, hp: 0, h: [], sh: 0, burns: [], cu: 0, boost: 0, mr: 0, rg: 0 });
+  HS.bossBack = st.r + 2;
+  if (killer >= 0) { const q = HS.P[killer]; for (let j = 0; j < 3 && q.h.length < GIFT_CAP; j++) q.h.push(newShinyId()); if (st.sc[killer]) st.sc[killer][1]++; }
+  ev.push({ k: 'bk', t: i, n: killer + 1 });
 }
 function startPick(now) {
   const st = HS.st, d = DIFF[st.df] || DIFF.normal;
@@ -2331,13 +2619,18 @@ function startPick(now) {
     if (!p.al) return;
     if (p.shown) p.shown--;
     p.playedN = 0;
-    p.skip = p.su > 0 && p.ro !== GOLEM; p.su = Math.max(0, p.su - 1); if (p.ro === GOLEM) p.su = 0;
-    p.blNow = p.bl > 0 && p.ro !== GOLEM; p.bl = Math.max(0, p.bl - 1); if (p.ro === GOLEM) p.bl = 0;
+    p.skip = p.su > 0 && !hasRole(p, GOLEM); p.su = Math.max(0, p.su - 1); if (hasRole(p, GOLEM)) p.su = 0;
+    p.blNow = p.bl > 0 && !hasRole(p, GOLEM); p.bl = Math.max(0, p.bl - 1); if (hasRole(p, GOLEM)) p.bl = 0;
     p.cmNow = p.cmNext; p.cmNext = 0;
   });
+  // Chaos twists for this clash
+  st.mini = -1; st.hunt = -1;
+  if (hc('mini')) { const m = ri(MINI.length); st.mini = m; applyMini(m, now); bev.push({ k: 'M', e: m }); }
+  if (hc('bounty')) { const f = hFighters(); if (f.length > 1) { const c = f.filter(x => x !== HS.lastHunt); st.hunt = pick(c.length ? c : f); HS.lastHunt = st.hunt; bev.push({ k: 'hu', t: st.hunt }); } }
+  spiritActs(bev);
   const alive = hAlive();
   HS.P.forEach((p, i) => {
-    if (!st.seats[i].b || !alive.length) return;
+    if (!st.seats[i].b || !alive.length || st.seats[i].boss) return;
     if (p.al) {
       // A bot that came back from a bet keeps its old powers on the player it watched.
       if (p.ns || p.wt < 0) return;
@@ -2354,7 +2647,7 @@ function startPick(now) {
 }
 /* ---------- Ghosts: gift a shiny card each clash, show cards to their watchee, spend karma in the shop ---------- */
 function botGhost(i, bev) {
-  const st = HS.st, p = HS.P[i], live = hAlive();
+  const st = HS.st, p = HS.P[i], live = hFighters();
   if (!live.length) return;
   const tryDo = a => { const e = ghostDo(i, a); if (e) bev.push(e); return e; };
   if (Math.random() < 0.35) tryDo(['gf', pick(live)]);
@@ -2384,7 +2677,7 @@ function clearPicks(i) {
 function ghostDo(seat, a) {
   const st = HS.st, P = HS.P, p = P[seat];
   if (!p || p.al || st.ph !== 'pick' || !Array.isArray(a)) return null;
-  const live = x => Number.isInteger(x) && x >= 0 && x < P.length && P[x].al;
+  const live = x => Number.isInteger(x) && x >= 0 && x < P.length && P[x].al && !isBoss(x);
   const t = Number(a[1]);
   if (a[0] === 'gf') {
     if (!CFG.gifts || p.gf || !live(t) || P[t].h.length >= GIFT_CAP) return null;
@@ -2404,7 +2697,7 @@ function ghostDo(seat, a) {
 function buyItem(seat, k, t, t2) {
   const st = HS.st, P = HS.P, p = P[seat], it = SHOP[k];
   if (!it || !CFG.shop) return null;
-  const live = x => Number.isInteger(x) && x >= 0 && x < P.length && P[x].al;
+  const live = x => Number.isInteger(x) && x >= 0 && x < P.length && P[x].al && !isBoss(x);
   const pickEv = k === K_EVENT && Number.isInteger(t) && t >= 0 && t < EVENTS.length, cost = it.cost + (pickEv ? EVENT_PICK : 0);
   if (shopWhyNot(k, p, st, pickEv ? EVENT_PICK : 0)) return null;
   if (it.tg >= 1 && !live(t)) return null;
@@ -2412,16 +2705,33 @@ function buyItem(seat, k, t, t2) {
   if (k === K_EVENT && (HS.xev || []).length >= 3) return null;
   const q = it.tg ? P[t] : null, e = { k: 'kp', s: seat, a: k };
   if (it.tg) e.t = t;
-  if ((k === K_STUN || k === K_FOG) && q.ro === GOLEM) { e.im = 1; return e; }   // Golems shrug it off, and the ghost keeps their karma
+  if (it.tg) { if (!shopEffect(k, t, t2, e)) return e; }   // false: a Golem shrugged it off, and the ghost keeps their karma
+  else switch (k) {
+    case K_EVENT: { const ev = pickEv ? t : ri(EVENTS.length); HS.xev = HS.xev || []; HS.xev.push({ e: ev, s: seat }); if (pickEv) e.e = ev; break; }
+    case K_WIND: {
+      revive(seat, [], 'sw');
+      Object.assign(p, { hp: Math.min(30, st.mx), skip: false, blNow: false, ab: 0, playedN: 0 });
+      giveRoles(p);
+      if (st.seats[seat].b) HS.botAt[seat] = nowMs() + rand(800, 2500);
+      e.hp = p.hp; break;
+    }
+  }
+  p.km -= cost;
+  return e;
+}
+/* What a targeted shop item does to player t (ghosts and restless spirits both use it). False: a Golem shrugged it off. */
+function shopEffect(k, t, t2, e) {
+  const st = HS.st, P = HS.P, q = P[t];
+  if (!q) return false;
+  if ((k === K_STUN || k === K_FOG) && hasRole(q, GOLEM)) { e.im = 1; return false; }
   switch (k) {
     case K_HEAL: { const amt = Math.min(25, Math.max(0, st.mx - q.hp)); q.hp += amt; e.d = [[t, amt, q.hp, q.sh]]; break; }
     case K_SHIELD: q.sh += 15; e.d = [[t, 15, q.hp, q.sh]]; break;
     case K_RAGE: q.boost = Math.max(q.boost, 2); break;
     case K_CLEANSE: q.burns = []; q.cu = 0; q.bl = 0; q.blNow = false; q.su = 0; q.skip = false; break;
     case K_LUCKY: for (let j = 0; j < 2 && q.h.length < GIFT_CAP; j++) q.h.push(newShinyId()); break;
-    case K_SWAP: { const r = P[t2]; [q.h, r.h] = [r.h, q.h]; clearPicks(t); clearPicks(t2); e.to = t2; break; }
-    case K_REROLL: { let ro = ri(10); if (ro === q.ro) ro = (ro + 1 + ri(9)) % 10; q.ro = ro; q.rg = 0; HS.abil[t] = null; break; }
-    case K_EVENT: { const ev = pickEv ? t : ri(EVENTS.length); HS.xev = HS.xev || []; HS.xev.push({ e: ev, s: seat }); if (pickEv) e.e = ev; break; }
+    case K_SWAP: { const r = P[t2]; if (!r) break; [q.h, r.h] = [r.h, q.h]; clearPicks(t); clearPicks(t2); e.to = t2; break; }
+    case K_REROLL: { let ro = ri(10); if (ro === q.ro) ro = (ro + 1 + ri(9)) % 10; giveRoles(q, ro); q.rg = 0; HS.abil[t] = null; break; }
     case K_STUN: q.su = Math.max(q.su, 1); break;
     case K_FOG: q.bl = Math.max(q.bl, 1); break;
     case K_BUTTER: {
@@ -2430,16 +2740,8 @@ function buyItem(seat, k, t, t2) {
       if ((HS.picks[t] || []).some(x => drop.includes(x.cid))) { HS.picks[t] = HS.picks[t].filter(x => !drop.includes(x.cid)); HS.lockedAt = 0; if (st.seats[t].b && !HS.picks[t].length) HS.botAt[t] = nowMs() + 500; }
       e.x = drop; break;
     }
-    case K_BOO: break;
-    case K_WIND: {
-      revive(seat, [], 'sw');
-      Object.assign(p, { hp: Math.min(30, st.mx), ro: ri(10), skip: false, blNow: false, ab: 0, playedN: 0 });
-      if (st.seats[seat].b) HS.botAt[seat] = nowMs() + rand(800, 2500);
-      e.hp = p.hp; break;
-    }
   }
-  p.km -= cost;
-  return e;
+  return true;
 }
 function runExtraEvent(now) {
   const st = HS.st, x = HS.xev.shift(), alive = hAlive();
@@ -2456,13 +2758,12 @@ const validOpp = (s, t) => Number.isInteger(t) && t >= 0 && t < HS.P.length && t
 function legalPick(seat, cid, t) {
   const p = HS.P[seat], { c, ty } = kinfo(kindOf(HS.st.sd, cid));
   if (ty === GEM) return true;
-  if (t === seat) return p.ro === SAINT && c === GREEN;
-  if (t === -1) return p.ro === SWORDS && hAlive().some(i => i !== seat);
+  if (t === seat) return hasRole(p, SAINT) && c === GREEN;
+  if (t === -1) return hasRole(p, SWORDS) && hAlive().some(i => i !== seat);
   return validOpp(seat, t) && !(p.cmNow & (1 << t));
 }
-function legalAbility(seat, t, to) {
-  const p = HS.P[seat];
-  switch (p.ro) {
+function legalAbility(seat, t, to, ro) {
+  switch (ro) {
     case WIZARD: case PIRATE: return validOpp(seat, t);
     case CHARMER: return validOpp(seat, t) && Number.isInteger(to) && to >= 0 && to < HS.P.length && HS.P[to].al && to !== seat;
     case PHANTOM: case DRAGON: case WOLF: return true;
@@ -2474,7 +2775,7 @@ function hostAct(seat, a) {
   const st = HS.st, p = HS.P[seat];
   if (p && a[0] === 'b') {
     const t = Number(a[1]);
-    if (!p.al && p.bt === 1 && ['pick', 'clash', 'event'].includes(st.ph) && validOpp(seat, t)) { p.bet = t; p.bt = 2; hpublish(); }
+    if (!p.al && p.bt === 1 && ['pick', 'clash', 'event'].includes(st.ph) && validOpp(seat, t) && !isBoss(t)) { p.bet = t; p.bt = 2; hpublish(); }
     return;
   }
   // Ghost moves (gift, show cards to the watchee, shop): right away during a pick, otherwise queued for the next pick.
@@ -2489,14 +2790,14 @@ function hostAct(seat, a) {
   // Spectator powers for knocked-out players: watch one player, reveal their cards (3 times), make them vanish (once).
   if (p && !p.al && a[0] === 'vt') {
     const t = Number(a[1]);
-    if (p.ns && p.vote < 0 && st.fin && !st.dm && validOpp(seat, t)) { p.vote = t; hpublish(); }
+    if (p.ns && p.vote < 0 && st.fin && !st.dm && validOpp(seat, t) && !isBoss(t)) { p.vote = t; hpublish(); }
     return;
   }
   // A player who came back (correct bet) keeps their watched player and leftover reveals / vanish.
   if (p && ((!p.al && a[0] === 'w') || (p.al && a[0] === 'rv') || a[0] === 'sh')) {
     if (p.ns || (p.al && p.wt < 0)) return;
     const T = HS.P[p.wt];
-    if (a[0] === 'w') { const t = Number(a[1]); if (p.wt < 0 && ['pick', 'clash', 'event'].includes(st.ph) && validOpp(seat, t)) { p.wt = t; hpublish(); } }
+    if (a[0] === 'w') { const t = Number(a[1]); if (p.wt < 0 && ['pick', 'clash', 'event'].includes(st.ph) && validOpp(seat, t) && !isBoss(t)) { p.wt = t; hpublish(); } }
     else if (st.ph === 'pick' && T && T.al && p.wt !== seat) {
       if (a[0] === 'rv' && p.rvl > 0 && !T.shown) { p.rvl--; T.shown = 1; setBatch([{ k: 'sr', s: seat, t: p.wt }]); hpublish(); }
       if (a[0] === 'sh' && !p.sp && !T.vu) { p.sp = 1; T.vu = CLASHES; setBatch([{ k: 'gs', s: seat, t: p.wt }]); hpublish(); }
@@ -2504,14 +2805,16 @@ function hostAct(seat, a) {
     return;
   }
   if (!p || !p.al || st.ph !== 'pick') return;
-  if (a[0] === 'r') { if (p.ro === BRUTE) { p.rg = p.rg ? 0 : 1; setBatch([{ k: 'g', s: seat, on: p.rg }]); hpublish(); } return; }
+  if (a[0] === 'r') { if (hasRole(p, BRUTE)) { p.rg = p.rg ? 0 : 1; setBatch([{ k: 'g', s: seat, on: p.rg }]); hpublish(); } return; }
   if (p.skip) return;
   if (a[0] === 'p') {
     const cid = Number(a[1]); let t = Number(a[2]);
     if (!Number.isInteger(cid) || !p.h.includes(cid) || !legalPick(seat, cid, t)) return;
     if (kinfo(kindOf(st.sd, cid)).ty === GEM) t = seat;
     const sh = isShiny(st.sd, cid);
-    const list = (HS.picks[seat] || []).filter(x => x.cid !== cid && (sh || isShiny(st.sd, x.cid)));
+    // One normal card per clash (two with double throws); shiny cards stack on top as extras.
+    let list = (HS.picks[seat] || []).filter(x => x.cid !== cid);
+    if (!sh) { const norms = list.filter(x => !isShiny(st.sd, x.cid)); if (norms.length >= (hc('double') ? 2 : 1)) list = list.filter(x => x !== norms[0]); }
     list.push({ cid, t });
     HS.picks[seat] = list; HS.lockedAt = 0;
     hpublish();
@@ -2520,10 +2823,13 @@ function hostAct(seat, a) {
     HS.picks[seat] = (HS.picks[seat] || []).filter(x => x.cid !== cid); HS.lockedAt = 0;
     hpublish();
   } else if (a[0] === 'a') {
-    const t = Number(a[1]), to = Number(a[2]);
-    if (t === -2) { HS.abil[seat] = null; return; }
-    if (p.ab || !legalAbility(seat, t, to)) return;
-    HS.abil[seat] = { t, to };
+    // Abilities are kept per role (a player can hold two with dual roles); p.ab marks which roles were used this round.
+    const t = Number(a[1]), to = Number(a[2]), r3 = Number(a[3]), ro = Number.isInteger(r3) ? r3 : p.ro;
+    if (!hasRole(p, ro)) return;
+    const A = HS.abil[seat] = HS.abil[seat] || {};
+    if (t === -2) { delete A[ro]; return; }
+    if ((p.ab & (1 << ro)) || !legalAbility(seat, t, to, ro)) return;
+    A[ro] = { t, to };
   }
 }
 function applyHit(src, t, c, ty, n, mult, bonus, washed, shiny) {
@@ -2532,7 +2838,7 @@ function applyHit(src, t, c, ty, n, mult, bonus, washed, shiny) {
   if (ty === PEAK) dmg += Math.floor(q.h.length / 2) * mult;
   for (let cc = 0; cc < 10; cc++) if (q.an[cc] >= ANOM_MAX && (cc !== c || c === GRAY)) { dmg += (ANOM_MAX + n) * mult; q.an[cc] = 0; mask |= 1 << cc; }
   if (q.rg) dmg *= 2;
-  if (q.ro === GOLEM && dmg > 0) dmg = Math.max(1, dmg - 1);
+  if (hasRole(q, GOLEM) && dmg > 0) dmg = Math.max(1, dmg - 1);
   q.an[c] = Math.min(ANOM_MAX, q.an[c] + (c === ORANGE ? 2 * n : n) * (shiny ? 2 : 1));
   if (shiny) f |= F_TRUE;
   if (c === TEAL || shiny) { if (c === TEAL && !shiny && q.sh > 0) f |= F_PIERCE; q.hp = Math.max(0, q.hp - dmg); }
@@ -2540,8 +2846,8 @@ function applyHit(src, t, c, ty, n, mult, bonus, washed, shiny) {
   if (t !== src) q.lastBy = src;
   switch (ty) {
     case STAR: shuffleArr(q.h); break;
-    case MOON: if (q.ro === GOLEM) f |= F_IMMUNE; else q.bl = Math.max(q.bl, n >= 4 ? 2 : 1); break;
-    case BOLT: if (q.ro === GOLEM) f |= F_IMMUNE; else q.su = Math.max(q.su, 1); break;
+    case MOON: if (hasRole(q, GOLEM)) f |= F_IMMUNE; else q.bl = Math.max(q.bl, n >= 4 ? 2 : 1); break;
+    case BOLT: if (hasRole(q, GOLEM)) f |= F_IMMUNE; else q.su = Math.max(q.su, 1); break;
     case FLAME: q.burns.push([n, BURN_CLASHES, 1, src]); break;
     case DROP: { const w = Math.min(q.h.length, Math.ceil(n / 2)); shuffleArr(q.h); washed.push(...q.h.splice(0, w)); break; }
     case RING: q.cu = Math.max(q.cu, n); break;
@@ -2554,13 +2860,16 @@ function applyHit(src, t, c, ty, n, mult, bonus, washed, shiny) {
 function resolveCard(src, cid, k, t, rd, ev, vanished, aliveStart, dbl) {
   const st = HS.st, P = HS.P, p = P[src], { c, ty, n } = kinfo(k), anon = c === GRAY, shiny = isShiny(st.sd, cid);
   if (ty === GEM) { p.mr = n; p.mrs = shiny; ev.push({ k: 'gm', s: src, cid, c: k }); return; }
-  if (t === src && !rd && p.ro === SAINT && c === GREEN) {
+  if (t === src && !rd && hasRole(p, SAINT) && c === GREEN) {
     const amt = Math.min(st.mx - p.hp, HEAL_PER * n); p.hp += amt;
     ev.push({ k: 'h', s: src, cid, c: k, a: amt, hp: p.hp }); return;
   }
   let targets, discards = [];
   if (t === -1) { targets = aliveStart.filter(x => x !== src); const extra = Math.ceil(p.h.length / 2); shuffleArr(p.h); discards = p.h.splice(0, extra); }
-  else targets = [t];
+  else {
+    targets = [t];
+    if (st.mini === MINI_RICOCHET) { const more = aliveStart.filter(x => x !== src && x !== t && P[x].al); if (more.length) targets.push(pick(more)); }   // Ricochet
+  }
   if (ty === CROWN) p.sh += SHIELD;
   const mult = (p.rg ? 2 : 1) * (p.boost > 0 ? 2 : 1) * dbl, hits = [], washed = [];
   targets.forEach(t0 => {
@@ -2571,6 +2880,12 @@ function resolveCard(src, cid, k, t, rd, ev, vanished, aliveStart, dbl) {
     const r = applyHit(src, victim, c, ty, n, mult, bonus, washed, sh);
     hits.push([victim, r.dmg, r.mask, fl | r.f, P[victim].hp, P[victim].sh, t0]);
     if (ty === HEART && !(fl & F_REFL)) p.hp = Math.min(st.mx, p.hp + n);
+  });
+  // Loot: hits on the hunted player (bounty) or on The Vindicator earn the thrower shiny cards after the clash.
+  if (HS.loot && !isBoss(src)) hits.forEach(h => {
+    const v = h[0]; if (h[1] <= 0 || v === src) return;
+    if (isBoss(v)) (HS.loot[src] = HS.loot[src] || { b: 0, h: 0 }).b = 1;
+    else if (v === st.hunt) { const L = HS.loot[src] = HS.loot[src] || { b: 0, h: 0 }; L.h = Math.min(3, L.h + 1); }
   });
   const e = { k: 'c', s: anon ? -1 : src, cid, c: k, h: hits };
   if (t === -1) e.sw = 1;
@@ -2585,6 +2900,7 @@ function checkKOs(aliveStart, ev) {
   const st = HS.st, kos = [];
   aliveStart.forEach(i => {
     const p = HS.P[i];
+    if (p.al && p.hp <= 0 && isBoss(i)) { bossDown(i, ev); return; }
     if (p.al && p.hp <= 0) {
       p.al = 0; p.hp = 0; p.h = []; p.sh = 0; p.rg = 0; p.mr = 0; p.burns = []; p.boost = 0; p.cu = 0; kos.push(i); st.ko.push(i);
       if (st.dm) { p.ns = 1; p.wt = -1; }     // no more showdowns once a Deathmatch starts: just a ghost
@@ -2602,17 +2918,17 @@ function checkKOs(aliveStart, ev) {
     });
     if (!HS.firstKO) {
       HS.firstKO = true;
-      const left = hAlive(), smart = Math.random() < (DIFF[st.df] || DIFF.normal).smart;
+      const left = hFighters(), smart = Math.random() < (DIFF[st.df] || DIFF.normal).smart;
       if (CFG.bet) kos.forEach(i => {
         const p = HS.P[i]; p.bt = 1; p.bet = -1;
         if (st.seats[i].b && left.length) { p.bet = smart ? left.reduce((a, b) => (HS.P[b].hp + HS.P[b].sh < HS.P[a].hp + HS.P[a].sh ? b : a)) : pick(left); p.bt = 2; }
       });
     }
   }
-  let alive = hAlive();
+  let alive = hFighters();
   if (alive.length <= 1) {
-    HS.P.forEach((p, i) => { if (p.bt === 3) { revive(i, ev); if (p.ro < 0) p.ro = ri(10); } });
-    alive = hAlive();
+    HS.P.forEach((p, i) => { if (p.bt === 3) { revive(i, ev); if (p.ro < 0) giveRoles(p); } });
+    alive = hFighters();
   }
   // Final Showdown: everyone watching the last player standing comes back to fight them.
   // Anyone else who is out becomes a normal spectator for good, so the chain always ends.
@@ -2622,9 +2938,9 @@ function checkKOs(aliveStart, ev) {
       st.fin = (st.fin || 0) + 1;
       HS.P.forEach((p, i) => { if (!p.al && !watchers.includes(i)) p.ns = 1; });
       ev.push({ k: 'fs', s: w, t: watchers, n: st.fin });
-      watchers.forEach(i => { const p = HS.P[i]; revive(i, ev, true); p.wt = -1; p.ro = ri(10); });
+      watchers.forEach(i => { const p = HS.P[i]; revive(i, ev, true); p.wt = -1; giveRoles(p); });
       drawTo(HS.P[w], HAND);
-      alive = hAlive();
+      alive = hFighters();
     }
   }
   // Deathmatch: if any spectator won by voting against the last player standing, everyone involved fights one last time.
@@ -2638,12 +2954,12 @@ function checkKOs(aliveStart, ev) {
       const losers = Object.keys(counts).map(Number);
       ev.push({ k: 'dm', s: w, t: losers, v: voters });
       const W = P[w];
-      Object.assign(W, { hp: 1000, ro: GOLEM, an: Array(10).fill(ANOM_MAX), su: 0, bl: 0 });
+      Object.assign(W, { hp: 1000, ro: GOLEM, ro2: -1, an: Array(10).fill(ANOM_MAX), su: 0, bl: 0 });
       drawTo(W, HAND);
-      losers.forEach(l => { revive(l, ev, 'dm'); P[l].hp = 50; P[l].ro = SWORDS; P[l].h = []; for (let k = 0; k < counts[l]; k++) P[l].h.push(newShinyId()); });
-      voters.forEach(v => { revive(v, ev, 'dm'); P[v].hp = 50; P[v].ro = SAINT; });
+      losers.forEach(l => { revive(l, ev, 'dm'); P[l].hp = 50; P[l].ro = SWORDS; P[l].ro2 = -1; P[l].h = []; for (let k = 0; k < counts[l]; k++) P[l].h.push(newShinyId()); });
+      voters.forEach(v => { revive(v, ev, 'dm'); P[v].hp = 50; P[v].ro = SAINT; P[v].ro2 = -1; });
       P.forEach(p => { p.vote = -1; p.wt = -1; if (!p.al) p.ns = 1; });
-      alive = hAlive();
+      alive = hFighters();
     }
   }
   // Ultra Deathmatch: when a Deathmatch has a winner, the ghost who gifted them the most cards over the whole fight
@@ -2658,12 +2974,12 @@ function checkKOs(aliveStart, ev) {
       ghosts.forEach(i => {
         revive(i, ev, 'ud');
         const p = P[i];
-        p.hp = 100; p.ro = ri(10); p.wt = -1; p.h = [];
+        p.hp = 100; p.ro = ri(10); p.ro2 = -1; p.wt = -1; p.h = [];
         for (let k = 0; k < 10; k++) p.h.push(newShinyId());
         shuffleArr([...Array(10).keys()]).slice(0, 5).forEach(c => { p.an[c] = ANOM_MAX / 2; });   // 5 random meters at half
       });
       drawTo(P[w], HAND);
-      alive = hAlive();
+      alive = hFighters();
     }
   }
   if (alive.length <= 1) {
@@ -2683,21 +2999,26 @@ function revive(i, ev, final) {
   ev.push(final ? { k: 'rv', s: i, f: final === 'dm' ? 2 : final === 'sw' ? 3 : final === 'ud' ? 4 : 1 } : { k: 'rv', s: i });
 }
 function resolveClash(now) {
-  const st = HS.st, P = HS.P, ev = [], aliveStart = hAlive(), dbl = st.dbl ? 2 : 1;
+  const st = HS.st, P = HS.P, ev = [], aliveStart = hAlive(), dbl = (st.dbl ? 2 : 1) * (st.mini === MINI_GLASS ? 2 : 1);
   const vanished = new Set(), cancelled = new Set(), redirect = {}, postAb = [];
+  HS.loot = {};
   P.forEach(p => { if (!p.al) p.km += KARMA_PER; });     // every ghost earns karma each clash
   P.forEach((p, i) => { if (p.al && p.vu > 0) vanished.add(i); });
   shuffleArr(aliveStart.slice()).forEach(i => {
-    const a = HS.abil[i], p = P[i];
-    if (!a || p.skip || p.ab) return;
-    p.ab = 1;
-    switch (p.ro) {
-      case PHANTOM: vanished.add(i); ev.push({ k: 'v', s: i }); break;
-      case WIZARD: if (!P[a.t] || !P[a.t].al) break; if (P[a.t].ro === GOLEM) ev.push({ k: 'x', s: i, t: a.t, im: 1 }); else { cancelled.add(a.t); ev.push({ k: 'x', s: i, t: a.t }); } break;
-      case CHARMER: if (P[a.t] && P[a.t].al && P[a.to] && P[a.to].al) { redirect[a.t] = a.to; ev.push({ k: 'ch', s: i, t: a.t, to: a.to }); } break;
-      case DRAGON: { const tg = aliveStart.filter(x => x !== i); tg.forEach(x => { P[x].an[ORANGE] = Math.min(ANOM_MAX, P[x].an[ORANGE] + 3); }); ev.push({ k: 'dr', s: i, t: tg }); break; }
-      case WOLF: case PIRATE: postAb.push(i); break;
-    }
+    const A = HS.abil[i], p = P[i];
+    if (!A || p.skip) return;
+    rolesOf(p).forEach(ro => {
+      const a = A[ro];
+      if (!a || (p.ab & (1 << ro))) return;
+      p.ab |= 1 << ro;
+      switch (ro) {
+        case PHANTOM: vanished.add(i); ev.push({ k: 'v', s: i }); break;
+        case WIZARD: if (!P[a.t] || !P[a.t].al) break; if (hasRole(P[a.t], GOLEM)) ev.push({ k: 'x', s: i, t: a.t, im: 1 }); else { cancelled.add(a.t); ev.push({ k: 'x', s: i, t: a.t }); } break;
+        case CHARMER: if (P[a.t] && P[a.t].al && P[a.to] && P[a.to].al) { redirect[a.t] = a.to; ev.push({ k: 'ch', s: i, t: a.t, to: a.to }); } break;
+        case DRAGON: { const tg = aliveStart.filter(x => x !== i); tg.forEach(x => { P[x].an[ORANGE] = Math.min(ANOM_MAX, P[x].an[ORANGE] + 3); }); ev.push({ k: 'dr', s: i, t: tg }); break; }
+        case WOLF: case PIRATE: postAb.push([i, ro]); break;
+      }
+    });
   });
   const order = [];
   aliveStart.forEach(i => { if (!P[i].skip) (HS.picks[i] || []).forEach(pk => order.push([i, pk])); });
@@ -2725,20 +3046,30 @@ function resolveClash(now) {
     if (dmg > 0) { p.hp = Math.max(0, p.hp - dmg); bd.push([i, dmg, p.hp, p.sh]); }
   });
   if (bd.length) ev.push({ k: 'bn', d: bd });
-  postAb.forEach(i => {
-    const p = P[i], a = HS.abil[i];
-    if (p.ro === WOLF) {
+  // Shiny loot from the bounty and The Vindicator
+  const lt = [];
+  Object.keys(HS.loot).forEach(k => {
+    const s0 = Number(k), L = HS.loot[k], q = P[s0];
+    if (!q || !q.al || q.hp <= 0) return;
+    let got = 0;
+    for (let j = 0; j < L.h + L.b && q.h.length < GIFT_CAP; j++) { q.h.push(newShinyId()); got++; }
+    if (got) lt.push([s0, got, L.b, L.h]);
+  });
+  if (lt.length) ev.push({ k: 'lt', d: lt });
+  postAb.forEach(([i, ro]) => {
+    const p = P[i], a = HS.abil[i][ro];
+    if (ro === WOLF) {
       const others = aliveStart.filter(x => x !== i && P[x].hp > 0), pool = shuffleArr(others.flatMap(x => P[x].h));
       let k = 0; others.forEach(x => { const len = P[x].h.length; P[x].h = pool.slice(k, k + len); k += len; });
       ev.push({ k: 'w', s: i });
-    } else if (p.ro === PIRATE && P[a.t] && P[a.t].h.length) {
+    } else if (ro === PIRATE && P[a.t] && P[a.t].h.length) {
       const q = P[a.t]; p.h.push(q.h.splice(ri(q.h.length), 1)[0]); ev.push({ k: 'pi', s: i, t: a.t });
     }
   });
   P.forEach(p => { if (p.boost > 0) p.boost--; if (p.vu > 0) p.vu--; });
   const over = checkKOs(aliveStart, ev);
   if (!over) {
-    hAlive().forEach(i => { const p = P[i]; if (p.stone) { p.stone = 0; return; } if (p.h.length < HAND_MAX) p.h.push(newId()); });
+    hAlive().forEach(i => { const p = P[i]; if (p.stone) { p.stone = 0; return; } for (let k = 0, nd = hc('double') || isBoss(i) ? 2 : 1; k < nd && p.h.length < HAND_MAX; k++) p.h.push(newId()); });
     st.ph = 'clash';
   }
   setBatch(ev);
@@ -2750,6 +3081,14 @@ function newRound(now) {
   st.r++; st.cl = 0; st.dbl = 0;
   const revEv = [];
   P.forEach((p, i) => { if (!p.al && p.bt === 3 && st.r >= p.reviveAt) revive(i, revEv); });
+  st.mini = -1; st.hunt = -1;
+  // A defeated Vindicator comes back two rounds later, a quarter tougher.
+  P.forEach((p, i) => {
+    if (!isBoss(i) || p.al || st.r < (HS.bossBack || 0)) return;
+    st.bm = Math.round(st.bm * 1.25);
+    Object.assign(p, { al: 1, hp: st.bm, sh: 0, an: Array(10).fill(0), burns: [], cu: 0, su: 0, bl: 0, h: [], lastBy: -1 });
+    revEv.push({ k: 'rv', s: i, f: 5 });
+  });
   assignRoles();
   const alive = hAlive();
   alive.forEach(i => drawTo(P[i], HAND));
@@ -2769,27 +3108,29 @@ function applyEvent(e, alive, E) {
     case 2: { const hands = alive.map(i => P[i].h); alive.forEach((i, k) => { P[alive[(k + 1) % alive.length]].h = hands[k]; }); break; }
     case 3: E.d = alive.map(i => { const p = P[i], amt = Math.min(st.mx - p.hp, 8); p.hp += amt; return [i, amt, p.hp, p.sh]; }); break;
     case 4: alive.forEach(i => { P[i].sh += 10; }); break;
-    case 5: alive.forEach(i => { if (P[i].ro !== GOLEM) P[i].bl = Math.max(P[i].bl, 1); }); break;
+    case 5: alive.forEach(i => { if (!hasRole(P[i], GOLEM)) P[i].bl = Math.max(P[i].bl, 1); }); break;
     case 6: st.dbl = 1; break;
     case 7: alive.forEach(i => { for (let k = 0; k < 3; k++) P[i].h.push(newId()); }); break;
   }
 }
 function botPick(i) {
+  if (isBoss(i)) { bossPick(i); return; }
   const st = HS.st, p = HS.P[i], d = DIFF[st.df] || DIFF.normal;
   const opps = hAlive().filter(x => x !== i), legalOpps = opps.filter(x => !(p.cmNow & (1 << x)) && !HS.P[x].vu);
   const smart = Math.random() < d.smart, eff = x => HS.P[x].hp + HS.P[x].sh;
-  if (!p.ab && opps.length && Math.random() < d.ability) {
-    const strongest = opps.reduce((a, b) => (eff(b) > eff(a) ? b : a));
-    switch (p.ro) {
-      case WIZARD: HS.abil[i] = { t: smart ? strongest : pick(opps) }; break;
-      case PIRATE: HS.abil[i] = { t: opps.reduce((a, b) => (HS.P[b].h.length > HS.P[a].h.length ? b : a)) }; break;
-      case CHARMER: if (opps.length >= 2) { const t = pick(opps); HS.abil[i] = { t, to: pick(opps.filter(x => x !== t)) }; } break;
-      case PHANTOM: if (p.hp < st.mx * 0.6 || Math.random() < 0.3) HS.abil[i] = { t: -1 }; break;
-      case DRAGON: HS.abil[i] = { t: -1 }; break;
-      case WOLF: if (Math.random() < 0.5) HS.abil[i] = { t: -1 }; break;
+  if (opps.length) rolesOf(p).forEach(ro => {
+    if ((p.ab & (1 << ro)) || Math.random() >= d.ability) return;
+    const A = HS.abil[i] = HS.abil[i] || {}, strongest = opps.reduce((a, b) => (eff(b) > eff(a) ? b : a));
+    switch (ro) {
+      case WIZARD: A[ro] = { t: smart ? strongest : pick(opps) }; break;
+      case PIRATE: A[ro] = { t: opps.reduce((a, b) => (HS.P[b].h.length > HS.P[a].h.length ? b : a)) }; break;
+      case CHARMER: if (opps.length >= 2) { const t = pick(opps); A[ro] = { t, to: pick(opps.filter(x => x !== t)) }; } break;
+      case PHANTOM: if (p.hp < st.mx * 0.6 || Math.random() < 0.3) A[ro] = { t: -1 }; break;
+      case DRAGON: A[ro] = { t: -1 }; break;
+      case WOLF: if (Math.random() < 0.5) A[ro] = { t: -1 }; break;
     }
-  }
-  if (p.ro === BRUTE) {
+  });
+  if (hasRole(p, BRUTE)) {
     if (!p.rg && p.hp > st.mx * 0.55 && Math.random() < d.ability) { p.rg = 1; setBatch([{ k: 'g', s: i, on: 1 }]); }
     else if (p.rg && p.hp < st.mx * 0.3) { p.rg = 0; setBatch([{ k: 'g', s: i, on: 0 }]); }
   }
@@ -2801,7 +3142,7 @@ function botPick(i) {
   else {
     const gems = cards.filter(x => x.ty === GEM), attack = cards.filter(x => x.ty !== GEM);
     if (gems.length && !p.mr && (p.hp < st.mx * 0.7 || !attack.length) && (smart || Math.random() < 0.3)) choice = { cid: best(gems).id, t: i };
-    else if (p.ro === SAINT && p.hp < st.mx * 0.65 && attack.some(x => x.c === GREEN)) choice = { cid: best(attack.filter(x => x.c === GREEN)).id, t: i };
+    else if (hasRole(p, SAINT) && p.hp < st.mx * 0.65 && attack.some(x => x.c === GREEN)) choice = { cid: best(attack.filter(x => x.c === GREEN)).id, t: i };
     else if (attack.length && legalOpps.length) {
       let t = smart ? legalOpps.reduce((a, b) => (eff(b) < eff(a) ? b : a)) : pick(legalOpps), card;
       if (smart) {
@@ -2810,7 +3151,7 @@ function botPick(i) {
         else if (p.sh < 5 && attack.some(x => x.ty === CROWN)) card = best(attack.filter(x => x.ty === CROWN));
         else { const q = HS.P[t], sc = x => x.n + (q.an[x.c] + x.n >= ANOM_MAX ? 3 : 0) + (x.ty === PEAK ? q.h.length / 2 : 0) + (x.sh ? 2 + (q.sh > 0 ? 3 : 0) : 0); card = attack.reduce((a, b) => (sc(b) > sc(a) ? b : a)); }
       } else card = pick(attack);
-      if (p.ro === SWORDS && p.h.length >= 4 && opps.length >= 2 && Math.random() < d.ability * 0.5) t = -1;
+      if (hasRole(p, SWORDS) && p.h.length >= 4 && opps.length >= 2 && Math.random() < d.ability * 0.5) t = -1;
       choice = { cid: card.id, t };
     } else if (gems.length) choice = { cid: gems[0].id, t: i };
   }
@@ -2819,20 +3160,24 @@ function botPick(i) {
     if (kinfo(kindOf(st.sd, choice.cid)).ty === GEM) choice.t = i;
     list.push(choice);
   }
+  if (hc('double') && !p.blNow) {   // double throws: a second normal card
+    const used = new Set(list.map(y => y.cid)), rest = cards.filter(x => !x.sh && x.ty !== GEM && !used.has(x.id));
+    if (rest.length && legalOpps.length) { const c2 = smart ? best(rest) : pick(rest), t2 = pick(legalOpps); if (legalPick(i, c2.id, t2)) list.push({ cid: c2.id, t: t2 }); }
+  }
   if (!p.blNow) cards.forEach(x => {
     if (!x.sh || list.some(y => y.cid === x.id) || Math.random() > (smart ? 0.8 : 0.5)) return;
     const t = x.ty === GEM ? i : (legalOpps.length ? (smart ? legalOpps.reduce((a, b) => (eff(b) < eff(a) ? b : a)) : pick(legalOpps)) : -2);
     if (t !== -2 && legalPick(i, x.id, t)) list.push({ cid: x.id, t });
   });
-  const normals = list.filter(y => !isShiny(st.sd, y.cid));
-  HS.picks[i] = normals.length > 1 ? list.filter(y => isShiny(st.sd, y.cid) || y === normals[0]) : list;
+  const keep = new Set(list.filter(y => !isShiny(st.sd, y.cid)).slice(0, hc('double') ? 2 : 1));
+  HS.picks[i] = list.filter(y => isShiny(st.sd, y.cid) || keep.has(y));
   hpublish();
 }
 function hostToLobby() {
   if (!HS) return;
   clearInterval(HS.tick); HS.tick = 0;
   const st = HS.st;
-  st.seats = st.seats.filter(s => !s.x);
+  st.seats = st.seats.filter(s => !s.x && !s.boss);
   st.ph = 'lobby'; st.P = []; st.h = []; st.cx = null; st.wn = []; st.ko = []; st.r = 0; st.cl = 0; st.ev = -1; st.dbl = 0; st.id = rid();
   HS.P = [];
   hostSeatJoiners();
@@ -2892,13 +3237,13 @@ function removeSeat(i) { if (!HS || HS.st.ph !== 'lobby' || i <= 0 || !HS.st.sea
    Networking: lobby + tables
    ============================================================ */
 const PHASES = new Set(['lobby', 'ready', 'pick', 'clash', 'event', 'over']);
-const EVK = new Set(['c', 'h', 'gm', 'v', 'x', 'ch', 'dr', 'g', 'w', 'pi', 'cu', 'bn', 'ko', 'E', 'R', 'bt', 'rv', 'sr', 'gs', 'fs', 'dm', 'gf', 'wr', 'kp', 'ud']);
+const EVK = new Set(['c', 'h', 'gm', 'v', 'x', 'ch', 'dr', 'g', 'w', 'pi', 'cu', 'bn', 'ko', 'E', 'R', 'bt', 'rv', 'sr', 'gs', 'fs', 'dm', 'gf', 'wr', 'kp', 'ud', 'M', 'hu', 'lt', 'bk']);
 function enc(a) { return a.map(x => (x % 46656).toString(36).padStart(3, '0')).join(''); }
 function dec(v) { return typeof v === 'string' ? (v.match(/[0-9a-z]{3}/g) || []).map(x => parseInt(x, 36)) : Array.isArray(v) ? v.filter(Number.isInteger) : []; }
 function cleanEv(e, si) {
   if (!e || typeof e !== 'object' || !EVK.has(e.k)) return null;
   const o = { k: e.k };
-  if (e.s !== undefined) { if (e.k === 'c' && e.s === -1) o.s = -1; else if (si(e.s)) o.s = e.s; else return null; }
+  if (e.s !== undefined) { if ((e.k === 'c' || e.k === 'gf' || e.k === 'kp') && e.s === -1) o.s = -1; else if (si(e.s)) o.s = e.s; else return null; }
   if (e.t !== undefined) { if (Array.isArray(e.t)) o.t = e.t.filter(si).slice(0, MAX_P); else if (si(e.t)) o.t = e.t; else return null; }
   if (e.to !== undefined) { if (si(e.to)) o.to = e.to; else return null; }
   if (e.cid !== undefined) o.cid = clampInt(e.cid, 0, 1e6);
@@ -2907,12 +3252,13 @@ function cleanEv(e, si) {
   if (Array.isArray(e.d)) o.d = e.d.slice(0, MAX_P).filter(d => Array.isArray(d) && si(d[0])).map(d => [d[0], clampInt(d[1], 0, 9999), clampInt(d[2], -1, 9999), clampInt(d[3], -1, 9999)]);
   if (Array.isArray(e.v)) o.v = e.v.filter(si).slice(0, MAX_P);
   ['x', 'dc'].forEach(k => { if (Array.isArray(e[k])) o[k] = e[k].slice(0, 20).map(v => clampInt(v, 0, 1e6)); });
-  ['sw', 'rd', 'fz', 'an', 'im', 'on', 'a', 'r', 'e', 'hp', 'ok', 'f', 'n'].forEach(k => { if (e[k] !== undefined) o[k] = clampInt(e[k], 0, 9999); });
+  ['sw', 'rd', 'fz', 'an', 'im', 'on', 'a', 'r', 'e', 'hp', 'ok', 'f', 'n', 'sp'].forEach(k => { if (e[k] !== undefined) o[k] = clampInt(e[k], 0, 9999); });
   if (o.k === 'c' && (o.c === undefined || o.s === undefined || !o.h)) return null;
   if (['h', 'gm', 'v', 'x', 'ch', 'dr', 'g', 'w', 'pi', 'bt', 'rv', 'sr', 'gs', 'fs', 'dm', 'gf', 'wr', 'kp', 'ud'].includes(o.k) && o.s === undefined) return null;
   if (o.k === 'kp' && (o.a === undefined || o.a >= SHOP.length)) return null;
   if ((o.k === 'h' || o.k === 'gm') && o.c === undefined) return null;
-  if (['x', 'pi', 'ch', 'bt', 'sr', 'gs', 'gf', 'wr'].includes(o.k) && typeof o.t !== 'number') return null;
+  if (['x', 'pi', 'ch', 'bt', 'sr', 'gs', 'gf', 'wr', 'hu', 'bk'].includes(o.k) && typeof o.t !== 'number') return null;
+  if (o.k === 'M' && (o.e === undefined || o.e >= MINI.length)) return null;
   if (o.k === 'ch' && o.to === undefined) return null;
   if (o.k === 'E' && (o.e === undefined || o.e >= EVENTS.length)) return null;
   if (o.k === 'ko' && !Array.isArray(o.t)) return null;
@@ -2921,14 +3267,15 @@ function cleanEv(e, si) {
 function cleanState(g) {
   try {
     if (!g || typeof g !== 'object' || !Array.isArray(g.seats) || !g.seats.length || !PHASES.has(g.ph)) return null;
-    const seats = g.seats.slice(0, MAX_P).map(s => ({ p: s && typeof s.p === 'string' ? s.p.slice(0, 64) : '', nm: cleanName(s && s.nm), b: s && s.b ? 1 : 0, x: s && s.x ? 1 : 0 }));
+    const seats = g.seats.slice(0, MAX_P).map(s => ({ p: s && typeof s.p === 'string' ? s.p.slice(0, 64) : '', nm: cleanName(s && s.nm), b: s && s.b ? 1 : 0, x: s && s.x ? 1 : 0, boss: s && s.boss ? 1 : 0 }));
     const ns = seats.length, n = clampInt(g.n, MIN_P, MAX_P), game = g.ph !== 'lobby';
     if (game && n !== ns) return null;
     const si = x => Number.isInteger(x) && x >= 0 && x < ns;
     const seatList = v => (Array.isArray(v) ? v.filter(si).slice(0, MAX_P) : []);
     const P = game ? Array.from({ length: ns }, (_, i) => {
       const a = Array.isArray(g.P) && Array.isArray(g.P[i]) ? g.P[i] : [];
-      const out = Array.from({ length: 38 }, (_, j) => clampInt(a[j], j === 2 || j === 28 ? -1 : 0, j === 9 || j === 37 ? 1023 : 1e6));
+      const out = Array.from({ length: 39 }, (_, j) => clampInt(a[j], j === 2 || j === 28 || j === 38 ? -1 : 0, j === 9 || j === 37 ? 1023 : 1e6));
+      if (out[38] > 9) out[38] = -1;
       if (out[28] >= ns) out[28] = -1;
       if (out[2] > 9) out[2] = -1;
       for (let j = 15; j < 25; j++) out[j] = Math.min(out[j], 20);
@@ -2939,7 +3286,7 @@ function cleanState(g) {
     if (g.cx && typeof g.cx === 'object' && Array.isArray(g.cx.ev)) cx = { i: clampInt(g.cx.i, 0, 1e9), ev: g.cx.ev.slice(0, 60).map(e => cleanEv(e, si)).filter(Boolean) };
     const sc = Array.from({ length: ns }, (_, i) => (Array.isArray(g.sc) && Array.isArray(g.sc[i]) ? [clampInt(g.sc[i][0], 0, 1e6), clampInt(g.sc[i][1], 0, 99)] : [0, 0]));
     return { id: String(g.id || '').slice(0, 40), sd: clampInt(g.sd, 0, 2147483647), n, df: DIFF[g.df] ? g.df : 'normal', ph: g.ph, r: clampInt(g.r, 0, 9999),
-      cl: clampInt(g.cl, 0, 10), tl: clampInt(g.tl, 0, 600000), ev: clampInt(g.ev, -1, EVENTS.length - 1), dbl: g.dbl ? 1 : 0, fin: clampInt(g.fin, 0, 99), vw: seatList(g.vw), dm: clampInt(g.dm, 0, 2), cfg: cleanCfg(g.cfg), xe: clampInt(g.xe, 0, MAX_P), mx: clampInt(g.mx, 1, 1000),
+      cl: clampInt(g.cl, 0, 10), tl: clampInt(g.tl, 0, 600000), ev: clampInt(g.ev, -1, EVENTS.length - 1), dbl: g.dbl ? 1 : 0, fin: clampInt(g.fin, 0, 99), vw: seatList(g.vw), dm: clampInt(g.dm, 0, 2), cfg: cleanCfg(g.cfg), fn: clampInt(g.fn, 0, MAX_P), mini: clampInt(g.mini, -1, MINI.length - 1), hunt: si(g.hunt) ? g.hunt : -1, bm: clampInt(g.bm, 1, 9999), xe: clampInt(g.xe, 0, MAX_P), mx: clampInt(g.mx, 1, 1000),
       seats, P, h, cx, wn: seatList(g.wn), ko: seatList(g.ko), sc };
   } catch (e) { return null; }
 }
@@ -3294,7 +3641,7 @@ function renderTable() {
     <h2>${solo ? 'Table setup' : 'Table'}</h2>
     ${!solo ? `<div class="code-row"><span class="code">${esc(tableCode.toUpperCase())}</span>${host ? '<button class="btn ghost sm" id="btnCopy" type="button">Copy code</button>' : ''}</div>
       <p class="note">${host ? (room && room.p2p ? 'Friends open this site, press <b>Play with friends</b> and type this code.' : 'Friends join from <b>Play with friends</b> with this code. They need access to this page on claude.ai.') : 'You joined this table.'}</p>` : ''}
-    <div class="chips"><span class="chip">${sizeN} players</span><span class="chip">${maxHpFor(sizeN)} HP each</span><span class="chip">${HAND}-card hands</span><span class="chip">${CLASHES} clashes a round</span><span class="chip">${PICK_MS / 1000}s picks</span></div>
+    <div class="chips"><span class="chip">${sizeN} players</span><span class="chip">${maxHpFor(sizeN)} HP each</span><span class="chip">${HAND}-card hands</span><span class="chip">${CLASHES} clashes a round</span><span class="chip">${PICK_MS / 1000}s picks</span>${chaosChip(n)}</div>
     <div class="seat-list">${rows}</div>
     ${host ? `
       <p class="section-label">Bot difficulty</p>
@@ -3326,10 +3673,17 @@ function renderTable() {
   });
   $('#btnLeave').addEventListener('click', () => { sfx('click'); leaveTable(); });
 }
+/* Which chaos twists this table size switches on, for the setup screen. */
+function chaosChip(n) {
+  const on = [['dual', 'Dual roles'], ['double', 'Double throws'], ['mini', 'Mini events'], ['boss', BOSS_NAME], ['spirits', 'Restless spirits'], ['bounty', 'Bounty']].filter(([k]) => chaosOn(k, n));
+  return on.length ? `<span class="chip chaos" title="${esc(on.map(x => x[1]).join(', '))}">🌀 ${on.length === 6 ? 'All chaos twists on' : on.map(x => x[1]).join(' · ')}</span>` : '';
+}
 /* Table settings in the setup screen: the host changes them, everyone else sees them. */
 let rulesOpen = false;
 function cfgText(d, v, sizeN) {
   if (d.bool) return v ? 'On' : 'Off';
+  if (d.tri) return TRI[v] || 'Off';
+  if (d.pre) return d.pre + v;
   if (d.k === 'hp' && !v) return `Auto (${60 + 5 * sizeN})`;
   return v + (d.unit || '');
 }
@@ -3338,7 +3692,7 @@ function rulesHTML(host, sizeN) {
   let grp = '';
   const rows = CFG_DEF.map(d => {
     const v = c[d.k], head = d.grp !== grp ? `<div class="cfg-grp">${(grp = d.grp)}</div>` : '';
-    const lo = d.vals ? v <= d.vals[0] : v <= d.min, hi = d.vals ? v >= d.vals[d.vals.length - 1] : v >= d.max;
+    const lo = d.tri ? v <= 0 : d.vals ? v <= d.vals[0] : v <= d.min, hi = d.tri ? v >= 2 : d.vals ? v >= d.vals[d.vals.length - 1] : v >= d.max;
     const ctl = !host ? `<span class="cfg-val">${esc(cfgText(d, v, sizeN))}</span>`
       : d.bool ? `<button type="button" class="cfg-tog${v ? ' on' : ''}" data-cfg="${d.k}" data-d="0" aria-pressed="${!!v}" aria-label="${esc(d.label)}"><i></i></button>`
       : `<span class="cfg-step"><button type="button" data-cfg="${d.k}" data-d="-1"${lo ? ' disabled' : ''} aria-label="Less ${esc(d.label)}">−</button><span class="cfg-val">${esc(cfgText(d, v, sizeN))}</span><button type="button" data-cfg="${d.k}" data-d="1"${hi ? ' disabled' : ''} aria-label="More ${esc(d.label)}">+</button></span>`;
@@ -3352,6 +3706,7 @@ function stepCfg(k, dir) {
   const d = CFG_DEF.find(x => x.k === k); if (!d) return;
   const c = { ...HS.st.cfg }, v = c[k];
   if (d.bool) c[k] = v ? 0 : 1;
+  else if (d.tri) c[k] = clamp(v + dir, 0, 2);
   else if (d.vals) { let i = d.vals.indexOf(v); if (i < 0) i = d.vals.findIndex(x => x >= v); c[k] = d.vals[clamp(i + dir, 0, d.vals.length - 1)]; }
   else c[k] = clamp(v + dir * (d.step || 1), d.min, d.max);
   if (k === 'hand' && c.handMax < c.hand) c.handMax = c.hand;
@@ -3370,6 +3725,7 @@ function renderOver() {
   const wn = V.wn || [], vw = (V.vw || []).filter(i => !wn.includes(i));
   const order = [...wn, ...vw, ...[...(V.ko || [])].reverse().filter(i => !wn.includes(i) && !vw.includes(i))];
   V.seats.forEach((_, i) => { if (!order.includes(i)) order.push(i); });
+  for (let k = order.length - 1; k >= 0; k--) if (isBossSeat(order[k])) order.splice(k, 1);   // The Vindicator isn't ranked
   const nm = i => (i === mySeat ? 'You' : esc(V.seats[i].nm));
   const title = vw.includes(mySeat) ? 'You win! Your vote flipped'
     : wn.length === 1 ? (wn[0] === mySeat ? 'You win!' : `${nm(wn[0])} wins`) : wn.length > 1 ? `${wn.map(nm).join(' & ')} tie` : 'Nobody survived';
