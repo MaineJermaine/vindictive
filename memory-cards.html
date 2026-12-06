@@ -448,7 +448,7 @@ button:focus-visible, input:focus-visible{outline:3px solid var(--gold); outline
 .shop-menu button:hover:not(:disabled){background:#efe9ff}
 .shop-menu button:disabled{opacity:.45; cursor:default}
 @media (hover:hover) and (pointer:fine){
-  .act [data-key]::after{content:attr(data-key); display:inline-block; margin-left:8px; font:900 .66rem/1 var(--f-body); padding:3px 6px; border-radius:6px; background:rgba(255,255,255,.28); vertical-align:2px}
+  [data-key]::after{content:attr(data-key); display:inline-block; margin-left:8px; font:900 .66rem/1 var(--f-body); padding:3px 6px; border-radius:6px; background:rgba(255,255,255,.28); vertical-align:2px}
 }
 .chipst.hunt{background:#ff2d55}
 .plate.boss{background:linear-gradient(180deg,#3a0d22,#24081a); color:#ffe3ec; box-shadow:0 0 0 3px #ff4a5c, 0 4px 0 3px #8a1030, 0 8px 18px rgba(255,40,80,.35)}
@@ -570,7 +570,7 @@ button:focus-visible, input:focus-visible{outline:3px solid var(--gold); outline
     <p class="note" style="margin-bottom:16px">Be the last player standing. The numbers below are the defaults: the host can change them under <b>Game settings</b> when setting up a table.</p>
     <p class="section-label">Clash turns</p>
     <p class="rules-p">Everyone picks one card and a target (plus any shiny extras) at the same time, in secret, within 8 seconds. Then every card fires at once. That's one clash. After each clash you draw 1 card (up to 7). A round is 5 clashes. At the start of each round, roles reshuffle, hands refill to 5, and a random event hits the table.</p>
-    <p class="rules-p"><b>Quick controls:</b> click several shiny cards (or a second card with double throws), then tap a player to throw them all. Press <b>A</b> to select every card you can throw, <b>G</b> and <b>H</b> for your role abilities, and <b>Esc</b> to cancel. In the ghost shop, right-click an item to keep buying it or to give it your own hotkey for quick buys.</p>
+    <p class="rules-p"><b>Quick controls:</b> click several shiny cards (or a second card with double throws), then tap a player to throw them all. Press <b>A</b> to select every card you can throw, <b>G</b> and <b>H</b> for your role abilities, and <b>Esc</b> to cancel. <b>Any button can have a hotkey:</b> right-click it (or long-press it) and choose <b>Set a hotkey</b>. A, G and H can be changed the same way. In the ghost shop, the same menu also lets you keep buying an item.</p>
     <p class="section-label">Secret roles</p>
     <ul class="rule-list" id="rulesRoles"></ul>
     <p class="section-label">Cards (numbered 1 to 5)</p>
@@ -2042,16 +2042,19 @@ function renderAct() {
       ? `<div class="act-label">Your secret role${roles.length > 1 ? 's' : ''}</div><div class="act-head"><span class="act-dot"></span><span class="act-name">${roles.length ? roles.map(r => r.name).join(' + ') : 'None'}</span></div>`
       : `<div class="act-label">You're a ghost</div><div class="act-head"><span class="act-name ghost-km">👻 ${karmaLeft(p)} karma</span></div>`) +
     (!p.al ? `<p class="act-desc">${esc(outHint(p))}</p>` : roles.map(r => `<p class="act-desc">${roles.length > 1 ? `<b>${r.name}:</b> ` : ''}${esc(r.desc)}</p>`).join('')) +
-    (btns.length ? `<div class="stack-gap" style="gap:8px">${btns.map((b, k) => `<button type="button" class="btn sm ${b.kind}"${k === 0 ? ' id="abilityBtn"' : ''} data-ab="${b.ro}"${b.off ? ' disabled' : ''}></button>`).join('')}</div>` : '') +
+    (btns.length ? `<div class="stack-gap" style="gap:8px">${btns.map((b, k) => `<button type="button" class="btn sm ${b.kind}"${k === 0 ? ' id="abilityBtn"' : ''} data-ab="${b.ro}" data-hk="ab${rolesOf(p).indexOf(b.ro) + 1}"${b.off ? ' disabled' : ''}></button>`).join('')}</div>` : '') +
     (p.al && spec.length ? `<div class="act-label" style="margin-top:10px">Spectator powers kept</div>` : '') +
-    (spec.length ? `<div class="stack-gap" style="gap:8px">${spec.map((s, k) => `<button type="button" class="btn sm ${s.kind}" data-sp="${k}"${s.off ? ' disabled' : ''}></button>`).join('')}</div>` : '') +
+    (spec.length ? `<div class="stack-gap" style="gap:8px">${spec.map((s, k) => `<button type="button" class="btn sm ${s.kind}" data-sp="${k}" data-act="${s.act}"${s.act ? ` data-hk="sp-${s.act}"` : ''}${s.off ? ' disabled' : ''}></button>`).join('')}</div>` : '') +
     `<div class="act-state">${esc(state)}</div>` + (gstate ? `<div class="act-state info">${esc(gstate)}</div>` : '');
   actEl.querySelectorAll('[data-ab]').forEach(el => {
     const b = btns.find(x => x.ro === Number(el.dataset.ab)); if (!b) return;
-    el.textContent = b.label; el.dataset.key = rolesOf(p).indexOf(b.ro) === 0 ? 'G' : 'H';
+    el.textContent = b.label;
     el.addEventListener('click', () => onAbility(b.ro));
   });
-  actEl.querySelectorAll('[data-sp]').forEach(el => { const s = spec[Number(el.dataset.sp)]; el.textContent = s.label; el.addEventListener('click', () => onSpectate(s.act)); });
+  actEl.querySelectorAll('[data-sp]').forEach(el => {
+    const s = spec[Number(el.dataset.sp)]; el.textContent = s.label;
+    el.addEventListener('click', () => onSpectate(s.act));
+  });
   layoutAct();
 }
 
@@ -2125,12 +2128,11 @@ function renderShop() {
   if (shopEl._key !== key) {
     shopEl._key = key;
     const evCost = SHOP[K_EVENT].cost;
-    const evs = `<div class="shop-sub">${[`<button type="button" class="shop-ev" data-e="-1"${km < evCost ? ' disabled' : ''}><span>Random event</span><span class="si-cost">${evCost}</span></button>`,
-      ...EVENTS.map((E, j) => `<button type="button" class="shop-ev" data-e="${j}"${km < evCost + EVENT_PICK ? ' disabled' : ''} title="${esc(E.desc)}"><span>${esc(E.name)}</span><span class="si-cost">${evCost + EVENT_PICK}</span></button>`)].join('')}</div>`;
+    const evs = `<div class="shop-sub">${[`<button type="button" class="shop-ev" data-e="-1" data-hk="ev--1"${km < evCost ? ' disabled' : ''}><span>Random event</span><span class="si-cost">${evCost}</span></button>`,
+      ...EVENTS.map((E, j) => `<button type="button" class="shop-ev" data-e="${j}" data-hk="ev-${j}"${km < evCost + EVENT_PICK ? ' disabled' : ''} title="${esc(E.desc)}"><span>${esc(E.name)}</span><span class="si-cost">${evCost + EVENT_PICK}</span></button>`)].join('')}</div>`;
     const row = k => {
       const it = SHOP[k], why = shopWhyNot(k, me, V);
-      const hk = shopKeyOf(k);
-      return `<button type="button" class="shop-item${k === K_EVENT && shopEvt ? ' open' : ''}" data-k="${k}"${why ? ' disabled' : ''}><span class="si-ic">${it.icon}</span><span class="si-txt"><b>${esc(it.name)}</b><small>${esc(why && !why.startsWith('Needs') ? why : it.desc)}</small></span>${hk ? `<kbd class="si-key">${esc(hk.toUpperCase())}</kbd>` : ''}<span class="si-cost">${it.cost}</span></button>` + (k === K_EVENT && shopEvt ? evs : '');
+      return `<button type="button" class="shop-item${k === K_EVENT && shopEvt ? ' open' : ''}" data-k="${k}" data-hk="shop-${k}"${why ? ' disabled' : ''}><span class="si-ic">${it.icon}</span><span class="si-txt"><b>${esc(it.name)}</b><small>${esc(why && !why.startsWith('Needs') ? why : it.desc)}</small></span><span class="si-cost">${it.cost}</span></button>` + (k === K_EVENT && shopEvt ? evs : '');
     };
     const grp = (title, g) => `<div class="shop-grp">${title}</div>` + SHOP.map((it, k) => (it.grp === g ? row(k) : '')).join('');
     shopEl.innerHTML = `<div class="shop-head"><span>👻 Ghost shop</span><span class="shop-km">${km} karma</span><button type="button" class="shop-x" aria-label="Close the shop">×</button></div><div class="shop-tip">Right-click an item to keep buying it or give it a hotkey.</div><div class="shop-body">${grp('Help the living', 'help')}${grp('Troll the living', 'troll')}${grp('Special', 'self')}</div>`;
@@ -2142,16 +2144,36 @@ function renderShop() {
   const y = clamp(a.bottom - sr.top - h, 6, Math.max(6, sr.height - h - 6));
   shopEl.style.transform = `translate(${x}px,${y}px)`;
 }
-/* Shop hotkeys: your own key per item, remembered on this device. A, G and H stay the game's own. */
-let shopKeys = {}, keyWait = -1;
-try { shopKeys = JSON.parse(localStorage.getItem('vd-shopkeys') || '{}') || {}; } catch (e) { shopKeys = {}; }
-const shopKeyOf = k => Object.keys(shopKeys).find(c => shopKeys[c] === k) || '';
-function setShopKey(c, k) {
-  Object.keys(shopKeys).forEach(x => { if (shopKeys[x] === k || x === c) delete shopKeys[x]; });
-  if (c) shopKeys[c] = k;
-  try { localStorage.setItem('vd-shopkeys', JSON.stringify(shopKeys)); } catch (e) {}
-  shopEl._key = ''; renderShop();
+/* Hotkeys for any button: right-click (or long-press) a button to give it a key; the key then presses it.
+   Buttons are named by data-hk (built by the game) or their id. A, G and H start out bound and can be changed.
+   Remembered on this device. */
+const HK_DEFAULT = { a: 'selall', g: 'ab1', h: 'ab2' };
+let hotkeys = {}, keyWait = '';
+try {
+  hotkeys = JSON.parse(localStorage.getItem('vd-hotkeys') || 'null');
+  if (!hotkeys || typeof hotkeys !== 'object') {
+    hotkeys = { ...HK_DEFAULT };
+    const old = JSON.parse(localStorage.getItem('vd-shopkeys') || '{}') || {};   // keys from the older shop-only hotkeys
+    Object.keys(old).forEach(c => { hotkeys[c] = old[c] === 'gift' ? 'sp-gift' : 'shop-' + old[c]; });
+  }
+} catch (e) { hotkeys = { ...HK_DEFAULT }; }
+const keyOf = id => Object.keys(hotkeys).find(c => hotkeys[c] === id) || '';
+const hkIdOf = el => (el && (el.dataset.hk || el.id)) || '';
+function setHotkey(c, id) {
+  Object.keys(hotkeys).forEach(x => { if (hotkeys[x] === id || x === c) delete hotkeys[x]; });
+  if (c) hotkeys[c] = id;
+  try { localStorage.setItem('vd-hotkeys', JSON.stringify(hotkeys)); } catch (e) {}
+  shopEl._key = ''; actEl._key = ''; paintKeys();
 }
+/* Show each bound key as a small badge on its button. */
+function paintKeys() {
+  document.querySelectorAll('[data-hk], button[id]').forEach(el => {
+    const k = keyOf(hkIdOf(el)).toUpperCase();
+    if ((el.dataset.key || '') !== k) { if (k) el.dataset.key = k; else delete el.dataset.key; }
+  });
+}
+let paintT = 0;
+new MutationObserver(() => { if (!paintT) paintT = requestAnimationFrame(() => { paintT = 0; paintKeys(); }); }).observe(document.body, { childList: true, subtree: true });
 /* Buy an item as if it was clicked: items with a target arm it (tap a player), others buy right away. */
 function quickBuy(k, repeat) {
   const p = meP(), it = SHOP[k]; if (!p || !it) return;
@@ -2162,36 +2184,54 @@ function quickBuy(k, repeat) {
   if (!it.tg) { ghostSend(['kb', k, -1, -1], it.name, it.cost); refreshUI(); return; }
   buyK = k; buyT = -1; buyRepeat = !!repeat; mode = 'buy'; shopOpen = false; refreshUI();
 }
-// Right-click (or long-press) an item: keep buying it, or give it a hotkey.
-const shopMenu = document.createElement('div'); shopMenu.className = 'shop-menu'; shopMenu.hidden = true; stage.appendChild(shopMenu);
-function closeShopMenu() { shopMenu.hidden = true; }
-shopEl.addEventListener('contextmenu', e => {
-  const b = e.target.closest('.shop-item'), ev = e.target.closest('.shop-ev');
-  if (!b && !ev) return;
-  e.preventDefault();
-  if (ev) {
-    if (ev.disabled) return;
-    const j = Number(ev.dataset.e);
-    ghostSend(['kb', K_EVENT, j, -1], j >= 0 ? `Event: ${EVENTS[j].name}` : 'Random event', SHOP[K_EVENT].cost + (j >= 0 ? EVENT_PICK : 0));
-    renderShop(); return;
+const ghostShopReady = () => { const p = meP(); return !!V && !!p && !p.al && seated() && CFG.shop && ['pick', 'clash', 'event'].includes(V.ph); };
+/* Press whatever a hotkey is bound to. */
+function triggerHk(id) {
+  if (id === 'selall') { const p = meP(); if (V && p && p.al && V.ph === 'pick' && seated()) { selectAll(); return true; } return false; }
+  let m = /^shop-(\d+)$/.exec(id);
+  if (m) { if (!ghostShopReady()) return false; quickBuy(Number(m[1]), false); return true; }
+  m = /^ev-(-?\d+)$/.exec(id);
+  if (m) {
+    if (!ghostShopReady()) return false;
+    const j = Number(m[1]), cost = SHOP[K_EVENT].cost + (j >= 0 ? EVENT_PICK : 0), p = meP();
+    if (karmaLeft(p) < cost) { toast(`Needs ${cost} karma.`); return true; }
+    ghostSend(['kb', K_EVENT, j, -1], j >= 0 ? `Event: ${EVENTS[j].name}` : 'Random event', cost); refreshUI(); return true;
   }
-  const k = Number(b.dataset.k), it = SHOP[k], key = shopKeyOf(k);
-  sfx('click');
-  shopMenu.innerHTML = `<div class="sm-title">${it.icon} ${esc(it.name)}</div>` +
-    (it.tg ? `<button type="button" data-m="keep"${b.disabled ? ' disabled' : ''}>Keep buying it</button>` : '') +
+  const el = document.querySelector(`[data-hk="${id}"]`) || document.getElementById(id);
+  if (!el || !el.offsetParent) return false;     // not on screen right now
+  if (el.disabled) { if (id === 'sp-gift') toast("You've already sent a gift this clash."); return true; }
+  el.click(); return true;
+}
+function hotkey(k) { const id = hotkeys[k]; return id ? triggerHk(id) : false; }
+/* The menu a right-click opens: keep buying (shop items with a target), and set or remove its hotkey. */
+const shopMenu = document.createElement('div'); shopMenu.className = 'shop-menu'; shopMenu.hidden = true; document.body.appendChild(shopMenu);
+function closeShopMenu() { shopMenu.hidden = true; }
+function hkLabel(el) {
+  const id = hkIdOf(el), m = /^shop-(\d+)$/.exec(id);
+  if (m && SHOP[Number(m[1])]) return SHOP[Number(m[1])].icon + ' ' + SHOP[Number(m[1])].name;
+  return (el.textContent || id).replace(/\s+/g, ' ').trim().slice(0, 40) || 'This button';
+}
+document.addEventListener('contextmenu', e => {
+  const el = e.target.closest('[data-hk], button[id]');
+  if (!el || el.closest('.shop-menu')) return;
+  e.preventDefault(); sfx('click');
+  const id = hkIdOf(el), key = keyOf(id), m = /^shop-(\d+)$/.exec(id), it = m ? SHOP[Number(m[1])] : null;
+  shopMenu.innerHTML = `<div class="sm-title"></div>` +
+    (it && it.tg ? `<button type="button" data-m="keep"${el.disabled ? ' disabled' : ''}>Keep buying it</button>` : '') +
     `<button type="button" data-m="key">${key ? `Change hotkey (${esc(key.toUpperCase())})` : 'Set a hotkey'}</button>` +
     (key ? '<button type="button" data-m="clear">Remove hotkey</button>' : '');
-  shopMenu.dataset.k = k; shopMenu.hidden = false;
-  const sr = stage.getBoundingClientRect(), w = shopMenu.offsetWidth, h = shopMenu.offsetHeight;
-  shopMenu.style.transform = `translate(${clamp(e.clientX - sr.left, 6, sr.width - w - 6)}px,${clamp(e.clientY - sr.top, 6, sr.height - h - 6)}px)`;
+  shopMenu.querySelector('.sm-title').textContent = hkLabel(el);
+  shopMenu.dataset.id = id; shopMenu.dataset.name = hkLabel(el); shopMenu.hidden = false;
+  const w = shopMenu.offsetWidth, h = shopMenu.offsetHeight;
+  shopMenu.style.transform = `translate(${clamp(e.clientX, 6, innerWidth - w - 6)}px,${clamp(e.clientY, 6, innerHeight - h - 6)}px)`;
 });
 shopMenu.addEventListener('click', e => {
-  const m = e.target.closest('[data-m]'); if (!m || m.disabled) return;
-  const k = Number(shopMenu.dataset.k);
+  const b = e.target.closest('[data-m]'); if (!b || b.disabled) return;
+  const id = shopMenu.dataset.id, m = /^shop-(\d+)$/.exec(id);
   closeShopMenu(); sfx('click');
-  if (m.dataset.m === 'keep') quickBuy(k, true);
-  else if (m.dataset.m === 'clear') setShopKey('', k);
-  else { keyWait = k; toast(`Press a letter or number key for ${SHOP[k].name}. Esc cancels.`); }
+  if (b.dataset.m === 'keep' && m) quickBuy(Number(m[1]), true);
+  else if (b.dataset.m === 'clear') { setHotkey('', id); toast('Hotkey removed.'); }
+  else { keyWait = id; toast(`Press a letter or number key for "${shopMenu.dataset.name}". Esc cancels.`); }
 });
 document.addEventListener('pointerdown', e => { if (!shopMenu.hidden && !shopMenu.contains(e.target)) closeShopMenu(); }, true);
 shopEl.addEventListener('click', e => {
@@ -2340,23 +2380,7 @@ function selectAll() {
   if (sel >= 0 && selList().length === ids.length) { sel = -1; selMore = []; } else { sel = ids[0]; selMore = ids.slice(1); }
   sfx('click'); refreshUI();
 }
-function hotkey(k) {
-  const p = meP();
-  if (!V || !inTable || !p || !seated()) return false;
-  if (!p.al) {   // ghosts: shop hotkeys
-    const item = shopKeys[k];
-    if (item == null || !CFG.shop || !['pick', 'clash', 'event'].includes(V.ph)) return false;
-    quickBuy(item, false); return true;
-  }
-  if (V.ph !== 'pick') return false;
-  if (k === 'g' || k === 'h') {
-    const ro = rolesOf(p)[k === 'g' ? 0 : 1]; if (ro == null) return false;
-    const b = abilityButton(p, ro); if (b && !b.off) onAbility(ro);
-    return true;
-  }
-  if (k === 'a') { selectAll(); return true; }
-  return false;
-}
+/* (hotkey() lives with the hotkey system above) */
 function lockMany(ids, tgt) { ids.forEach(id => lockPick(id, tgt, true)); sel = -1; selMore = []; sfx('lock'); refreshUI(); }
 function lockPick(cid, tgt, quiet) {
   if (myBlind()) { myPicks.forEach(x => sendAct(['u', x.cid])); myPicks = []; }
@@ -2426,16 +2450,16 @@ function onAbility(ro) {
   refreshUI();
 }
 document.addEventListener('keydown', e => {
-  // Waiting for a key to bind to a shop item
-  if (keyWait >= 0) {
+  // Waiting for a key to bind to a button
+  if (keyWait) {
     e.preventDefault();
-    const c = e.key.toLowerCase(), k = keyWait;
-    if (e.key === 'Escape') { keyWait = -1; toast('No hotkey set.'); return; }
+    const c = e.key.toLowerCase(), id = keyWait;
+    if (e.key === 'Escape') { keyWait = ''; toast('No hotkey set.'); return; }
     if (!/^[a-z0-9]$/.test(c)) { toast('Use a letter or number key. Esc cancels.'); return; }
-    if ('agh'.includes(c)) { toast('A, G and H are already used. Pick another key.'); return; }
-    keyWait = -1; setShopKey(c, k); toast(`${SHOP[k].name} is on ${c.toUpperCase()}. Press it to quick-buy.`); return;
+    const was = hotkeys[c]; keyWait = ''; setHotkey(c, id);
+    toast(`Hotkey ${c.toUpperCase()} set${was && was !== id ? '. It was on another button, which lost it' : ''}.`); return;
   }
-  // Hotkeys: A selects every card you can throw, G and H use your first and second role abilities.
+  // Hotkeys (A selects all cards, G and H use role abilities, plus any the player set)
   const typing = e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.isContentEditable);
   if (!typing && !e.ctrlKey && !e.metaKey && !e.altKey && !e.repeat && hotkey(e.key.toLowerCase())) { e.preventDefault(); return; }
   if (e.key !== 'Escape') return;
