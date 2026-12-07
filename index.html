@@ -553,6 +553,106 @@ button:focus-visible, input:focus-visible{outline:3px solid var(--gold); outline
   .panel.pop, .hero-cards .mini-card, .zone.targetable, .avatar .eyes, .am.max, .act.pop, .shiny .front::before{animation:none}
   .card, .plate, .zone{transition-duration:.25s}
 }
+
+/* ---------- The Devil ---------- */
+.stage.hell{
+  background:
+    radial-gradient(ellipse 70% 60% at 50% 45%, rgba(255,110,60,.16), transparent 70%),
+    radial-gradient(circle at 1px 1px, rgba(0,0,0,.14) 1px, transparent 1.6px) 0 0/8px 8px,
+    linear-gradient(180deg, #6a1222, #2a0610);
+  box-shadow: inset 0 0 0 7px #3d0812, inset 0 0 0 10px rgba(255,90,50,.14), inset 0 -18px 40px rgba(0,0,0,.3), 0 10px 0 #14030a, 0 18px 40px rgba(0,0,0,.45);
+}
+.stage.hell::before{content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none; opacity:.55;
+  background-image:radial-gradient(circle, rgba(255,160,70,.9) 0 1.4px, transparent 2px), radial-gradient(circle, rgba(255,90,40,.8) 0 1px, transparent 1.6px);
+  background-size:120px 140px, 70px 90px; background-position:0 0, 35px 50px; animation:embers 7s linear infinite}
+@keyframes embers{to{background-position:0 -280px, 35px -130px}}
+.plate.devil{background:linear-gradient(180deg,#4a0714,#1e0208); color:#ffe0e6; box-shadow:0 0 0 3px #ff3b3b, 0 4px 0 3px #7a0717, 0 0 22px rgba(255,50,50,.55), 0 8px 18px rgba(0,0,0,.4)}
+.plate.devil .hpt, .plate.devil .hpt b, .plate.devil .prow2{color:#ffc2cc}
+.plate.devil .hpbar{background:#3a0610}
+.plate.devil .hpbar .hpf{background:linear-gradient(90deg,#ff1f3d,#ff8a3d)}
+.plate.devil .prole{background:#ff2d3d !important}
+.avatar .horns{display:none}
+.avatar.devil .horns{display:inline; fill:#2a0408; stroke:#ffcfb0; stroke-width:1}
+.avatar.devil .head{fill:#d8142e}
+.avatar.devil .eyes{fill:#ffe14d}
+.avatar.devil .bot-ant{display:none}
+.chipst.devil{background:#ff2d3d}
+/* Pillars of Naraka (in front of a player's avatar) and Soul Cages (over a player's hand) */
+.pillar{position:absolute; left:0; top:0; z-index:755; width:40px; height:86px; pointer-events:none; transition:transform .5s cubic-bezier(.22,1,.36,1)}
+.pl-col{position:absolute; inset:10px 4px 16px; border-radius:4px; transform-origin:50% 100%;
+  background:linear-gradient(90deg,#2a1214,#6b3a33 35%,#8a4d42 50%,#4a2220 80%,#2a1214);
+  box-shadow:0 -6px 0 -1px #5a2a26, 0 6px 0 -1px #3a1a1a, 0 0 12px rgba(255,60,40,.55), inset 0 0 0 1px rgba(0,0,0,.4)}
+.pl-col::before{content:""; position:absolute; left:4px; right:4px; top:30%; height:40%; border-radius:3px; opacity:.85;
+  background:repeating-linear-gradient(180deg, rgba(255,80,40,.85) 0 3px, transparent 3px 8px)}
+.pl-col::after{content:""; position:absolute; inset:0; opacity:var(--dmg,0);
+  background:linear-gradient(115deg, transparent 40%, #120404 41% 44%, transparent 45%), linear-gradient(60deg, transparent 55%, #120404 56% 58%, transparent 59%), linear-gradient(160deg, transparent 20%, #120404 21% 23%, transparent 24%)}
+.pl-hp{position:absolute; left:50%; bottom:0; transform:translateX(-50%); font:900 .62rem/1 var(--f-body); color:#fff; background:#7a2a20; padding:3px 6px; border-radius:99px; white-space:nowrap; box-shadow:0 2px 0 rgba(0,0,0,.35)}
+.pillar.rise .pl-col{animation:plRise .75s cubic-bezier(.2,1.4,.4,1)}
+@keyframes plRise{from{transform:scaleY(0)}}
+.cage{position:absolute; left:0; top:0; z-index:350; pointer-events:none; box-sizing:border-box; border-radius:12px; transition:transform .5s cubic-bezier(.22,1,.36,1), width .5s, height .5s}
+.cg-bars{position:absolute; inset:0; border-radius:inherit; border:4px solid #3a3f4c; border-top-width:7px; border-bottom-width:7px;
+  background:repeating-linear-gradient(90deg, transparent 0 15px, #4a5263 15px 19px, #9aa4b8 19px 20px, transparent 20px 26px);
+  box-shadow:0 0 14px rgba(160,60,255,.55), inset 0 0 18px rgba(120,40,200,.35)}
+.cg-bars::after{content:""; position:absolute; inset:0; opacity:var(--dmg,0); background:linear-gradient(100deg, transparent 45%, rgba(255,255,255,.75) 46% 47%, transparent 48%), linear-gradient(70deg, transparent 62%, rgba(255,255,255,.6) 63% 64%, transparent 65%)}
+.cage.drop .cg-bars{animation:cgDrop .6s cubic-bezier(.3,1.5,.5,1)}
+@keyframes cgDrop{from{transform:translateY(-140%); opacity:0}}
+.cg-hp{position:absolute; left:50%; top:-12px; transform:translateX(-50%); font:900 .66rem/1 var(--f-body); color:#fff; background:#5b34c2; padding:4px 8px; border-radius:99px; white-space:nowrap; box-shadow:0 2px 0 rgba(0,0,0,.35)}
+/* Flashbang: a white glare over your own hand, and no sign of what you selected */
+.flash-glare{position:absolute; left:0; top:0; z-index:355; pointer-events:none; border-radius:30px;
+  background:radial-gradient(ellipse at 50% 55%, #fff 0 55%, rgba(255,255,255,.93) 70%, rgba(255,255,255,0) 100%); animation:glare 1.6s ease-in-out infinite alternate}
+@keyframes glare{to{opacity:.93}}
+.stage.flashed .card.mine .lift, .stage.flashed .card.mine:hover .lift, .stage.flashed .card.picked .lift, .stage.flashed .card.locked .lift{transform:none}
+.stage.flashed .card.picked .face, .stage.flashed .card.locked .face{box-shadow:0 .2em 0 rgba(0,0,0,.2), 0 .45em .9em rgba(0,0,0,.22)}
+.stage.flashed .zone.targetable, .stage.flashed .zone.locked, .stage.flashed .zone.targetable:hover{border-color:transparent; background:none; animation:none}
+.stage.flashed .zone.targetable::after, .stage.flashed .zone.locked::after{display:none}
+/* Hellfire: burnt cards */
+.card.burnt .front{filter:sepia(.5) saturate(1.6) brightness(.85) contrast(1.1); box-shadow:0 0 0 .12em #ff6a00, 0 0 .8em .15em rgba(255,80,0,.75), 0 .2em 0 rgba(0,0,0,.2)}
+.card.burnt .front::after{content:"🔥"; position:absolute; right:.25em; bottom:1.7em; font-size:1.15em; line-height:1; z-index:3}
+.card.small.burnt .front::after{bottom:.25em}
+/* The Devil's curses, in its role box */
+.dv-grid{display:grid; grid-template-columns:1fr 1fr; gap:5px}
+.dv-btn{position:relative; display:flex; align-items:center; gap:4px; border:0; border-radius:10px; padding:6px; cursor:pointer; text-align:left; min-width:0;
+  background:#ffe3e7; color:#7a0717; font:900 .7rem/1.1 var(--f-body); box-shadow:0 3px 0 #e8a3ad}
+.dv-btn span:nth-child(2){min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.dv-btn:hover:not(:disabled){background:#ffc9d1}
+.dv-btn:disabled{opacity:.42; cursor:default}
+.dv-btn i{position:absolute; top:-6px; right:-4px; font:900 .6rem/1 var(--f-body); background:#3a0610; color:#fff; padding:3px 5px; border-radius:99px}
+.dv-btn.cast{background:#ff2d3d; color:#fff; box-shadow:0 3px 0 #a3101f; opacity:1}
+.dv-btn[data-key]::after{margin-left:auto; font-size:.56rem; padding:2px 4px; background:rgba(122,7,23,.15)}
+/* The Devil rises: it climbs out from behind the results, tears them in half and laughs */
+.overlay > .modal{position:relative; z-index:2}
+#over.dv-hell{background:rgba(45,0,8,.84); transition:background 1.2s, opacity .3s; overflow:hidden}
+.modal.dv-shake{animation:dvShake .09s linear infinite}
+.modal.dv-shake2{animation:dvShake2 .06s linear infinite}
+.modal.dv-gone{visibility:hidden}
+@keyframes dvShake{25%{translate:-3px 1px} 50%{translate:2px -2px} 75%{translate:-1px 2px}}
+@keyframes dvShake2{25%{translate:-7px 3px; rotate:-.6deg} 50%{translate:6px -4px; rotate:.5deg} 75%{translate:-4px 5px}}
+.dv-el{position:absolute; left:0; top:0; pointer-events:none}
+.dv-glow{border-radius:50%; background:radial-gradient(circle, rgba(255,60,30,.75), rgba(255,0,40,.25) 45%, transparent 70%); z-index:1; opacity:0; transition:opacity 1.2s, transform 1.4s}
+.dv-devil{z-index:1; transform-origin:50% 50%; transition:transform 1.1s cubic-bezier(.2,.9,.3,1)}
+.dv-devil svg{width:100%; height:100%; display:block; overflow:visible; filter:drop-shadow(0 0 22px rgba(255,40,40,.65))}
+.dv-devil .dv-eyes{filter:drop-shadow(0 0 6px #ffe14d)}
+.dv-devil.laugh svg{animation:dvBob .2s ease-in-out infinite alternate}
+.dv-devil.laugh .dv-mouth{transform-origin:200px 240px; animation:dvJaw .1s ease-in-out infinite alternate}
+@keyframes dvBob{from{rotate:-3deg; translate:0 4px} to{rotate:3deg; translate:0 -6px}}
+@keyframes dvJaw{to{transform:scaleY(1.3)}}
+.dv-hand{z-index:3; transform-origin:50% 50%; transition:transform .5s cubic-bezier(.3,1.4,.5,1), opacity .3s}
+.dv-hand svg{width:100%; height:100%; display:block; overflow:visible; filter:drop-shadow(0 4px 6px rgba(0,0,0,.5))}
+.dv-crack{z-index:3; clip-path:inset(0 0 100% 0); transition:clip-path .7s ease-in, opacity .2s}
+.dv-crack.go{clip-path:inset(0 0 0 0)}
+.dv-crack svg{display:block; overflow:visible}
+.dv-crack polyline{fill:none; stroke:#ffcf6b; stroke-width:5; stroke-linejoin:round; vector-effect:non-scaling-stroke; filter:drop-shadow(0 0 6px #ff5a00) drop-shadow(0 0 14px #ff2d00)}
+.overlay > .modal.dv-half{position:absolute; left:0; top:0; margin:0; z-index:2; overflow:hidden; pointer-events:none; transition:transform 1.25s cubic-bezier(.55,0,.85,.45), opacity 1.25s ease-in}
+.dv-ha{z-index:6; font:clamp(1.6rem, 5vw, 3rem)/1 var(--f-display); color:#ffdd57; -webkit-text-stroke:.12em #3a0206; paint-order:stroke fill; text-shadow:0 0 18px rgba(255,60,30,.9); white-space:nowrap; animation:dvHa .9s cubic-bezier(.2,1.6,.4,1) forwards}
+.dv-ha.big{font-size:clamp(2.4rem, 8vw, 5rem); color:#ff3b3b; -webkit-text-stroke:.1em #1a0003; animation:dvHaBig .32s ease-in-out infinite alternate}
+@keyframes dvHa{0%{scale:.2; opacity:0} 25%{scale:1.15; opacity:1} 70%{scale:1; opacity:1} 100%{scale:1.1; opacity:0; translate:0 -30px}}
+@keyframes dvHaBig{from{rotate:-3deg; scale:1} to{rotate:3deg; scale:1.08}}
+.dv-flash{position:fixed; inset:0; z-index:7; background:radial-gradient(circle, #fff3d6, #ff3b1f 60%, #6a0010); opacity:0; transition:opacity .35s}
+.dv-fx{position:fixed; inset:0; z-index:5; width:100vw; height:100vh}
+.dv-el.dv-out{opacity:0 !important; transition:opacity .6s !important}
+@media (prefers-reduced-motion: reduce){
+  .stage.hell::before, .flash-glare, .dv-devil.laugh svg, .dv-devil.laugh .dv-mouth, .modal.dv-shake, .modal.dv-shake2, .dv-ha.big{animation:none}
+}
 </style>
 
 <div id="app">
@@ -604,6 +704,10 @@ button:focus-visible, input:focus-visible{outline:3px solid var(--gold); outline
     <p class="section-label">Ghosts and karma</p>
     <p class="rules-p">Knocked-out players are <b>ghosts</b>. Every clash, each ghost can <b>gift one shiny card</b> to any player still alive, and earns <b>10 karma</b>. A ghost watching someone (their <b>watchee</b>) can, up to 3 times, show the watchee another player's cards. Only the watchee sees them, for that clash. A player who comes back from a bet keeps the old reveal instead: it shows the watchee's cards to everyone for a clash. Moves made between picks happen when the next pick starts.</p>
     <ul class="rule-list" id="rulesShop"></ul>
+    <p class="section-label">The Devil</p>
+    <p class="rules-p">A ghost with 750 karma can <b>Become the Devil</b> (one deal per fight). If they don't finish 1st, the results show for 10 seconds, then the Devil tears them in half and everyone comes back: the buyer as <b>the Devil</b> with 10000 HP, and everyone else with 50% more HP than they started with.</p>
+    <p class="rules-p">Everyone else is one team. You can only throw cards and use abilities on the Devil (cards can also break a teammate's cage). Your hits on the Devil deal <b>holy damage</b>: ×5 to ×30, more with fewer players. Hits on pillars and cages deal ×5. The Devil throws 2 normal cards a clash (3 with double throws) plus shiny extras, its cards hit harder against a bigger team, it shrugs off stuns and blindness (a Wizard's Stun still works), and it casts one curse a clash. Beat the Devil and the whole team wins, including players it knocked out. If everyone else falls, the Devil wins. There are no showdowns, bets or chaos twists in the Devil fight.</p>
+    <ul class="rule-list" id="rulesDevil"></ul>
     <p class="section-label">Chaos at small tables</p>
     <p class="rules-p">Small fights get extra chaos. Each twist below can be set to Off, <b>Small tables</b> (on when the fight starts with the set number of players or fewer, 6 by default) or Always, under <b>Game settings</b>.</p>
     <ul class="rule-list">
@@ -700,7 +804,7 @@ const cc = k => chaosOn(k, (V && V.fn) || (V ? V.seats.filter(s => !s.boss).leng
 const YELLOW = 0, PURPLE = 1, BLUE = 2, RED = 3, GREEN = 4, ORANGE = 5, TEAL = 6, PINK = 7, BROWN = 8, GRAY = 9;
 const BRUTE = 0, WIZARD = 1, SWORDS = 2, WOLF = 3, SAINT = 4, DRAGON = 5, PIRATE = 6, CHARMER = 7, GOLEM = 8, PHANTOM = 9;
 const STAR = 0, MOON = 1, CROWN = 2, BOLT = 3, FLAME = 4, GEM = 5, HEART = 6, DROP = 7, RING = 8, PEAK = 9;
-const F_MISS = 1, F_REFL = 2, F_PIERCE = 4, F_IMMUNE = 8, F_TRUE = 16;
+const F_MISS = 1, F_REFL = 2, F_PIERCE = 4, F_IMMUNE = 8, F_TRUE = 16, F_PILLAR = 32, F_CAGE = 64;   // F_PILLAR / F_CAGE: the hit landed on a Devil's pillar or cage
 
 const COLORS = [
   { name: 'Yellow', hex: '#ffb300', dark: '#b87100' },
@@ -781,7 +885,7 @@ const SPIRITS = ['Wisp', 'Mortimer', 'Boo-Boo', 'Lady Gloom', 'Whisper', 'Sir Sp
 const BOSS_NAME = 'The Vindicator';
 /* Ghosts (knocked-out players) earn karma every clash and spend it here on the players still alive. */
 let KARMA_PER = 10, GIFT_CAP = 10, ULTRA_MIN = 5; const EVENT_PICK = 15;   // ULTRA_MIN: gifts to the winner needed for an Ultra Deathmatch
-const K_HEAL = 0, K_SHIELD = 1, K_RAGE = 2, K_CLEANSE = 3, K_LUCKY = 4, K_SWAP = 5, K_REROLL = 6, K_EVENT = 7, K_STUN = 8, K_FOG = 9, K_BUTTER = 10, K_BOO = 11, K_WIND = 12;
+const K_HEAL = 0, K_SHIELD = 1, K_RAGE = 2, K_CLEANSE = 3, K_LUCKY = 4, K_SWAP = 5, K_REROLL = 6, K_EVENT = 7, K_STUN = 8, K_FOG = 9, K_BUTTER = 10, K_BOO = 11, K_WIND = 12, K_DEVIL = 13;
 const SHOP = [
   { name: 'Heal Potion', icon: '🧪', cost: 45, tg: 1, grp: 'help', desc: 'Heal a player 25 HP.' },
   { name: 'Shield Bubble', icon: '🫧', cost: 25, tg: 1, grp: 'help', desc: 'Give a player +15 shield.' },
@@ -796,11 +900,50 @@ const SHOP = [
   { name: 'Butterfingers', icon: '🧈', cost: 20, tg: 1, grp: 'troll', desc: 'A player drops 2 random cards.' },
   { name: 'Boo!', icon: '👻', cost: 5, tg: 1, grp: 'troll', desc: 'Spook a player. No real effect.' },
   { name: 'Second Wind', icon: '💖', cost: 250, tg: 0, grp: 'self', desc: 'Come back to life with 30 HP, 5 cards and a random role.' },
+  { name: 'Become the Devil', icon: '😈', cost: 750, tg: 0, grp: 'self', desc: "Sell your soul. If you don't finish 1st, you rise as the Devil with 10000 HP and everyone else fights you together." },
 ];
+/* The Devil: a ghost who sold their soul and didn't finish 1st comes back once the results have shown, with 10000 HP.
+   Everyone else comes back too, as one team against the Devil. The numbers below balance that fight. */
+const DEVIL_HP = 10000, DEVIL_HAND = 10, DEVIL_HAND_MAX = 12, PILLAR_HP = 50, CAGE_HP = 30, BRIMSTONE_DMG = 6, DRAIN_HP = 5, DRAIN_HEAL = 10;
+const DV_BOARD_MS = 10000, DV_INTRO_MS = 7600;        // the results show for 10 seconds, then the Devil climbs out
+const holyFor = team => clamp(Math.round(60 / Math.max(1, team)), 5, 30);    // ×damage on the team's hits against the Devil
+const OBJ_MULT = 5;                                                          // ×damage on the team's hits against pillars and cages
+const devilMultFor = team => 1 + team / 8;                                   // ×damage on the Devil's cards (rounded per hit), more against a bigger team
+const devilThrows = dbl => (dbl ? 3 : 2);                                     // normal cards the Devil throws each clash
+const DV_HELL = 0, DV_SWITCH = 1, DV_FLASH = 2, DV_EYES = 3, DV_PILLAR = 4, DV_CAGE = 5, DV_RAIN = 6, DV_DRAIN = 7, DV_PUPPET = 8, DV_WRATH = 9;
+const DEVIL_EV = [
+  { name: 'Hellfire', short: 'Hellfire', icon: '🔥', cd: 4, desc: "Every player's cards burn: they deal half their number for 3 clashes." },
+  { name: 'Switch Up', short: 'Switch Up', icon: '🔀', cd: 5, desc: "In every player's hand, shiny cards turn normal and normal cards turn shiny." },
+  { name: 'Flashbang', short: 'Flashbang', icon: '💥', cd: 6, desc: "A white light covers every player's hand for a round. They can still pick, but can't see their cards or what they select." },
+  { name: "Devil's Eyes", short: 'Eyes', icon: '👁️', cd: 6, desc: "The Devil sees every player's cards for a round." },
+  { name: 'Pillars of Naraka', short: 'Pillars', icon: '🗿', cd: 6, desc: `A ${PILLAR_HP} HP pillar rises in front of every player. Their cards hit their own pillar until it breaks.` },
+  { name: 'Soul Cage', short: 'Soul Cage', icon: '⛓️', cd: 6, desc: `Half the players, picked at random, are caged and can't attack. The others must break the ${CAGE_HP} HP cages.` },
+  { name: 'Brimstone Rain', short: 'Brimstone', icon: '☄️', cd: 3, desc: `Burning rocks hit every player for ${BRIMSTONE_DMG} when the cards fly.` },
+  { name: 'Soul Drain', short: 'Drain', icon: '🩸', cd: 5, desc: `The Devil drains ${DRAIN_HP} HP from every player when the cards fly, and heals ${DRAIN_HEAL} times that.` },
+  { name: 'Puppet Strings', short: 'Puppets', icon: '🎭', cd: 5, desc: 'This clash, every card the players throw hits a random other player instead.' },
+  { name: 'Wrath', short: 'Wrath', icon: '😡', cd: 4, desc: "The Devil's cards deal triple damage this clash." },
+];
+const DEVIL_TAUNTS = ['Burn!', 'Suffer!', 'Kneel!', 'Hehehe...', 'Too slow!', 'Mine now!'];
+/* Why the Devil can't cast a curse right now ('' means it can). s is the game state (host or player view), pl its players. */
+function devilWhyNot(k, s, pl, bossAt) {
+  if (!DEVIL_EV[k]) return 'Unknown curse';
+  if (s.ph !== 'pick') return 'Wait for the next pick';
+  if (s.dvc >= 0) return 'One curse a clash';
+  const cd = (s.dcd || [])[k] || 0;
+  if (cd > 0) return `Ready in ${cd} clash${cd === 1 ? '' : 'es'}`;
+  const team = pl.map((p, i) => (p.al && i !== s.dv && !bossAt(i) ? i : -1)).filter(i => i >= 0);
+  if (!team.length) return 'Nobody left to curse';
+  if (k === DV_CAGE && Math.floor(team.length / 2) - team.filter(i => pl[i].cg > 0).length <= 0) return team.length < 2 ? 'Needs 2 players left' : 'Enough players are caged';
+  if (k === DV_PILLAR && team.every(i => pl[i].pil > 0)) return 'Every player has a pillar';
+  return '';
+}
 /* Why a ghost can't buy an item right now ('' means they can). Host and players use the same rules. */
 function shopWhyNot(k, me, st, extra = 0) {
   const it = SHOP[k]; if (!it) return 'Unknown item';
   if (k === K_REROLL && st.dm) return 'Roles are locked in the Deathmatch';
+  if (k === K_DEVIL && st.dv >= 0) return 'The Devil is already here';
+  if (k === K_DEVIL && st.dvp >= 0) return 'Someone already made the deal';
+  if (k === K_WIND && st.dv >= 0) return 'Not against the Devil';
   if (k === K_WIND && (st.fin || st.dm)) return 'Not during a showdown';
   if (k === K_WIND && me.bt === 3) return "You're already coming back";
   if ((me.km || 0) < it.cost + extra) return `Needs ${it.cost + extra} karma`;
@@ -827,11 +970,11 @@ const AVC = ['#ffd23f', '#ff8550', '#4fb6ff', '#d47bff', '#7ee081', '#ff6f91', '
 /* Bot names: each bot gets a random one that nobody at the table is using. */
 const BOT_NAMES = 'Juno Rex Mika Pip Nova Bo Ziggy Lulu Kai Tess Olly Fern Aiden Ava Abby Ace Ada Addy Adele Adrian Agnes Ahmed Aiko Aisha Ajax Akira Alba Albie Alden Alec Alex Alfie Ali Alice Alina Alma Alto Amara Amber Ami Amir Amos Amy Ana Andy Angus Ani Anika Anja Ann Annie Anton Apollo Arch Archie Ari Aria Ariel Arlo Arno Art Arya Asa Ash Asha Aster Astra Astro Atlas Aubrey Audra Augie Aura Austin Autumn Axel Aya Ayla Aziz Babs Bailey Banjo Bao Barb Barney Basil Bea Beau Bebe Bella Ben Benji Benny Bert Beth Betty Bianca Biff Billie Billy Bingo Birdie Biscuit Bix Blair Blaze Blip Blossom Blu Bob Bobbi Bodhi Bolt Bonnie Boo Boomer Boris Brady Bram Bree Brett Brie Brock Brodie Bronx Brook Bruno Bubba Buck Bud Buddy Buffy Bug Bunny Buster Buzz Byron Cade Cal Callie Cam Camila Candy Caps Cara Carl Carlo Carmen Carys Casey Cash Cass Cat Cece Cedar Cedric Celia Chad Chai Chance Charlie Chase Chaz Chen Cher Chester Chewy Chip Chloe Choco Chuck Ciara Cid Cilla Cinder Clara Clark Claude Clay Cleo Cliff Clint Clover Coco Cody Cole Colt Comet Conan Connie Cookie Cooper Cora Corey Cosmo Cozy Craig Cricket Crispin Cruz Cubby Cupid Curtis Cy Cyan Cyrus Daisy Dakota Dale Dali Dallas Dami Dan Dana Dane Dani Danny Dante Daphne Darby Dario Darla Darren Dash Dave Davi Dawn Dax Dean Dee Delia Della Demi Denny Derek Desi Dev Dewey Dex Diego Dina Dino Dion Dixie Dizzy Doc Dodo Dolly Dom Donna Donny Dora Doris Dot Dottie Doug Drew Duke Dusty Dylan Eddie Eden Edgar Edie Edwin Effie Eli Elio Eliza Ella Ellie Elsa Elton Elvis Ember Emil Emma Emmy Enzo Eric Erin Ernie Esme Etta Evan Eve Evie Ezra Fabio Faye Felix Fen Fergus Fifi Finch Finn Fiona Fitz Flash Fleur Flick Flint Flo Flora Floyd Flynn Fox Frank Frankie Fred Freya Frida Fritz Fuji Gabe Gabby Gaia Gale Gary Gemma Gene Georgie Gia Gibbs Gigi Gil Gina Ginger Gino Gio Gizmo Glen Glory Goldie Goose Grace Gracie Grady Greg Greta Griff Gus Gwen Hal Hali Hank Hannah Hans Hap Harley Harper Harry Harvey Hazel Heath Hector Heidi Helga Henry Herb Hero Hilda Holly Honey Hope Hopper Huck Hudson Hugo Hunter Ian Ibby Ida Iggy Ike Ilsa Imani Indie Indigo Ines Inky Ira Iris Irma Isaac Isla Ivan Ivo Ivy Izzy Jack Jacky Jada Jade Jake Jamal James Jamie Jan Jane Janet Jasper Jay Jazz Jean Jed Jeff Jen Jenny Jerry Jess Jet Jett Jill Jim Jimbo Jin Jinx Jo Joan Joel Joey Jojo Jolly Jonah Jonas Josie Jove Joy Jude Judy Jules Julia June Junie Kade Kali Kane Kara Karl Kat Kate Katie Kaya Kaz Keira Kemi Ken Kenji Kenny Kerry Kevin Kiki Kim Kip Kira Kirby Kit Kitty Kiwi Knox Koda Kofi Kona Kora Kurt Kyle Kylie Lacey Lainey Lana Lance Lark Lars Laura Lea Leah Lefty Leia Leila Lemon Lena Leo Leon Levi Lexi Liam Lila Lily Lime Lina Linus Lionel Lisa Liv Lola Lolo Loki Lou Louie Luca Lucky Lucy Luka Luke Luna Lux Lyle Lyra Mabel Mac Mack Maddy Mae Maggie Mags Maia Maisie Major Malik Mango Manny Mara Marco Margo Mari Marley Mars Marty Mason Matt Mattie Maud Max Maxi Maya Mazzy Meg Mel Melon Mercy Merle Mia Mickey Midge Miles Milla Millie Milo Mimi Mina Mindy Ming Minnie Mint Miri Miso Missy Misty Mitch Moe Moira Mojo Molly Momo Monty Moose Morgan Moss Muffin Murphy Myla Myles Nadia Nala Nan Nash Nate Ned Neil Nell Nellie Nemo Neo Nessa Nia Nico Nik Nina Nita Noah Noel Nola Nora Norm Noodle Nori Nyla Oak Obi Odin Olive Ollie Omar Opal Orla Orson Oscar Otis Otto Owen Ozzy Paco Paige Pam Pancho Panda Pat Patch Patty Paz Peach Peanut Pearl Pebble Peggy Penny Pepper Percy Pete Petra Peyton Phil Phoebe Pia Pickle Pierre Piper Pippa Pixie Pogo Polly Poppy Porter Posy Prince Puck Pudding Quill Quinn Rafa Rain Raj Ralph Ramona Randy Rae Ray Reba Red Reed Reese Reggie Remy Rena Rhea Rhys Ricky Rico Riley Rina Rio Ripley Rita Ritz Robin Rocco Rocky Rod Rolo Romy Ronan Ronnie Rory Rosa Rose Rosie Ross Rowan Roxy Ruby Rudy Rufus Rumi Russ Rusty Ruth Ryan Ryder Sadie Sage Sal Sally Salsa Sam Sammy Sandy Santi Sara Sasha Scout Scooter Sean Seb Selma Seth Shay Shea Sheba Shiloh Sid Sienna Silas Simon Sky Skip Skye Slim Smudge Sol Sonny Sophie Spike Sprout Stan Stella Stevie Sugar Sully Sumo Sunny Susie Suki Sven Sybil Taco Taffy Tai Tallulah Tam Tami Tank Tara Tate Tatum Taz Ted Teddy Tex Thea Theo Tiana Tilly Tim Tina Tink Tito Toby Todd Tofu Tom Tommy Toni Tony Topaz Tori Trixie Troy Trudy Tucker Tuffy Tyra Tyson Uma Uri Val Vada Van Vance Vera Vic Vince Vinnie Viola Violet Vito Viv Wade Wally Walt Wanda Waldo Wes Willa Willow Winnie Winston Wren Wyatt Xander Xavi Xena Yara Yasmin Yogi Yuki Yuri Yves Zack Zadie Zain Zane Zara Zed Zeke Zelda Zia Zion Zoe Zola Zora Zuri Acorn Agent Alpha Amigo Anvil Arrow Atomic Badger Bandit Banshee Bash Beacon Beanie Bear Beetle Bellows Berry Blaster Blimp Blizzard Blotch Boba Bongo Boulder Bounce Brawler Breezy Brick Brisket Brownie Bruiser Bubbles Buckle Bullet Bumble Bumper Burrito Button Cactus Caper Captain Caramel Cashew Chalk Champ Chaos Charm Cheddar Cheeky Cherry Chilli Chomp Chopper Cinnamon Clank Clicker Cloud Clutch Cobalt Cobra Cocoa Coconut Copper Coral Corky Cosmic Crash Crumpet Crunch Crusher Crystal Cuddles Cupcake Custard Cyclone Dagger Dapper Dazzle Diesel Digger Dimple Dingo Disco Domino Donut Doodle Dragon Dreamer Drizzle Duchess Dumpling Dynamo Echo Eclipse Electra Elf Emerald Espresso Falcon Fang Fiddle Fidget Fig Fizz Flapjack Flicker Flopsy Fluffy Flurry Frost Fudge Fuzzy Gadget Galaxy Gator Gecko Geyser Giggles Glimmer Glitch Gnocchi Goblin Gravy Gremlin Grizzly Gumbo Gumdrop Gusto Hamster Havoc Hazard Hiccup Honeybee Hops Hornet Hurricane Husky Icicle Inferno Jabber Jackal Jazzy Jellybean Jester Jigsaw Jitters Jumbo Jumper Karma Kazoo Kernel Kettle Kipper Knuckles Koala Kraken Laser Latte Legend Lightning Lizard Llama Lollipop Lotus Lumpy Mallow Mammoth Maple Marble Matcha Maverick Meatball Merlin Meteor Midnight Minty Mischief Mittens Mocha Monkey Moxie Muddy Mumble Muncher Mustang Nacho Nebula Nibbles Nimbus Nitro Noodles Nugget Nutmeg Oatmeal Omega Onyx Orbit Otter Outlaw Owlet Paprika Parsnip Patches Pebbles Penguin Pesto Phantom Pickles Pinky Pistachio Pixel Plasma Plum Pockets Polar Pompom Popcorn Popsicle Pouncer Pretzel Prism Puddles Puffin Pumpkin Punchy Quasar Quirk Radar Raisin Ranger Raptor Raven Razzle Rebel Ripple Rocket Rogue Rumble Saber Sable Salem Sapphire Sardine Sassy Scamp Scrappy Scribble Scruffy Shadow Shamrock Shark Shiver Shortcake Shrimp Sizzle Skipper Slick Slugger Smokey Snappy Sneaky Snowball Snuggles Socks Sparky Spice Spider Spinner Splash Spooky Sprinkles Squeak Squiggle Stardust Stinger Storm Stormy Sundae Sunset Swifty Tadpole Tango Tater Thistle Thumper Thunder Tiger Tinker Titan Toast Toffee Tornado Truffle Tumble Turbo Turnip Twister Vapor Venom Viper Vortex Waffles Walnut Wasabi Whisker Whiskers Widget Wiggles Wildcat Wizard Wobble Wonton Yeti Yoyo Zapper Zesty Zigzag Zippy Zombie Zoom Abel Abner Adam Adler Ainsley Alana Alder Alvin Amelia Anders Andre Angel Angie Anya Ares Arjun Armin Arthur Asher Aspen Astrid Athena Aurora Avery Axl Bambi Barry Beck Benedict Bernie Bess Bjorn Blake Bonzo Boyd Brandy Brenda Bridget Brooks Bryce Caleb Calvin Camille Carina Carter Casper Celeste Chandra Chantal Chiara Chris Cindy Claire Clem Colby Colin Conrad Corbin Cosima Daria Darius Dawson Denzel Dexter Dimitri Dmitri Donovan Duncan Dustin Edith Elena Elias Elise Elliot Ellis Elmer Emery Enid Ernest Esther Ethan Eugene Everett Fatima Felicity Fergie Fletcher Florence Francis Gareth Gavin Gemini Gideon Gilbert Giles Gloria Gordon Graham Gregor Gunnar Gustav Harlow Hattie Hayden Helena Hilary Hiro Hollis Howard Irene Isabel Ismael Ivana Jaden Jarvis Jasmine Javier Jemima Jensen Jethro Joaquin Jolene Jordan Joseph Judith Julian Juniper Kaden Kamal Kendra Kieran Klaus Kristof Lachlan Laszlo Leroy Lewis Lincoln Lorenzo Lottie Lucia Lucian Lydia Lyndon Magnus Malcolm Marcel Marisol Martha Mateo Matilda Maura Maxine Mei Micah Milan Miranda Monroe Murray Nadine Naomi Nathan Nelson Nestor Nigel Niko Nolan Odette Olga Oliver Olivia Orion Osric Pablo Parker Pascal Paulo Penelope Perry Petal Peter Philip Quentin Rafael Raphael Reuben Rhonda Riya Roland Romeo Rosalind Rufina Rupert Sabine Salma Samson Santiago Sawyer Selena Serena Shane Sigrid Sloane Sonia Spencer Stanley Stefan Sterling Sunil Tabitha Talia Tanner Tarek Tobias Trevor Tristan Ulysses Ursula Valerie Vaughn Vernon Viktor Vivian Walter Wendell Wilbur Wilma Xiomara Yolanda Yosef Yusuf Zachary Zinnia Chika Daichi Emi Fumi Goro Haru Hana Ichi Jiro Kaito Kenta Koji Mako Nao Ren Riku Rin Sora Taro Tomo Yuna Yuto Amani Ayo Chidi Dayo Ebo Femi Jabari Kwame Sade Tayo Ade Akin Bisi Ngozi Tunde Beto Caio Duda Gabi Lalo Lupe Pepe Rafi Tico Toto Chuy Paloma Paquita Pilar Rocio Ximena Anouk Daan Femke Joris Luuk Mees Noor Sanne Thijs Aino Eero Ilmari Kaisa Lumi Oona Saga Tove Ulla Vilja Agata Bogdan Kasia Lech Tomek Zosia Arash Dara Farah Kian Navid Omid Parisa Reza Shira Tamar Yael Zev Aarav Diya Ishan Kabir Meera Nikhil Priya Rohan Vihaan'.split(' ');
 function randomBotName(used) { for (let t = 0; t < 60; t++) { const n = BOT_NAMES[Math.floor(Math.random() * BOT_NAMES.length)]; if (!used.has(n.toLowerCase())) return n; } return BOT_NAMES.find(n => !used.has(n.toLowerCase())) || 'Bot'; }
-const AVATAR = `<svg viewBox="0 0 40 40" aria-hidden="true"><line class="bot-ant" x1="20" y1="3" x2="20" y2="-1"/><circle class="bot-ant" cx="20" cy="-1.5" r="2.4"/><rect class="head" x="3" y="3" width="34" height="34" rx="10"/><rect class="shine" x="7" y="6.5" width="12" height="4.5" rx="2.25"/><g class="eyes"><ellipse cx="14" cy="17.5" rx="2.6" ry="3.4"/><ellipse cx="26" cy="17.5" rx="2.6" ry="3.4"/></g><path class="m m-smile" d="M13.5 25 Q20 30.5 26.5 25"/><path class="m m-grin" d="M12.5 23.5 Q20 33.5 27.5 23.5 Z"/><path class="m m-frown" d="M14 29.5 Q20 23.5 26 29.5"/><ellipse class="m m-o" cx="20" cy="27" rx="3" ry="3.6"/></svg>`;
+const AVATAR = `<svg viewBox="0 0 40 40" aria-hidden="true"><line class="bot-ant" x1="20" y1="3" x2="20" y2="-1"/><circle class="bot-ant" cx="20" cy="-1.5" r="2.4"/><path class="horns" d="M7 10 C3 4 4 -2 1 -6 C8 -3 12 2 14 6 Z M33 10 C37 4 36 -2 39 -6 C32 -3 28 2 26 6 Z"/><rect class="head" x="3" y="3" width="34" height="34" rx="10"/><rect class="shine" x="7" y="6.5" width="12" height="4.5" rx="2.25"/><g class="eyes"><ellipse cx="14" cy="17.5" rx="2.6" ry="3.4"/><ellipse cx="26" cy="17.5" rx="2.6" ry="3.4"/></g><path class="m m-smile" d="M13.5 25 Q20 30.5 26.5 25"/><path class="m m-grin" d="M12.5 23.5 Q20 33.5 27.5 23.5 Z"/><path class="m m-frown" d="M14 29.5 Q20 23.5 26 29.5"/><ellipse class="m m-o" cx="20" cy="27" rx="3" ry="3.6"/></svg>`;
 const avatarHTML = (i, bot, mood = 'smile') => `<div class="avatar${bot ? ' bot' : ''}" data-mood="${mood}" style="--pc:${AVC[i % AVC.length]}">${AVATAR}</div>`;
 
 /* Timing of one clash animation. Host and players use the same plan so the arena moves on when the effects finish. */
-const PRE_K = new Set(['v', 'x', 'ch', 'dr', 'g', 'E', 'R']), CARD_K = new Set(['c', 'h', 'gm']);
+const PRE_K = new Set(['v', 'x', 'ch', 'dr', 'g', 'E', 'R', 'dd']), CARD_K = new Set(['c', 'h', 'gm']);
 function batchPlan(ev) {
   const pre = ev.filter(e => PRE_K.has(e.k)).length, cards = ev.filter(e => CARD_K.has(e.k)).length, post = ev.length - pre - cards;
   const base = pre ? 300 * pre + 450 : 150, gap = cards ? clamp(1900 / cards, 170, 330) : 0;
@@ -859,7 +1002,37 @@ function sfx(kind, n = 1) {
     g.gain.setValueAtTime(vol, t + delay); g.gain.exponentialRampToValueAtTime(0.0001, t + delay + dur);
     src.connect(f).connect(g).connect(AC.destination); src.start(t + delay); src.stop(t + delay + dur + 0.05);
   };
+  /* A sung "ha": a buzzy voice through two vowel filters, with a growl an octave down. */
+  const vowel = (f, dur, delay, vol) => {
+    const o = AC.createOscillator(), o2 = AC.createOscillator(), f1 = AC.createBiquadFilter(), f2 = AC.createBiquadFilter(), sub = AC.createGain(), g = AC.createGain();
+    o.type = 'sawtooth'; o2.type = 'square';
+    o.frequency.setValueAtTime(f * 1.08, t + delay); o.frequency.exponentialRampToValueAtTime(f * 0.82, t + delay + dur);
+    o2.frequency.setValueAtTime(f * 0.54, t + delay); o2.frequency.exponentialRampToValueAtTime(f * 0.41, t + delay + dur);
+    f1.type = 'bandpass'; f1.frequency.value = 760; f1.Q.value = 5;
+    f2.type = 'bandpass'; f2.frequency.value = 1180; f2.Q.value = 6;
+    sub.gain.value = 0.12;
+    g.gain.setValueAtTime(0.0001, t + delay); g.gain.exponentialRampToValueAtTime(vol, t + delay + 0.02);
+    g.gain.setValueAtTime(vol, t + delay + dur * 0.5); g.gain.exponentialRampToValueAtTime(0.0001, t + delay + dur);
+    o.connect(f1); o.connect(f2); o2.connect(sub); f1.connect(g); f2.connect(g); sub.connect(g); g.connect(AC.destination);
+    o.start(t + delay); o2.start(t + delay); o.stop(t + delay + dur + 0.05); o2.stop(t + delay + dur + 0.05);
+  };
   switch (kind) {
+    case 'laugh': {   // n = 1: a short chuckle, n = 2: hysterical laughter
+      const syl = n > 1 ? 14 : 4;
+      for (let i = 0; i < syl; i++) {
+        const d = i * Math.max(0.12, 0.2 - i * 0.006), f = 230 + 50 * Math.sin(i * 1.3) - i * 5;
+        vowel(Math.max(120, f), 0.15, d, 0.28); noise(0.04, 0.05, 2600, d);
+      }
+      break;
+    }
+    case 'rumble': noise(1.4, 0.3, 140); noise(1.2, 0.26, 120, 1.1); tone(48, 32, 2.4, 'sawtooth', 0.06); break;
+    case 'growl': for (let i = 0; i < 6; i++) tone(84 + (i % 2) * 14, 70, 0.17, 'sawtooth', 0.07, i * 0.13); break;
+    case 'crack': noise(0.14, 0.45, 6000); noise(0.5, 0.3, 1200, 0.05); tone(900, 120, 0.3, 'square', 0.04); break;
+    case 'boom': noise(1.4, 0.55, 380); tone(110, 28, 1.4, 'square', 0.09); tone(60, 25, 1.6, 'sine', 0.2); break;
+    case 'flash': noise(0.3, 0.4, 5000); tone(3200, 3000, 1.8, 'sine', 0.035); break;
+    case 'chains': for (let i = 0; i < 5; i++) { tone(1800 + i * 230, 1500, 0.08, 'square', 0.03, i * 0.07); noise(0.1, 0.12, 3000, i * 0.07); } break;
+    case 'pillar': noise(1.0, 0.3, 220); tone(70, 45, 0.9, 'sawtooth', 0.06); break;
+    case 'devil': tone(150, 75, 0.6, 'sawtooth', 0.06); tone(225, 110, 0.6, 'sawtooth', 0.04, 0.05); break;
     case 'deal': tone(620, 280, 0.07, 'triangle', 0.06); break;
     case 'click': tone(900, 650, 0.05, 'square', 0.025); break;
     case 'lock': tone(660, 990, 0.09, 'triangle', 0.07); tone(990, 1320, 0.1, 'triangle', 0.05, 0.07); break;
@@ -914,14 +1087,16 @@ let lastBatch = 0, holdUntil = 0, disp = [], lastRole = -2;
 let feed = [], feedVer = 0, panelKey = '';
 let overTimer = 0, overShown = '', noHostT = 0, hostGoneT = 0;
 let actSeq = 0, actQ = [];
+let dvIntroT = 0, dvIntroKey = '', dvScene = null, dvTimers = [];
 let menuScreen = 'menu', chosenDiff = 'normal', myNick = '';
 try { const d = localStorage.getItem('vd-diff'); if (DIFF[d]) chosenDiff = d; myNick = localStorage.getItem('vd-nick') || ''; } catch (e) {}
 const myName = () => cleanName(myNick);
 
-const idleState = () => decode({ cfg: cfgDefaults(), fn: 4, mini: -1, hunt: -1, bm: 1, id: 'idle', sd: 1, n: 4, df: chosenDiff, ph: 'lobby', r: 0, cl: 0, tl: 0, ev: -1, dbl: 0, mx: maxHpFor(4), seats: [], P: [], h: [], cx: null, wn: [], sc: [], ko: [] });
+const devilIdle = () => ({ dv: -1, dvp: -1, dvx: 0, dvh: DEVIL_HP, hm: 1, hf: 0, fb: 0, de: 0, dvc: -1, dcd: DEVIL_EV.map(() => 0) });
+const idleState = () => decode({ ...devilIdle(), cfg: cfgDefaults(), fn: 4, mini: -1, hunt: -1, bm: 1, id: 'idle', sd: 1, n: 4, df: chosenDiff, ph: 'lobby', r: 0, cl: 0, tl: 0, ev: -1, dbl: 0, mx: maxHpFor(4), seats: [], P: [], h: [], cx: null, wn: [], sc: [], ko: [] });
 function decode(s) {
   const now = nowMs();
-  s.pl = (s.P || []).map(a => ({ hp: a[0], sh: a[1], ro: a[2], rg: a[3], su: a[4], bl: a[5], bn: a[6], cu: a[7], mr: a[8], cm: a[9], st: a[10], ab: a[11], al: a[12], pk: a[13], sk: a[14], an: a.slice(15, 25), boost: a[25] || 0, bt: a[26] || 0, ra: a[27] || 0, wt: a[28] == null ? -1 : a[28], rvl: a[29] || 0, sp: a[30] || 0, vu: a[31] || 0, shown: a[32] || 0, ns: a[33] || 0, voted: a[34] || 0, km: a[35] || 0, gf: a[36] || 0, sees: a[37] || 0, ro2: a[38] == null ? -1 : a[38] }));
+  s.pl = (s.P || []).map(a => ({ hp: a[0], sh: a[1], ro: a[2], rg: a[3], su: a[4], bl: a[5], bn: a[6], cu: a[7], mr: a[8], cm: a[9], st: a[10], ab: a[11], al: a[12], pk: a[13], sk: a[14], an: a.slice(15, 25), boost: a[25] || 0, bt: a[26] || 0, ra: a[27] || 0, wt: a[28] == null ? -1 : a[28], rvl: a[29] || 0, sp: a[30] || 0, vu: a[31] || 0, shown: a[32] || 0, ns: a[33] || 0, voted: a[34] || 0, km: a[35] || 0, gf: a[36] || 0, sees: a[37] || 0, ro2: a[38] == null ? -1 : a[38], pil: a[39] || 0, cg: a[40] || 0 }));
   s.phaseEnd = now + (s.tl || 0);
   return s;
 }
@@ -931,6 +1106,14 @@ const nameOf = i => (i === mySeat ? 'You' : (V.seats[i] ? V.seats[i].nm : 'Someo
 const aliveIdx = () => (V.pl || []).map((p, i) => (p.al ? i : -1)).filter(i => i >= 0);
 const aliveCount = () => aliveIdx().filter(i => !(V.seats[i] && V.seats[i].boss)).length;
 const isBossSeat = i => !!(V && V.seats[i] && V.seats[i].boss);
+/* The Devil fight, as this player sees it */
+const dvOn = () => !!V && V.dv >= 0;
+const isDevilSeat = i => dvOn() && V.dv === i;
+const amDevil = () => dvOn() && mySeat >= 0 && V.dv === mySeat;
+const myCaged = () => { const p = meP(); return !!p && p.al && p.cg > 0; };
+const myFlashed = () => { const p = meP(); return dvOn() && V.fb > 0 && !amDevil() && !!p && p.al && V.ph !== 'over'; };
+const devilSees = () => amDevil() && V.de > 0 && !!meP() && meP().al && V.ph !== 'over';
+const teamLeft = () => aliveIdx().filter(i => i !== V.dv && !isBossSeat(i)).length;
 /* "Select all cards" button above your hand, showing its hotkey (A unless you changed it). */
 const selAllEl = document.createElement('button');
 selAllEl.type = 'button'; selAllEl.className = 'sel-all'; selAllEl.dataset.hk = 'selall'; selAllEl.hidden = true;
@@ -938,17 +1121,17 @@ selAllEl.addEventListener('click', () => selectAll());
 stage.appendChild(selAllEl);
 function placeSelAll() {
   const p = meP(), se = mySeat >= 0 ? seatEls[mySeat] : null, g = mySeat >= 0 && G ? seatGeom(mySeat) : null;
-  const can = !!V && !!p && p.al && !p.sk && V.ph === 'pick' && seated() && !myBlind() && !!se && !!se.hc && !!g
+  const can = !!V && !!p && p.al && !p.sk && !(p.cg > 0) && V.ph === 'pick' && seated() && !myBlind() && !!se && !!se.hc && !!g
     && (V.h[mySeat] || []).some(id => !myPicks.some(x => x.cid === id) && kinfo(kindOfId(id)).ty !== GEM);
   if (!can) { if (!selAllEl.hidden) selAllEl.hidden = true; return; }
   const k = (typeof keyOf === 'function' ? keyOf('selall') : '').toUpperCase();
-  const txt = (sel >= 0 && selList().length > 1 ? 'Unselect all' : 'Select all cards') + (k ? ` (${k})` : '');
+  const txt = (sel >= 0 && selList().length > 1 && !myFlashed() ? 'Unselect all' : 'Select all cards') + (k ? ` (${k})` : '');
   if (selAllEl.textContent !== txt) selAllEl.textContent = txt;
   selAllEl.hidden = false;
   const w = selAllEl.offsetWidth, h = selAllEl.offsetHeight, top = se.hc.y - G.ch * g.s / 2;
   selAllEl.style.transform = `translate(${clamp(se.hc.x - w / 2, 6, G.W - w - 6)}px,${Math.max(6, top - h - 26)}px)`;
 }
-const normalsMax = () => (cc('double') ? 2 : 1);
+const normalsMax = () => (amDevil() ? devilThrows(cc('double')) : cc('double') ? 2 : 1);
 const kindOfId = id => kindOf(V.sd, id);
 const myBlind = () => { const p = meP(); return !!p && !!p.bl && V.ph === 'pick'; };
 
@@ -956,7 +1139,7 @@ const myBlind = () => { const p = meP(); return !!p && !!p.bl && V.ph === 'pick'
 function buildSeats() {
   const ns = V.seats.length;
   if (seatEls.length === ns) return;
-  seatEls.forEach(se => { se.zone.remove(); se.plate.remove(); se.bubble.remove(); });
+  seatEls.forEach(se => { se.zone.remove(); se.plate.remove(); se.bubble.remove(); se.pillar.remove(); se.cage.remove(); });
   seatEls = V.seats.map((_, i) => {
     const zone = document.createElement('div'); zone.className = 'zone';
     const plate = document.createElement('div'); plate.className = 'plate';
@@ -966,14 +1149,25 @@ function buildSeats() {
     grip.addEventListener('click', e => e.stopPropagation());
     grip.addEventListener('dblclick', e => { e.stopPropagation(); resetGui(seatKey(i), layout); });
     const bubble = document.createElement('div'); bubble.className = 'bubble'; bubble.dataset.dir = 'up';
-    stage.append(zone, plate, bubble);
+    // Devil fight: a Pillar of Naraka in front of the player, a Soul Cage over their hand
+    const pillar = document.createElement('div'); pillar.className = 'pillar'; pillar.hidden = true; pillar.innerHTML = '<div class="pl-col"></div><b class="pl-hp"></b>';
+    const cage = document.createElement('div'); cage.className = 'cage'; cage.hidden = true; cage.innerHTML = '<div class="cg-bars"></div><b class="cg-hp"></b>';
+    stage.append(zone, plate, bubble, pillar, cage);
     zone.addEventListener('click', () => onSeatClick(i)); plate.addEventListener('click', () => onSeatClick(i));
     return { zone, plate, bubble, avatar: plate.querySelector('.avatar'), name: plate.querySelector('.pname'), role: plate.querySelector('.prole'),
              hpbar: plate.querySelector('.hpbar'), hpf: plate.querySelector('.hpf'), hpt: plate.querySelector('.hpt'), ams: [...plate.querySelectorAll('.am')],
-             stat: plate.querySelector('.pstat'), badge: plate.querySelector('.vbadge'), k: {} };
+             stat: plate.querySelector('.pstat'), badge: plate.querySelector('.vbadge'), pillar, cage, k: {} };
   });
 }
 const setTxt = (el, t) => { if (el.textContent !== t) el.textContent = t; };
+/* Show a pillar or cage with v HP left (hidden at 0). It plays its entrance animation when it appears. */
+function showObj(el, v, max, anim) {
+  const on = v > 0;
+  if (el.hidden === on) { el.hidden = !on; if (on) { el.classList.remove(anim); void el.offsetWidth; el.classList.add(anim); } }
+  if (!on) return;
+  setTxt(el.lastElementChild, `${v} HP`);
+  el.style.setProperty('--dmg', (1 - clamp(v / max, 0, 1)).toFixed(2));
+}
 function updateSeatsInfo() {
   const now = nowMs(), game = V.ph !== 'lobby', holding = now < holdUntil;
   V.seats.forEach((s, i) => {
@@ -982,21 +1176,25 @@ function updateSeatsInfo() {
     se.plate.classList.toggle('you', i === mySeat);
     se.plate.classList.toggle('lobby', !game);
     se.avatar.classList.toggle('bot', !!s.b);
-    const p = game ? V.pl[i] : null;
+    const p = game ? V.pl[i] : null, devil = !!p && V.dv === i;
     const showRole = !!p && i === mySeat && p.al && p.ro >= 0;
-    setTxt(se.role, showRole ? rolesOf(p).map(r => ROLES[r].name).join(' + ') : '');
+    setTxt(se.role, devil ? '😈 Devil' : showRole ? rolesOf(p).map(r => ROLES[r].name).join(' + ') : '');
     se.avatar.classList.toggle('boss', !!s.boss); se.plate.classList.toggle('boss', !!s.boss);
-    if (showRole) se.role.style.setProperty('--rc', COLORS[p.ro].dark);
+    se.avatar.classList.toggle('devil', devil); se.plate.classList.toggle('devil', devil);
+    if (showRole && !devil) se.role.style.setProperty('--rc', COLORS[p.ro].dark);
     const badge = !!p && V.ph === 'pick' && p.al && !!p.pk;
     if (se.badge.classList.contains('show') !== badge) se.badge.classList.toggle('show', badge);
     if (!p) {
       setTxt(se.hpt, s.b ? 'Bot' : (i === 0 && !solo ? 'Host' : 'Player'));
       if (se.k.stat !== '') { se.k.stat = ''; se.stat.innerHTML = ''; }
       se.k.hp = null; se.plate.classList.remove('out');
+      se.pillar.hidden = true; se.cage.hidden = true;
       return;
     }
     const d = holding && disp[i] ? disp[i] : p;
-    const f = clamp(d.hp / (s.boss ? V.bm || 1 : V.mx), 0, 1), hk = `${d.hp}|${d.sh}`;
+    const f = clamp(d.hp / (s.boss ? V.bm || 1 : devil ? V.dvh || DEVIL_HP : V.mx), 0, 1), hk = `${d.hp}|${d.sh}`;
+    showObj(se.pillar, p.al ? (d.pil != null ? d.pil : p.pil) || 0 : 0, PILLAR_HP, 'rise');
+    showObj(se.cage, p.al ? (d.cg != null ? d.cg : p.cg) || 0 : 0, CAGE_HP, 'drop');
     if (se.k.hp !== hk) {
       se.k.hp = hk;
       se.hpf.style.width = (f * 100).toFixed(1) + '%';
@@ -1013,6 +1211,7 @@ function updateSeatsInfo() {
       const me = meP();
       if (me && !me.al && me.wt === i) chips.push('<span class="chipst reveal">Watching</span>');
       if (me && (me.sees & (1 << i))) chips.push(`<span class="chipst reveal">${shownBy[i] != null ? 'Shown by ' + esc(nameOf(shownBy[i])) : 'Shown to you'}</span>`);
+      if (devil && V.ph !== 'over') { chips.push(`<span class="chipst devil">Holy ×${V.hm}</span>`); if (V.dvc === DV_WRATH) chips.push('<span class="chipst rage">😡 Wrath</span>'); }
       if (V.hunt === i) chips.push('<span class="chipst hunt">🎯 Hunted</span>');
       if (p.shown) chips.push('<span class="chipst reveal">Revealed</span>');
       if (p.vu) chips.push(`<span class="chipst spirit">Vanished ${p.vu}</span>`);
@@ -1110,6 +1309,7 @@ const relOf = i => { const n = V.seats.length, base = mySeat >= 0 ? mySeat : 0; 
 const seatGeom = i => G.seats[relOf(i)] || G.seats[0];
 const handPt = i => { const h = seatEls[i] && seatEls[i].hc; if (h) return { x: h.x, y: h.y }; const g = seatGeom(i); return { x: g.x, y: g.y }; };
 const platePt = i => (seatEls[i] && seatEls[i].pc) || handPt(i);
+const pillarPt = i => (seatEls[i] && seatEls[i].plc) || platePt(i);
 
 function layout() {
   if (!V) return;
@@ -1149,9 +1349,16 @@ function layout() {
     else { bx = px + pw / 2; by = py - 14; }
     se.bubble.dataset.dir = g.bubble; se.bubble.style.left = bx + 'px'; se.bubble.style.top = by + 'px';
     se.bx = bx;
+    // Devil fight objects: the pillar stands in front of the avatar, the cage closes over the hand
+    se.hb = { x: hx - handW / 2, y: g.y - handH / 2, w: handW, h: handH };
+    se.plc = { x: px + 20, y: py + ph / 2 };
+    se.pillar.style.transform = `translate(${px}px,${py + ph / 2 - 50}px)`;
+    se.cage.style.transform = `translate(${hx - handW / 2 - 10}px,${g.y - handH / 2 - 10}px)`;
+    se.cage.style.width = (handW + 20) + 'px'; se.cage.style.height = (handH + 20) + 'px';
   });
   const blind = myBlind(), over = V.ph === 'over' && overShown === V.id, meNow = meP(), watchT = meNow && !meNow.al ? meNow.wt : -1;
-  const p = meP(), canPick = !!p && p.al && V.ph === 'pick' && !p.sk && seated();
+  const p = meP(), canPick = !!p && p.al && V.ph === 'pick' && !p.sk && !(p.cg > 0) && seated();
+  const eyes = devilSees(), burnt = dvOn() && V.hf > 0 && V.ph !== 'over';
   const tf = (x, y, r, s) => `translate(${x - cw / 2}px,${y - ch / 2}px) rotate(${r}deg) scale(${s})`;
   V.h.forEach((hand, o) => {
     const g = seatGeom(o), n = hand.length, mine = o === mySeat, hc = (seatEls[o] && seatEls[o].hc) || { x: g.x, y: g.y, sp: g.spread };
@@ -1160,19 +1367,33 @@ function layout() {
       const off = idx - (n - 1) / 2;
       el.style.transform = tf(hc.x + off * hc.sp, hc.y + off * off * g.curve, off * g.tilt, g.s);
       el.style.zIndex = (mine ? 300 : 100) + idx;
-      el.classList.toggle('down', !(over || (mine && !blind) || o === watchT || (V.pl[o] && V.pl[o].shown) || (!!meNow && (meNow.sees & (1 << o)))));
+      el.classList.toggle('down', !(over || (mine && !blind) || o === watchT || (V.pl[o] && V.pl[o].shown) || (!!meNow && (meNow.sees & (1 << o))) || eyes));
       el.classList.toggle('small', cw * g.s < 60);
+      el.classList.toggle('burnt', burnt && o !== V.dv);
       el.classList.toggle('mine', mine && canPick);
       el.classList.toggle('inspect', mine && !canPick && !!meP() && meP().al && V.ph !== 'lobby');
       el.classList.toggle('picked', mine && (id === sel || (sel >= 0 && selMore.includes(id))));
       el.classList.toggle('locked', mine && V.ph === 'pick' && myPicks.some(x => x.cid === id));
     });
   });
-  stage.classList.toggle('stunned', !!p && p.sk && V.ph === 'pick');
+  stage.classList.toggle('stunned', !!p && (p.sk || p.cg > 0) && V.ph === 'pick');
+  stage.classList.toggle('hell', dvOn() && V.ph !== 'lobby');
+  stage.classList.toggle('flashed', myFlashed());
+  placeGlare();
   placeSelAll();
   layoutAct();
   panel.style.top = G.panelY + 'px'; panel.style.setProperty('--pw', G.panelW + 'px');
   banner.style.top = G.panelY + 'px';
+}
+/* Flashbang: a white glare covers your own hand (you can still click through it). */
+const glareEl = document.createElement('div'); glareEl.className = 'flash-glare'; glareEl.hidden = true; stage.appendChild(glareEl);
+function placeGlare() {
+  const se = mySeat >= 0 ? seatEls[mySeat] : null, on = myFlashed() && !!se && !!se.hb;
+  if (glareEl.hidden === on) glareEl.hidden = !on;
+  if (!on) return;
+  const b = se.hb, pad = 18, up = b.h * 0.45;
+  glareEl.style.transform = `translate(${b.x - pad}px,${b.y - up - pad}px)`;
+  glareEl.style.width = (b.w + pad * 2) + 'px'; glareEl.style.height = (b.h + up + pad * 2) + 'px';
 }
 function layoutAct() {
   if (!G) return;
@@ -1223,6 +1444,8 @@ function cardInfo(id) {
   if (C.fx) html += `<p><b>${C.name} (${C.fx}):</b> ${esc(C.fxDesc)}</p>`;
   else if (c === GREEN) html += '<p><b>Green:</b> a Saint can play it on themselves to heal.</p>';
   if (sh) html += '<p class="tip-shiny"><b>✦ Shiny:</b> true damage that ignores shield, and double anomaly. You can throw it as an extra on top of your normal card.</p>';
+  if (dvOn() && V.hf > 0 && !amDevil()) html += `<p><b>🔥 Burnt by Hellfire:</b> it deals ${Math.ceil(n / 2)} instead of ${n} for now.</p>`;
+  if (dvOn() && !amDevil() && V.ph !== 'over') html += `<p>Your hits on the Devil deal <b>×${V.hm}</b>.</p>`;
   if (ty !== GEM) html += `<p>Fills the target's ${C.name.toLowerCase()} anomaly meter by ${amt}.</p>`;
   if (foot) html += `<p class="tip-foot">${foot}</p>`;
   return { c: C.hex, html };
@@ -1230,7 +1453,7 @@ function cardInfo(id) {
 function renderTip() {
   const id = sel >= 0 ? sel : tipCid;
   const el = id >= 0 ? cardEls.get(id) : null;
-  if (!el || !V || mySeat < 0 || !V.h[mySeat] || !V.h[mySeat].includes(id)) { if (!tipEl.hidden) tipEl.hidden = true; tipKey = ''; if (id === tipCid) tipCid = -1; return; }
+  if (!el || !V || mySeat < 0 || !V.h[mySeat] || !V.h[mySeat].includes(id) || myFlashed()) { if (!tipEl.hidden) tipEl.hidden = true; tipKey = ''; if (id === tipCid) tipCid = -1; return; }
   const info = cardInfo(id), key = id + '|' + info.html;
   if (tipKey !== key) { tipKey = key; tipEl.innerHTML = info.html; tipEl.style.setProperty('--c', info.c); }
   tipEl.hidden = false;
@@ -1264,7 +1487,7 @@ function syncCards(flights) {
     if (present.has(id)) return;
     cardEls.delete(id);
     const f = flights.get(id);
-    if (f) setTimeout(() => { if (f.fly) flyCard(el, f.to); else vanishCard(el); }, f.delay);
+    if (f) setTimeout(() => { if (f.fly) flyCard(el, f.to, f.pil); else vanishCard(el); }, f.delay);
     else vanishCard(el);
   });
   if (fresh.length) {
@@ -1283,8 +1506,8 @@ function syncCards(flights) {
   }
   if (sel >= 0 && !present.has(sel)) sel = -1;
 }
-function flyCard(el, to) {
-  const B = handPt(to);
+function flyCard(el, to, pil) {
+  const B = pil ? pillarPt(to) : handPt(to);
   el.classList.remove('down', 'picked', 'mine', 'locked');
   el.classList.add('flying');
   el.style.zIndex = 940;
@@ -1302,8 +1525,8 @@ function flightsFor(batch) {
     const delay = plan.base + ci * plan.gap; ci++;
     if (e.cid == null) return;
     if (e.k === 'c') {
-      const to = e.h && e.h.length ? e.h[0][6] : -1;
-      out.set(e.cid, { delay, fly: !e.an && !e.fz && to >= 0, to });
+      const h0 = e.h && e.h.length ? e.h[0] : null, pil = !!h0 && !!(h0[3] & F_PILLAR), to = h0 ? (pil ? h0[0] : h0[6]) : -1;
+      out.set(e.cid, { delay, fly: !e.an && !e.fz && to >= 0, to, pil });
       const imp = IMPACT[kinfo(e.c).ty] || 500;
       (e.x || []).forEach(id => out.set(id, { delay: delay + imp, fly: false }));
       (e.dc || []).forEach(id => out.set(id, { delay, fly: false }));
@@ -1706,6 +1929,47 @@ function fxDim() {
 const PRISM = ['#ff5f6d', '#ffc371', '#fff36b', '#6bffb8', '#6bd6ff', '#b18cff'];
 function fxPrism(P, count = 24, speed = 4) { PRISM.forEach(col => fxSparks(P.x, P.y, col, Math.ceil(count / PRISM.length), speed, 850, 0.03)); }
 function fxKO(B) { fxSparks(B.x, B.y, '#dfe6ff', 60, 6, 1000); fxText(B.x, B.y, 'K.O.', '#fff', 40, 1600); sfx('ko'); }
+/* ---------- Devil fight effects ---------- */
+function fxScreen(col, peak = 0.85, life = 900) {
+  addFx((ctx, t) => {
+    if (t > life) return false;
+    const k = t / life; ctx.globalAlpha = peak * (k < 0.15 ? k / 0.15 : 1 - (k - 0.15) / 0.85); ctx.fillStyle = col; ctx.fillRect(0, 0, FX.w, FX.h);
+  });
+}
+function fxRubble(B, n = 14) { fxSparks(B.x, B.y, '#8a4d42', n, 3, 800, 0.15); fxSparks(B.x, B.y, '#ff6a3a', Math.ceil(n / 2), 2.5, 600, 0.05); }
+/* Devil's Eyes: a huge eye opens over the table and looks around. */
+function fxDevilEye() {
+  const x = FX.w / 2, y = Math.max(80, (G ? G.panelY : 220) - 130), W = Math.min(FX.w * 0.42, 280), life = 2600;
+  const almond = (ctx, H) => { ctx.beginPath(); ctx.moveTo(x - W / 2, y); ctx.quadraticCurveTo(x, y - H * 1.3, x + W / 2, y); ctx.quadraticCurveTo(x, y + H * 1.3, x - W / 2, y); };
+  addFx((ctx, t) => {
+    if (t > life) return false;
+    const open = t < 500 ? easeOut(t / 500) : t > life - 500 ? (life - t) / 500 : 1, H = Math.max(0.5, W * 0.38 * open), look = Math.sin(t / 380) * W * 0.18;
+    ctx.shadowColor = '#ff2d2d'; ctx.shadowBlur = 30; ctx.fillStyle = '#fff2e0'; almond(ctx, H); ctx.fill();
+    ctx.save(); almond(ctx, H); ctx.clip(); ctx.shadowBlur = 0;
+    const g = ctx.createRadialGradient(x + look, y, 2, x + look, y, W * 0.2);
+    g.addColorStop(0, '#ffe14d'); g.addColorStop(0.6, '#ff3b1f'); g.addColorStop(1, '#6a0010');
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x + look, y, W * 0.2, 0, 7); ctx.fill();
+    ctx.fillStyle = '#120003'; ctx.beginPath(); ctx.ellipse(x + look, y, W * 0.035, W * 0.16, 0, 0, 7); ctx.fill();
+    ctx.restore();
+    ctx.shadowBlur = 0; ctx.strokeStyle = '#3a0206'; ctx.lineWidth = 4; almond(ctx, H); ctx.stroke();
+  });
+}
+/* Puppet Strings: strings drop onto every player's hand and twitch. */
+function fxStrings(pts) {
+  addFx((ctx, t) => {
+    if (t > 1700) return false;
+    ctx.globalAlpha = t < 300 ? t / 300 : t > 1300 ? (1700 - t) / 400 : 1;
+    ctx.strokeStyle = '#ecdcff'; ctx.lineWidth = 1.5; ctx.shadowColor = '#b06bff'; ctx.shadowBlur = 8;
+    pts.forEach((B, i) => { for (let j = -1; j <= 1; j++) {
+      const x = B.x + j * 22, sway = Math.sin(t / 200 + i + j) * 10;
+      ctx.beginPath(); ctx.moveTo(x + sway, -10); ctx.quadraticCurveTo(x + sway * 2, B.y / 2, x, B.y - 30 + Math.sin(t / 150 + j) * 6); ctx.stroke();
+    } });
+  });
+}
+function fxDevilDown(B) {
+  ['#fff1b8', '#ff6a00', '#ff2d2d'].forEach((col, i) => { fxRing(B.x, B.y, col, 160 + i * 70, 1200, 14 - i * 3, i * 140); fxSparks(B.x, B.y, col, 70, 7 + i, 1500, 0.05); });
+  fxScreen('#ff3b1f', 0.5, 1200); fxText(B.x, B.y - 50, 'DEFEATED!', '#ffe27a', 40, 2200); sfx('boom'); sfx('ko');
+}
 
 /* ---------- Turning game events into animations and feed lines ---------- */
 function say(i, text, ms = 1800) {
@@ -1732,7 +1996,24 @@ const N = i => (i < 0 ? 'Someone' : esc(nameOf(i)));
 const dot = c => `<span class="cdot" style="--c:${COLORS[c].hex}"></span>`;
 function pushFeed(html) { feed.push(`<div>${html}</div>`); if (feed.length > 5) feed.shift(); feedVer++; }
 
+/* A card hit a player's own Pillar of Naraka (victim = the pillar's owner) or a caged player's Soul Cage. hp = what's left of it. */
+function pillarHitFx(t, dmg, hp) {
+  const P = pillarPt(t);
+  fxText(P.x, P.y - 30, '-' + dmg, '#ffb08a', 22); fxRubble(P, 12);
+  if (hp >= 0 && disp[t]) { disp[t].pil = hp; updateSeatsInfo(); }
+  if (hp === 0) { fxRubble(P, 40); fxText(P.x, P.y - 58, 'PILLAR BROKEN!', '#ffd2a8', 22, 1400, 150); sfx('rock', 4); if (t === mySeat) ghostNote('Your <b>pillar</b> is broken! Your cards hit the Devil again.', 'good', '🗿'); }
+  else sfx('rock', 1);
+}
+function cageHitFx(t, dmg, hp) {
+  const B = handPt(t);
+  fxText(B.x, B.y - 40, '-' + dmg, '#d9c8ff', 22); fxSparks(B.x, B.y, '#c9d2e6', 16, 3);
+  if (hp >= 0 && disp[t]) { disp[t].cg = hp; updateSeatsInfo(); }
+  if (hp === 0) { fxPrism(B, 40, 5); fxText(B.x, B.y - 64, 'FREED!', '#ffe27a', 28, 1500, 150); sfx('chains'); setMood(t, 'grin'); if (t === mySeat) ghostNote('Your team <b>broke your cage</b>! You can attack again next clash.', 'good', '⛓️'); }
+  else sfx('hit', 2);
+}
 function hitFx(victim, dmg, mask, f, hp, sh, c, n) {
+  if (f & F_PILLAR) { pillarHitFx(victim, dmg, hp); return; }
+  if (f & F_CAGE) { cageHitFx(victim, dmg, hp); return; }
   const P = platePt(victim), B = handPt(victim);
   if (f & F_MISS) { fxText(B.x, B.y - 20, 'MISS', '#e3e8f4', 24); return; }
   const tru = !!(f & F_TRUE);
@@ -1777,7 +2058,7 @@ function playCardEv(e) {
   sfx(TYPE_SFX[ty], n);
   hits.forEach((h, idx) => {
     const [victim, dmg, mask, f, hp, sh, orig] = h;
-    const B = handPt(orig), d0 = e.sw ? idx * 90 : 0;
+    const B = f & F_PILLAR ? pillarPt(victim) : handPt(orig), d0 = e.sw ? idx * 90 : 0;
     if (!(f & F_MISS) || ty !== MOON) launch(ty, A, B, col, n, d0);
     setTimeout(() => {
       if (!V) return;
@@ -1785,11 +2066,12 @@ function playCardEv(e) {
       else hitFx(victim, dmg, mask, f, hp, sh, c, n);
     }, d0 + IMPACT[ty]);
   });
-  if (ty === HEART && src >= 0 && hits.some(h => !(h[3] & (F_MISS | F_REFL)))) {
+  if (ty === HEART && src >= 0 && hits.some(h => !(h[3] & (F_MISS | F_REFL | F_PILLAR | F_CAGE)))) {
     setTimeout(() => { hits.forEach(h => fxHearts(handPt(h[6]), handPt(src), col, n)); if (e.hp != null) setTimeout(() => setDisp(src, e.hp, -1), 600); }, IMPACT[ty] + 150);
   }
   const total = hits.reduce((s, h) => s + h[1], 0), burst = hits.some(h => h[2]), refl = hits.some(h => h[3] & F_REFL), miss = hits.length && hits.every(h => h[3] & F_MISS);
-  const tgt = e.sw ? 'everyone' : hits.length ? N(hits[0][6] === mySeat ? mySeat : hits[0][6]) : '?';
+  const h0 = hits[0], obj = h0 && h0[3] & F_PILLAR ? (h0[0] === mySeat ? 'your pillar' : `${N(h0[0])}'s pillar`) : h0 && h0[3] & F_CAGE ? (h0[0] === mySeat ? 'your cage' : `${N(h0[0])}'s cage`) : '';
+  const tgt = obj && !e.sw ? obj : e.sw ? (dvOn() ? 'the Devil' : 'everyone') : hits.length ? N(hits[0][6] === mySeat ? mySeat : hits[0][6]) : '?';
   pushFeed(`<b>${who}</b> → <b>${tgt}</b> ${dot(c)}${esc(cardName(e.c, shiny))} ${miss ? '<span class="tag2">missed</span>' : `<span class="dmg">-${total}</span>`}${burst ? ' <b>Anomaly!</b>' : ''}${refl ? ' <span class="tag2">reflected</span>' : ''}${miss ? '' : shTag}${e.rd ? ' <span class="tag2">charmed</span>' : ''}`);
 }
 function playEv(e) {
@@ -1826,7 +2108,7 @@ function playEv(e) {
     case 'bt': {
       const P0 = platePt(e.s);
       if (e.ok) { fxText(P0.x, P0.y - 26, 'CALLED IT!', '#ffe27a', 22); fxPrism(handPt(e.s), 20, 3); sfx('win'); pushFeed(`<b>${N(e.s)}</b> called it! Back in round ${e.r}`); }
-      else { const B = handPt(e.t); fxRing(B.x, B.y, '#ff2d55', 80, 700, 7); fxText(B.x, B.y - 40, '×2 DMG', '#ff9aa5', 24); sfx('rage'); pushFeed(`<b>${N(e.s)}</b> bet wrong. <b>${N(e.t)}</b> deals double damage for 3 clashes`); }
+      else { const B = handPt(e.t); fxRing(B.x, B.y, '#ff2d55', 80, 700, 7); fxText(B.x, B.y - 40, '×2 DMG', '#ff9aa5', 24); sfx('rage'); pushFeed(`<b>${N(e.s)}</b> bet wrong. <b>${N(e.t)}</b> deal${e.t === mySeat ? '' : 's'} double damage for 3 clashes`); }
       break;
     }
     case 'rv': if (e.f === 5) { const B = handPt(e.s); fxRing(B.x, B.y, '#ff4a5c', 140, 1000, 10); fxText(B.x, B.y - 40, 'IT\'S BACK!', '#ffb3bd', 30, 1600); sfx('rage'); say(e.s, 'Miss me?'); pushFeed(`👹 <b>${BOSS_NAME}</b> is back, and tougher!`); ghostNote(`<b>${BOSS_NAME}</b> is back, and tougher!`, 'bad', '👹'); break; }
@@ -1899,7 +2181,69 @@ function playEv(e) {
       ghostNote(k === mySeat ? `You defeated <b>${BOSS_NAME}</b> and looted <b>3 shiny cards</b>!` : `<b>${BOSS_NAME}</b> is defeated${k >= 0 ? ` by <b>${N(k)}</b>` : ''}! It returns in 2 rounds.`, k === mySeat ? 'good' : '', '👹');
       break;
     }
-    case 'ko': (e.t || []).forEach(t => { fxKO(handPt(t)); say(t, t === mySeat ? "I'm out!" : 'Noooo!'); setMood(t, 'frown'); pushFeed(`<b>${N(t)}</b> ${t === mySeat ? 'are' : 'is'} out!`); }); break;
+    case 'DS': playDevilStart(e); break;
+    case 'de': playDevilCast(e); break;
+    case 'dd': playDevilHit(e); break;
+    case 'ko': (e.t || []).forEach(t => {
+      if (isDevilSeat(t)) { fxDevilDown(handPt(t)); showBanner('THE DEVIL FALLS'); say(t, 'NOOOOOO!', 3000); setMood(t, 'frown'); pushFeed('😈 <b>The Devil</b> is defeated!'); return; }
+      fxKO(handPt(t)); say(t, t === mySeat ? "I'm out!" : 'Noooo!'); setMood(t, 'frown'); pushFeed(`<b>${N(t)}</b> ${t === mySeat ? 'are' : 'is'} out!`); }); break;
+  }
+}
+/* The Devil rose: everyone is back, the buyer as the Devil. */
+function playDevilStart(e) {
+  showBanner('DEFEAT THE DEVIL'); sfx('boom'); sfx('laugh', 1);
+  const D = handPt(e.s);
+  fxRing(D.x, D.y, '#ff2d2d', 220, 1400, 14); fxSparks(D.x, D.y, '#ff6a00', 80, 7, 1400, -0.02); fxText(D.x, D.y - 60, `${e.hp || DEVIL_HP} HP`, '#ffb3a0', 34, 2200);
+  (e.t || []).forEach((t, k) => { const B = handPt(t); fxPrism(B, 40, 5); fxRing(B.x, B.y, '#ffe27a', 110, 900, 8, k * 80); fxText(B.x, B.y - 40, 'REVIVED!', '#ffe27a', 26, 1600, k * 80); });
+  say(e.s, 'MWAHAHAHA!', 3000); setMood(e.s, 'grin');
+  pushFeed(`😈 <b>${N(e.s)}</b> sold ${e.s === mySeat ? 'your' : 'their'} soul and rose as <b>the Devil</b> with ${e.hp || DEVIL_HP} HP!`);
+  pushFeed(`Everyone else is back with ${e.n || V.mx} HP. Team up! Your hits on the Devil deal <b>×${e.a || V.hm}</b>.`);
+  if (e.s === mySeat) ghostNote(`You are <b>the Devil</b>! Throw up to ${devilThrows(cc('double'))} cards a clash and cast a curse every clash. Wipe them out!`, 'bad', '😈');
+  else ghostNote(`<b>${N(e.s)}</b> is <b>the Devil</b>! You're all one team: you can only hit the Devil, and your hits deal ×${e.a || V.hm}.`, '', '😈');
+}
+/* The Devil cast a curse during the pick. */
+function playDevilCast(e) {
+  const E = DEVIL_EV[e.e]; if (!E) return;
+  const D = handPt(e.s), team = aliveIdx().filter(i => i !== e.s && !isBossSeat(i)), meAlly = !amDevil() && !!meP() && meP().al;
+  const note = (html, tone = 'bad') => ghostNote(html, tone, E.icon);
+  showBanner(E.name.toUpperCase()); sfx('devil');
+  fxRing(D.x, D.y, '#ff2d3d', 120, 900, 9); say(e.s, pick(DEVIL_TAUNTS), 1800);
+  pushFeed(`😈 <b>${N(e.s)}</b> cast <b>${esc(E.name)}</b>: ${esc(E.desc)}`);
+  switch (e.e) {
+    case DV_HELL: team.forEach(t => fxFlames(handPt(t), '#ff5a1a', 4, 1100)); fxScreen('#ff4a1a', 0.35, 900); sfx('fire', 4); if (meAlly) note('<b>Hellfire!</b> Your cards are burnt: they deal half their number for 3 clashes.'); break;
+    case DV_SWITCH: team.forEach(t => { const B = handPt(t); fxPrism(B, 30, 4); fxText(B.x, B.y - 40, 'SWITCH!', '#ffe27a', 22); }); sfx('sweep'); if (meAlly) note('<b>Switch Up!</b> Your shiny cards turned normal and your normal cards turned shiny. Pick again!'); break;
+    case DV_FLASH: fxScreen('#ffffff', 1, 1400); sfx('flash'); if (meAlly) note("<b>Flashbang!</b> For a round you can't see your cards or what you select. You can still throw them!"); break;
+    case DV_EYES: fxDevilEye(); sfx('eclipse'); if (amDevil()) note("<b>Devil's Eyes:</b> you see every player's cards for a round.", 'good'); else if (meAlly) note("<b>Devil's Eyes!</b> The Devil can see all your cards for a round."); break;
+    case DV_PILLAR: (e.t || []).forEach(t => { if (disp[t]) disp[t].pil = PILLAR_HP; fxRubble(pillarPt(t), 18); }); updateSeatsInfo(); sfx('pillar'); if (meAlly) note(`<b>Pillars of Naraka!</b> Your cards hit your own pillar (${PILLAR_HP} HP) until it breaks.`); break;
+    case DV_CAGE: {
+      const caged = e.t || [];
+      caged.forEach(t => { if (disp[t]) disp[t].cg = CAGE_HP; fxSparks(handPt(t).x, handPt(t).y, '#b9a4ff', 20, 3); });
+      updateSeatsInfo(); sfx('chains');
+      if (caged.includes(mySeat)) note(`<b>Soul Cage!</b> You can't attack until your team breaks your cage (${CAGE_HP} HP).`);
+      else if (meAlly) note(`<b>Soul Cage!</b> ${caged.map(N).join(', ')} ${caged.length === 1 ? 'is' : 'are'} caged. Throw cards at a cage to break it.`);
+      break;
+    }
+    case DV_RAIN: sfx('rock', 3); if (meAlly) note(`<b>Brimstone Rain</b> hits every player for ${BRIMSTONE_DMG} when the cards fly!`); break;
+    case DV_DRAIN: sfx('curse'); if (meAlly) note(`<b>Soul Drain!</b> The Devil drains ${DRAIN_HP} HP from every player when the cards fly.`); break;
+    case DV_PUPPET: fxStrings(team.map(handPt)); sfx('charm'); if (meAlly) note('<b>Puppet Strings!</b> This clash, your cards hit a random teammate instead.'); break;
+    case DV_WRATH: fxRing(D.x, D.y, '#ff2d2d', 160, 1100, 12); fxText(D.x, D.y - 50, 'WRATH ×3', '#ff8a8a', 30, 1600); sfx('rage'); if (meAlly) note("<b>Wrath!</b> The Devil's cards deal triple damage this clash."); break;
+  }
+}
+/* Brimstone Rain and Soul Drain land as the cards fly. */
+function playDevilHit(e) {
+  const E = DEVIL_EV[e.e]; if (!E) return;
+  const d = e.d || [];
+  showBanner(E.name.toUpperCase());
+  if (e.e === DV_RAIN) {
+    d.forEach(([t, dmg, hp, sh], i) => fxComets({ x: rand(0, FX.w), y: -40 }, handPt(t), '#ff5a1a', 2, 4, i * 110, () => { const P = platePt(t); fxText(P.x, P.y - 24, '-' + dmg, '#ff8a6a', 22); fxFlames(handPt(t), '#ff6a00', 3, 500); flinch(t); setDisp(t, hp, sh); }));
+    sfx('comet', 4); sfx('fire', 3);
+    pushFeed(`☄️ Brimstone Rain hit ${d.map(x => `<b>${N(x[0])}</b>`).join(', ')}`);
+  } else if (e.e === DV_DRAIN) {
+    const D = handPt(e.s);
+    d.forEach(([t, dmg, hp, sh]) => { const P = platePt(t); fxHearts(handPt(t), D, '#c40a2a', 2); fxText(P.x, P.y - 24, '-' + dmg, '#ff6d7b', 20); flinch(t); setDisp(t, hp, sh); });
+    setTimeout(() => { if (V && e.hp != null) { fxHeal(D, e.a || 0, platePt(e.s)); setDisp(e.s, e.hp, -1); } }, 700);
+    sfx('leech');
+    pushFeed(`🩸 The Devil drained ${d.map(x => `<b>${N(x[0])}</b>`).join(', ')} and healed <span class="heal">+${e.a || 0}</span>`);
   }
 }
 const BOO = ['AAAH!', 'Eek!', "Who's there?!", 'Not funny!', 'G-g-ghost!', 'I felt that...'];
@@ -1927,19 +2271,21 @@ function playShop(e) {
   const B = has ? handPt(e.t) : null, P = has ? platePt(e.t) : null;
   // Notes: the player it hit (both players for a swap), the ghost who bought it, and everyone for events and comebacks.
   if (e.im) {
-    if (e.t === mySeat) ghostNote(`<b>${GN(e)}</b> tried ${esc(it.name)} on you, but Golems are immune!`, 'good');
-    else if (e.s === mySeat) ghostNote(`${N(e.t)} is a Golem: ${esc(it.name)} had no effect. You kept your karma.`);
+    const dvT = isDevilSeat(e.t);
+    if (e.t === mySeat) ghostNote(`<b>${GN(e)}</b> tried ${esc(it.name)} on you, but ${dvT ? 'the Devil is' : 'Golems are'} immune!`, 'good');
+    else if (e.s === mySeat) ghostNote(`${dvT ? 'The Devil is immune' : `${N(e.t)} is a Golem`}: ${esc(it.name)} had no effect. You kept your karma.`);
   } else if (has && (e.t === mySeat || e.to === mySeat)) { const n = shopNoteFor(e); if (n) ghostNote(n[0], n[1]); }
   else if (e.s === mySeat && has) ghostNote(`You used <b>${esc(it.name)}</b> on ${tn}${e.to != null ? ` and <b>${N(e.to)}</b>` : ''}.`);
   else if (e.a === K_EVENT) ghostNote(`<b>${N(e.s)}</b> bought ${e.e != null && EVENTS[e.e] ? `<b>${esc(EVENTS[e.e].name)}</b>` : 'a random event'}. It hits after this clash!`);
   else if (e.a === K_WIND) ghostNote(`<b>${N(e.s)}</b> spent 250 karma and <b>came back to life</b>!`, e.s === mySeat ? 'good' : '');
+  else if (e.a === K_DEVIL) ghostNote(e.s === mySeat ? "You <b>sold your soul</b>. If you don't finish 1st, you'll rise as <b>the Devil</b>!" : `<b>${N(e.s)}</b> made a <b>deal with the Devil</b>. If they don't finish 1st, they rise as the Devil!`, 'bad', '😈');
   // The ghost flies over first; the effect lands when it arrives.
   if (has) { const e2 = { ...e }; ghostFly(e.s, e.t, it.icon, () => shopFx(e2, it, who, tn, handPt(e.t), platePt(e.t)), spiritName(e)); if (e.to != null) ghostFly(e.s, e.to, it.icon, null, spiritName(e)); }
   else if (e.a === K_EVENT) ghostFly(e.s, -1, it.icon, () => shopFx(e, it, who, tn, B, P));
   else shopFx(e, it, who, tn, B, P);
 }
 function shopFx(e, it, who, tn, B, P) {
-  if (e.im) { fxText(P.x, P.y - 24, 'IMMUNE', '#d7c4ff', 22); pushFeed(`${who} tried ${it.name} on ${tn} <span class="tag2">no effect</span>`); return; }
+  if (e.im) { fxText(P.x, P.y - 24, 'IMMUNE', '#d7c4ff', 22); pushFeed(`${who} tried ${esc(it.name)} on ${tn} <span class="tag2">no effect</span>`); return; }
   switch (e.a) {
     case K_HEAL: (e.d || []).forEach(([t, amt, hp, sh]) => { fxHeal(handPt(t), amt, platePt(t)); setDisp(t, hp, sh); }); sfx('heal'); pushFeed(`${who} gave ${tn} a Heal Potion <span class="heal">+${e.d && e.d[0] ? e.d[0][1] : 25}</span>`); break;
     case K_SHIELD: fxCastle(B, COLORS[BLUE].hex, 3, true); (e.d || []).forEach(([t, a, hp, sh]) => setDisp(t, hp, sh)); sfx('shield'); pushFeed(`${who} gave ${tn} a Shield Bubble <span class="heal">+15 shield</span>`); break;
@@ -1953,6 +2299,7 @@ function shopFx(e, it, who, tn, B, P) {
     case K_FOG: fxSmoke(B); fxText(B.x, B.y - 40, 'FOGGED', '#c8d0e0', 22); sfx('eclipse'); pushFeed(`${who} fogged ${tn}: blind next clash`); break;
     case K_BUTTER: fxText(B.x, B.y - 40, 'BUTTERFINGERS!', '#ffe9a8', 22); sfx('wave'); flinch(e.t); pushFeed(`${who} made ${tn} drop ${(e.x || []).length} card${(e.x || []).length === 1 ? '' : 's'}`); break;
     case K_BOO: say(e.t, pick(BOO)); flinch(e.t); fxText(B.x, B.y - 40, 'BOO!', '#e9e3ff', 34); sfx('vanish'); pushFeed(`${who} spooked ${tn}`); break;
+    case K_DEVIL: sfx('devil'); sfx('laugh', 1); fxScreen('#ff1a2e', 0.4, 900); pushFeed(`😈 <b>${N(e.s)}</b> sold ${e.s === mySeat ? 'your' : 'their'} soul to the Devil`); break;
     case K_WIND: { const A = handPt(e.s); fxPrism(A, 50, 5); fxRing(A.x, A.y, '#ffe27a', 120, 900, 9); fxText(A.x, A.y - 40, 'SECOND WIND!', '#ffe27a', 30, 1600); sfx('heal'); setMood(e.s, 'grin'); say(e.s, "I'M BACK!"); pushFeed(`<b>${N(e.s)}</b> spent 250 karma and came back to life!`); break; }
   }
 }
@@ -1961,7 +2308,7 @@ function playEvent(e) {
   showBanner(E.name); sfx('event');
   if (e.s != null) pushFeed(`👻 <b>${N(e.s)}</b> summoned an extra event`);
   pushFeed(`<b>${esc(E.name)}!</b> ${esc(E.desc)}`);
-  const alive = aliveIdx();
+  const alive = aliveIdx().filter(i => !isDevilSeat(i));     // events leave the Devil alone
   switch (e.e) {
     case 0: (e.d || []).forEach(([t, dmg, hp, sh], i) => { fxComets({ x: rand(0, FX.w), y: -40 }, handPt(t), COLORS[ri(10)].hex, 2, 3, i * 120, () => { fxText(platePt(t).x, platePt(t).y - 24, '-' + dmg, '#ff6d7b', 22); flinch(t); setDisp(t, hp, sh); }); }); sfx('comet', 3); break;
     case 1: alive.forEach((t, i) => { const B = handPt(t); for (let c = 0; c < 10; c += 2) fxRing(B.x, B.y, COLORS[c].hex, 50 + c * 6, 800, 4, i * 60 + c * 40); }); sfx('burst'); break;
@@ -1986,6 +2333,135 @@ function playBatch(batch) {
   at(plan.end, () => { holdUntil = 0; seatEls.forEach(se => se.plate.classList.remove('ghosting')); updateSeatsInfo(); layout(); renderPanel(); });
 }
 
+/* ---------- The Devil's entrance: it climbs out from behind the results, tears them in half and laughs ---------- */
+const DEVIL_SVG = `<svg viewBox="0 0 400 420" aria-hidden="true"><defs>
+<radialGradient id="dvSkin" cx="50%" cy="38%" r="62%"><stop offset="0" stop-color="#ff5a44"/><stop offset=".68" stop-color="#c4121f"/><stop offset="1" stop-color="#6e0610"/></radialGradient>
+<linearGradient id="dvHorn" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#3a0a0a"/><stop offset="1" stop-color="#f3e2c0"/></linearGradient></defs>
+<path d="M30 420 C55 330 125 298 200 298 C275 298 345 330 370 420 Z" fill="#6a0610"/>
+<path d="M126 122 C82 92 58 42 70 0 C98 42 132 70 166 96 Z" fill="url(#dvHorn)"/><path d="M274 122 C318 92 342 42 330 0 C302 42 268 70 234 96 Z" fill="url(#dvHorn)"/>
+<path d="M98 172 L46 136 L92 222 Z" fill="#a80d1a"/><path d="M302 172 L354 136 L308 222 Z" fill="#a80d1a"/>
+<path d="M200 68 C292 68 322 140 316 202 C310 272 262 332 200 346 C138 332 90 272 84 202 C78 140 108 68 200 68 Z" fill="url(#dvSkin)"/>
+<path d="M108 158 L188 192 L182 170 Z" fill="#3a0206"/><path d="M292 158 L212 192 L218 170 Z" fill="#3a0206"/>
+<g class="dv-eyes"><path d="M124 192 Q152 174 182 202 Q150 218 124 192 Z" fill="#ffe14d"/><path d="M276 192 Q248 174 218 202 Q250 218 276 192 Z" fill="#ffe14d"/><ellipse cx="160" cy="199" rx="4" ry="9" fill="#1a0003"/><ellipse cx="240" cy="199" rx="4" ry="9" fill="#1a0003"/></g>
+<path d="M190 236 Q200 248 210 236" stroke="#5a0410" stroke-width="5" fill="none" stroke-linecap="round"/>
+<path d="M174 322 Q200 386 226 322 Q200 336 174 322 Z" fill="#3a0206"/>
+<g class="dv-mouth"><path d="M128 256 Q200 340 272 256 Q200 282 128 256 Z" fill="#2a0005"/><path d="M138 261 L149 277 L160 267 L171 284 L183 271 L193 288 L200 273 L207 288 L217 271 L229 284 L240 267 L251 277 L262 261 Q200 280 138 261 Z" fill="#fff6e0"/></g></svg>`;
+const DEVIL_HAND_SVG = `<svg viewBox="0 0 120 120" aria-hidden="true"><path d="M22 120 C16 92 20 62 30 46 L34 20 C36 10 46 10 48 20 L50 40 L55 12 C57 2 68 2 68 12 L69 40 L76 16 C79 6 90 8 88 18 L83 46 L94 30 C99 22 110 28 104 37 L89 70 C86 95 81 110 79 120 Z" fill="#b30f1d" stroke="#5a0410" stroke-width="3" stroke-linejoin="round"/><path d="M34 21 L37 3 L45 19 Z M55 13 L60 -5 L67 11 Z M76 17 L84 0 L88 17 Z M94 31 L109 20 L104 37 Z" fill="#f3e2c0"/></svg>`;
+/* Every page starts the entrance when the host's timer says to, so the Devil climbs out for everyone at once. */
+function scheduleDevilIntro() {
+  if (dvIntroKey === V.id) return;
+  dvIntroKey = V.id;
+  const gid = V.id;
+  clearTimeout(dvIntroT);
+  dvIntroT = setTimeout(() => { dvIntroT = 0; if (V && V.id === gid && V.ph === 'over' && V.dvx) playDevilIntro(); }, Math.max(0, V.phaseEnd - DV_INTRO_MS - nowMs()));
+}
+function dvEl(cls, html = '') { const el = document.createElement('div'); el.className = cls; el.innerHTML = html; $('#over').appendChild(el); dvScene.els.push(el); return el; }
+function playDevilIntro() {
+  const over = $('#over'), m = $('#overModal');
+  if (overShown !== V.id) { overShown = V.id; syncOverlays(); }
+  endDevilIntro(true);
+  dvScene = { els: [], raf: 0 };
+  const at = (ms, fn) => dvTimers.push(setTimeout(() => { if (dvScene) fn(); }, ms));
+  const R = m.getBoundingClientRect(), vw = innerWidth, vh = innerHeight;
+  const S = clamp(R.width * 0.8, 220, 420), H = S * 1.05, cx = R.left + R.width / 2;
+  over.classList.add('dv-hell'); m.classList.add('dv-shake'); sfx('rumble');
+  // The glow, then the Devil, rising from behind the results
+  const G = S * 1.9, glow = dvEl('dv-el dv-glow');
+  Object.assign(glow.style, { width: G + 'px', height: G + 'px', transform: `translate(${cx - G / 2}px, ${R.top - G * 0.45}px)` });
+  const dv = dvEl('dv-el dv-devil', DEVIL_SVG);
+  Object.assign(dv.style, { width: S + 'px', height: H + 'px', opacity: 0, transition: 'none' });
+  const place = (x, y, sc = 1) => { dv.style.transform = `translate(${x - S / 2}px, ${y - H / 2}px) scale(${sc})`; };
+  place(cx, R.top + H * 0.55);
+  void dv.offsetWidth; dv.style.transition = 'transform 1.1s cubic-bezier(.2,.9,.3,1), opacity .5s';
+  requestAnimationFrame(() => { glow.style.opacity = 1; });
+  at(900, () => { dv.style.opacity = 1; place(cx, R.top - H * 0.14); sfx('growl'); });
+  // Claws grip the top of the results
+  const hw = clamp(S * 0.34, 70, 140), hands = [];
+  at(2000, () => {
+    [[R.left + R.width * 0.16, 1], [R.right - R.width * 0.16, -1]].forEach(([x, dir]) => {
+      const h = dvEl('dv-el dv-hand', DEVIL_HAND_SVG), base = `translate(${x - hw / 2}px, ${R.top - hw * 0.42}px) rotate(180deg) scaleX(${dir})`;
+      Object.assign(h.style, { width: hw + 'px', height: hw + 'px', opacity: 0, transform: base + ' scale(.3)' });
+      requestAnimationFrame(() => requestAnimationFrame(() => { h.style.opacity = 1; h.style.transform = base; }));
+      hands.push([h, x, dir]);
+    });
+    sfx('hit', 3);
+  });
+  // A jagged crack runs down the middle
+  const W = R.width, Hm = R.height, N = 9, pts = [];
+  for (let k = 0; k <= N; k++) pts.push([Math.round(W / 2 + (k === 0 || k === N ? rand(-8, 8) : rand(-0.09, 0.09) * W)), Math.round(Hm * k / N)]);
+  let crack = null;
+  at(2600, () => {
+    m.classList.remove('dv-shake'); m.classList.add('dv-shake2'); sfx('crack');
+    crack = dvEl('dv-el dv-crack', `<svg width="${W}" height="${Hm}" viewBox="0 0 ${W} ${Hm}"><polyline points="${pts.map(q => q.join(',')).join(' ')}"/></svg>`);
+    Object.assign(crack.style, { width: W + 'px', height: Hm + 'px', transform: `translate(${R.left}px, ${R.top}px)` });
+    requestAnimationFrame(() => requestAnimationFrame(() => crack.classList.add('go')));
+  });
+  // Torn in half: two copies of the results, one per side of the crack, fly apart
+  at(3400, () => {
+    m.classList.remove('dv-shake2');
+    const edge = pts.map(([x, y]) => `${x}px ${y}px`).join(', ');
+    [[`polygon(0 0, ${edge}, 0 ${Hm}px)`, -1], [`polygon(${W}px 0, ${edge}, ${W}px ${Hm}px)`, 1]].forEach(([clip, dir]) => {
+      const c = m.cloneNode(true);
+      c.removeAttribute('id'); c.querySelectorAll('[id]').forEach(x => x.removeAttribute('id'));
+      c.classList.remove('dv-shake', 'dv-shake2'); c.classList.add('dv-half'); c.setAttribute('aria-hidden', 'true'); c.removeAttribute('role');
+      Object.assign(c.style, { width: W + 'px', height: Hm + 'px', clipPath: clip, transform: `translate(${R.left}px, ${R.top}px)` });
+      over.appendChild(c); dvScene.els.push(c); c.scrollTop = m.scrollTop;
+      requestAnimationFrame(() => requestAnimationFrame(() => { c.style.transform = `translate(${R.left + dir * vw * 0.62}px, ${R.top + vh * 0.4}px) rotate(${dir * 30}deg)`; c.style.opacity = 0; }));
+    });
+    m.classList.add('dv-gone');
+    if (crack) crack.classList.add('dv-out');
+    hands.forEach(([h, x, dir]) => { h.style.transition = 'transform .9s ease-in, opacity .9s'; h.style.transform = `translate(${x - hw / 2 + (dir > 0 ? -1 : 1) * vw * 0.5}px, ${R.top + vh * 0.3}px) rotate(${180 - dir * 50}deg) scaleX(${dir})`; h.style.opacity = 0; });
+    sfx('boom');
+    dvBurst(cx, R.top + Hm * 0.3);
+    const big = clamp(Math.min(vw, vh) * 0.72 / H, 1, 1.7);
+    place(vw / 2, vh / 2 - H * 0.12, big);
+    glow.style.transform = `translate(${vw / 2 - G / 2}px, ${vh / 2 - G / 2}px) scale(${big * 1.15})`;
+  });
+  // ...and laughs
+  at(4400, () => {
+    dv.classList.add('laugh'); sfx('laugh', 2);
+    const big = clamp(Math.min(vw, vh) * 0.72 / H, 1, 1.7);
+    const t = dvEl('dv-el dv-ha big', 'MWAHAHAHAHA!');
+    t.style.left = vw / 2 + 'px'; t.style.top = Math.min(vh - 50, vh / 2 + H * big * 0.42) + 'px'; t.style.transform = 'translate(-50%, -50%)';
+    for (let k = 0; k < 13; k++) at(k * 180, () => {
+      const ha = dvEl('dv-el dv-ha', pick(['HA', 'HA!', 'HAHA', 'HA HA', 'HEH']));
+      ha.style.left = vw / 2 + rand(-1, 1) * Math.min(vw * 0.42, S * big * 0.85) + 'px'; ha.style.top = vh / 2 + rand(-0.62, 0.3) * H * big + 'px'; ha.style.transform = 'translate(-50%, -50%)';
+      setTimeout(() => ha.remove(), 950);
+    });
+  });
+  at(6800, () => { const fl = dvEl('dv-flash'); requestAnimationFrame(() => { fl.style.opacity = 1; }); sfx('flash'); });
+  at(DV_INTRO_MS + 6000, () => endDevilIntro());     // the host never moved on: don't leave the screen covered
+}
+/* Embers bursting out where the results tore. */
+function dvBurst(x, y) {
+  const cv = document.createElement('canvas'); cv.className = 'dv-fx'; $('#over').appendChild(cv); dvScene.els.push(cv);
+  const dpr = Math.min(2, devicePixelRatio || 1), w = innerWidth, h = innerHeight; cv.width = w * dpr; cv.height = h * dpr;
+  const ctx = cv.getContext('2d'); ctx.scale(dpr, dpr);
+  const parts = Array.from({ length: 150 }, () => { const a = rand(0, Math.PI * 2), v = rand(2, 12); return { x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 2.5, r: rand(1.5, 5), col: pick(['#ffdd57', '#ff6a00', '#ff2d2d', '#fff3d6']), life: rand(900, 1900) }; });
+  const t0 = performance.now(), sc = dvScene;
+  const step = t => {
+    if (dvScene !== sc) return;
+    const dt = t - t0; let live = 0;
+    ctx.clearRect(0, 0, w, h); ctx.globalCompositeOperation = 'lighter';
+    parts.forEach(p => { if (dt > p.life) return; live++; p.x += p.vx; p.y += p.vy; p.vy += 0.13; p.vx *= 0.985; ctx.globalAlpha = 1 - dt / p.life; ctx.fillStyle = p.col; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 7); ctx.fill(); });
+    if (live) sc.raf = requestAnimationFrame(step);
+  };
+  sc.raf = requestAnimationFrame(step);
+}
+/* Ends the entrance: fades it out (the Devil fight is starting), or clears it at once. */
+function endDevilIntro(instant) {
+  clearTimeout(dvIntroT); dvIntroT = 0;
+  dvTimers.forEach(clearTimeout); dvTimers = [];
+  const sc = dvScene; dvScene = null;
+  const over = $('#over'), m = $('#overModal');
+  const clean = () => { if (dvScene) return; over.classList.remove('dv-hell'); m.classList.remove('dv-shake', 'dv-shake2', 'dv-gone'); };
+  if (!sc) { clean(); return; }
+  cancelAnimationFrame(sc.raf);
+  if (instant) { sc.els.forEach(el => el.remove()); clean(); return; }
+  sc.els.forEach(el => el.classList.add('dv-out'));
+  setTimeout(() => { sc.els.forEach(el => el.remove()); clean(); }, 700);
+}
+
 /* ---------- State intake ---------- */
 function onState(s) {
   const prev = V;
@@ -2001,17 +2477,20 @@ function onState(s) {
     feed = []; feedVer++; lastBatch = s.cx ? s.cx.i : 0; clearTimeout(overTimer); resetMarks();
     seatEls.forEach(se => { se.k = {}; se.ams.forEach(am => { am._f = null; }); });
   }
+  if (s.ph !== 'over' && overShown === s.id) overShown = '';     // the Devil fight reopens a finished game
   const pk = `${s.id}:${s.r}:${s.cl}`;
   if (s.ph === 'pick' && pk !== pickKey) { pickKey = pk; sel = -1; if (!['gift', 'whisper', 'buy', 'buy2'].includes(mode)) mode = ''; myPicks = []; myAbs = {}; charmVictim = -1; tipCid = -1; ghostPending = []; shownBy = {}; }
   // A ghost can swap or knock cards out of your hand mid-pick: forget picks for cards you no longer hold.
   if (mySeat >= 0 && s.h[mySeat]) { const hand = s.h[mySeat]; myPicks = myPicks.filter(x => hand.includes(x.cid)); if (sel >= 0 && !hand.includes(sel)) sel = -1; }
+  // Caged by the Devil: whatever you'd picked is dropped.
+  if (mySeat >= 0 && s.pl && s.pl[mySeat] && s.pl[mySeat].cg > 0) { myPicks = []; myAbs = {}; sel = -1; selMore = []; if (['stun', 'steal', 'charm', 'charm2'].includes(mode)) { mode = ''; charmVictim = -1; } }
   let batch = null;
   if (!newGame && s.cx && s.cx.i > lastBatch) batch = s.cx;
   if (s.cx) lastBatch = Math.max(lastBatch, s.cx.i);
   if (batch) {
     const plan = batchPlan(batch.ev);
-    if (prev && prev.pl && prev.pl.length === s.pl.length) disp = prev.pl.map(p => ({ hp: p.hp, sh: p.sh, an: p.an.slice(), al: p.al }));
-    else disp = s.pl.map(p => ({ hp: p.hp, sh: p.sh, an: p.an.slice(), al: p.al }));
+    if (prev && prev.pl && prev.pl.length === s.pl.length) disp = prev.pl.map(p => ({ hp: p.hp, sh: p.sh, an: p.an.slice(), al: p.al, pil: p.pil, cg: p.cg }));
+    else disp = s.pl.map(p => ({ hp: p.hp, sh: p.sh, an: p.an.slice(), al: p.al, pil: p.pil, cg: p.cg }));
     holdUntil = nowMs() + plan.end;
   }
   G = computeGeom();
@@ -2028,6 +2507,8 @@ function onState(s) {
   const rk = me ? (me.ro >= 0 ? me.ro * 16 + me.ro2 + 1 : -1) : -2;
   if (me && rk !== lastRole) { if (lastRole !== -2 && me.ro >= 0) { actEl.classList.remove('pop'); void actEl.offsetWidth; actEl.classList.add('pop'); } lastRole = rk; actEl._key = ''; }
   syncTargets(); renderAct(); renderPanel(); updatePips(); syncOverlays();
+  if (s.ph === 'over' && s.dvx) scheduleDevilIntro();
+  else if (dvScene || dvIntroT) endDevilIntro();
 }
 function onGameOver() {
   sel = -1; mode = '';
@@ -2038,6 +2519,7 @@ function onGameOver() {
     overShown = gid;
     (V.wn || []).forEach(i => setMood(i, 'grin'));
     sfx((V.wn || []).includes(mySeat) ? 'win' : 'bad');
+    if (V.dv >= 0 && (V.wn || []).length === 1 && V.wn[0] === V.dv && !V.dvx) sfx('laugh', 1);   // the Devil won
     layout(); renderPanel(); syncOverlays();
   }, Math.max(1500, holdUntil - nowMs() + 900));
 }
@@ -2048,6 +2530,7 @@ function abilityButton(p, ro) {
   if (!ab) return null;
   if (V.ph !== 'pick') return { label: ab === 'rage' ? (p.rg ? 'Rage is ON' : 'Rage is off') : 'Wait for the next pick', kind: 'ghost', off: true };
   if (p.sk) return { label: 'Stunned this clash', kind: 'ghost', off: true };
+  if (p.cg > 0) return { label: 'Caged', kind: 'ghost', off: true };
   if (ab === 'rage') return { label: p.rg ? 'Rage is ON' : 'Rage is off', kind: p.rg ? 'red' : 'gold' };
   if (ab === 'sweep') return sel >= 0 ? { label: 'Sweep everyone with this card', kind: 'blue' } : myPicks.some(x => x.tgt === -1) ? { label: 'Sweeping everyone', kind: 'armed', off: true } : { label: 'Pick a card to Sweep', kind: 'blue', off: true };
   if (p.ab & (1 << ro)) return { label: 'Used this round', kind: 'ghost', off: true };
@@ -2064,9 +2547,10 @@ function renderAct() {
   const show = inTable && !!V && V.ph !== 'lobby' && !!p && seated();
   if (actEl.hidden !== !show) { actEl.hidden = !show; actEl._key = ''; }
   if (!show) return;
+  if (p.al && amDevil()) { renderDevilAct(p); return; }
   const roles = rolesOf(p).map(r => ROLES[r]);
   const btns = p.al ? rolesOf(p).map(ro => { const b = abilityButton(p, ro); return b && { ...b, ro }; }).filter(Boolean) : [];
-  const state = !p.al ? '' : (p.sk && V.ph === 'pick') ? 'Stunned: you skip this clash' : (p.bl && V.ph === 'pick') ? 'Blind: your cards are hidden' : '';
+  const state = !p.al ? '' : p.cg > 0 ? `Caged: you can't attack until your team breaks your cage (${p.cg} HP left)` : (p.sk && V.ph === 'pick') ? 'Stunned: you skip this clash' : myFlashed() ? "Flashbang: you can't see your cards" : (p.bl && V.ph === 'pick') ? 'Blind: your cards are hidden' : p.pil > 0 && dvOn() ? `Your pillar takes your hits first (${p.pil} HP left)` : '';
   const spec = !p.al ? [...spectatorButtons(p), ...ghostButtons(p)] : p.wt >= 0 && !p.ns ? spectatorButtons(p) : [];
   const gstate = !p.al ? ghostHint(p) : '';
   const key = [p.ro, p.ro2, p.al, p.bt, myBet, p.wt, p.ns, p.voted, myVote, V.fin, karmaLeft(p), JSON.stringify(btns), state, gstate, JSON.stringify(spec)].join('|');
@@ -2093,9 +2577,30 @@ function renderAct() {
   });
   layoutAct();
 }
+/* The Devil's box: no role, one curse to cast each clash. */
+function renderDevilAct(p) {
+  const why = DEVIL_EV.map((_, k) => devilWhyNot(k, V, V.pl, isBossSeat)), cd = V.dcd || [];
+  const cast = V.dvc >= 0 ? DEVIL_EV[V.dvc] : null;
+  const state = p.sk && V.ph === 'pick' ? 'Stunned: you skip this clash' : V.ph !== 'pick' ? 'You can cast one curse each pick' : cast ? `Cast this clash: ${cast.name}` : 'Cast a curse, then throw your cards';
+  const key = ['dv', V.ph, V.dvc, cd.join(','), why.join(','), state, normalsMax()].join('|');
+  if (actEl._key === key) return;
+  actEl._key = key;
+  actEl.style.setProperty('--rc', '#ff2d3d'); actEl.style.setProperty('--rcd', '#7a0717');
+  actEl.innerHTML = `<span class="act-grip" title="Drag to move. Double-click to reset.">⠿</span><div class="act-label">You are</div><div class="act-head"><span class="act-dot"></span><span class="act-name">😈 The Devil</span></div>` +
+    `<p class="act-desc">Throw up to ${normalsMax()} cards a clash at anyone, plus shiny extras. Cast one curse each clash. Wipe out the team!</p>` +
+    `<div class="dv-grid">${DEVIL_EV.map((E, k) => `<button type="button" class="dv-btn${V.dvc === k ? ' cast' : ''}" data-dv="${k}" data-hk="dev-${k}" title="${esc(`${E.name}: ${E.desc}${why[k] && V.dvc !== k ? ` (${why[k]})` : ''}`)}"${why[k] ? ' disabled' : ''}><span>${E.icon}</span><span>${esc(E.short)}</span>${cd[k] > 0 ? `<i>${cd[k]}</i>` : ''}</button>`).join('')}</div>` +
+    `<div class="act-state">${esc(state)}</div>`;
+  actEl.querySelectorAll('[data-dv]').forEach(el => el.addEventListener('click', () => {
+    const k = Number(el.dataset.dv), w = devilWhyNot(k, V, V.pl, isBossSeat);
+    if (w) { toast(`${DEVIL_EV[k].name}: ${w}.`); return; }
+    sfx('click'); sendAct(['dv', k]);
+  }));
+  layoutAct();
+}
 
 /* ---------- Center panel ---------- */
 function outHint(p) {
+  if (dvOn()) return `The Devil got you. You're a ghost until the fight ends: if your team wins, you win too.${CFG.shop && KARMA_PER ? ` You earn ${KARMA_PER} karma every clash to help them from the ghost shop.` : ''}`;
   if (p.ns) return V.dm ? "You're a ghost in the Deathmatch." : !V.fin ? (CFG.shop && KARMA_PER ? `You're a ghost. You earn ${KARMA_PER} karma every clash.` : "You're a ghost.") : p.voted ? `You voted for ${myVote >= 0 ? nameOf(myVote) : 'someone'} to win. If they win, you lose. If they lose, you win!`
     : "You're a spectator. Vote on who wins the showdown by tapping a player. If they win, you lose. If they lose, you win!";
   const bet = p.bt === 1 ? "Bet on who gets knocked out next by tapping a player. Guess right and you come back with a hand full of shiny cards."
@@ -2160,7 +2665,7 @@ function renderShop() {
   const show = shopOpen && CFG.shop && !!V && !!p && !p.al && seated() && ['pick', 'clash', 'event'].includes(V.ph);
   if (!show) { if (!shopEl.hidden) shopEl.hidden = true; if (shopOpen && (!V || !p || p.al || V.ph === 'over')) shopOpen = false; return; }
   const km = karmaLeft(p), me = { km, bt: p.bt };
-  const key = [km, p.bt, V.dm, V.fin, shopEvt].join('|');
+  const key = [km, p.bt, V.dm, V.fin, V.dv, V.dvp, shopEvt].join('|');
   if (shopEl._key !== key) {
     shopEl._key = key;
     const evCost = SHOP[K_EVENT].cost;
@@ -2223,7 +2728,7 @@ function quickBuy(k, repeat) {
 const ghostShopReady = () => { const p = meP(); return !!V && !!p && !p.al && seated() && CFG.shop && ['pick', 'clash', 'event'].includes(V.ph); };
 /* Press whatever a hotkey is bound to. */
 function triggerHk(id) {
-  if (id === 'selall') { const p = meP(); if (V && p && p.al && V.ph === 'pick' && seated()) { selectAll(); return true; } return false; }
+  if (id === 'selall') { const p = meP(); if (V && p && p.al && V.ph === 'pick' && seated() && !(p.cg > 0)) { selectAll(); return true; } return false; }
   let m = /^shop-(\d+)$/.exec(id);
   if (m) { if (!ghostShopReady()) return false; quickBuy(Number(m[1]), false); return true; }
   m = /^ev-(-?\d+)$/.exec(id);
@@ -2291,32 +2796,44 @@ function pickHint(p) {
   if (!p || !seated()) return 'The players are picking';
   if (!p.al) return p.bt === 1 ? "Bet on who's out next" : p.bt === 2 ? `You bet on ${myBet >= 0 ? nameOf(myBet) : 'someone'}` : p.bt === 3 ? `You're back in round ${p.ra}!` : "You're out";
   if (p.sk) return "You're stunned! You skip this clash";
-  if (mode === 'stun') return 'Tap an opponent to cast Stun';
-  if (mode === 'steal') return 'Tap an opponent to rob';
-  if (mode === 'charm') return 'Tap the opponent to charm';
+  if (p.cg > 0) return "You're caged! Your team has to break you out";
+  const ally = dvOn() && !amDevil(), opp = ally ? 'the Devil' : amDevil() ? 'a player' : 'an opponent';
+  if (mode === 'stun') return `Tap ${opp} to cast Stun`;
+  if (mode === 'steal') return `Tap ${opp} to rob`;
+  if (mode === 'charm') return ally ? 'Tap the Devil to charm' : 'Tap the opponent to charm';
   if (mode === 'charm2') return `Now tap who ${nameOf(charmVictim)}'s card should hit`;
+  const tgt = ally ? (p.pil > 0 ? 'the Devil (your pillar takes it first)' : 'the Devil') + (V.pl.some(q => q.al && q.cg > 0) ? ' or a cage' : '') : opp;
+  // Flashbang: the same words whatever you've picked, so the hint doesn't give it away.
+  if (myFlashed()) return `Flashbang! Pick cards by feel, then tap ${tgt}`;
   if (sel >= 0) {
-    if (selList().length > 1) return `Tap an opponent to throw these ${selList().length} cards`;
+    if (selList().length > 1) return `Tap ${tgt} to throw these ${selList().length} cards`;
     const k = kindOfId(sel), blind = myBlind(), heal = !blind && hasRole(p, SAINT) && kinfo(k).c === GREEN;
-    return `Tap ${heal ? 'an opponent, or yourself to heal,' : 'an opponent'} for ${blind ? 'this card' : cardName(k, isShiny(V.sd, sel))}`;
+    return `Tap ${heal ? `${tgt}, or yourself to heal,` : tgt} for ${blind ? 'this card' : cardName(k, isShiny(V.sd, sel))}`;
   }
   const tn = t => (t === -1 ? 'everyone' : t === mySeat ? 'yourself' : nameOf(t));
   const spare = !myBlind() && V.h[mySeat].some(id => isShiny(V.sd, id) && !myPicks.some(x => x.cid === id));
   if (myPicks.length) {
     if (myBlind()) return `Locked in: a mystery card → ${tn(myPicks[0].tgt)}`;
     const norms = myPicks.filter(x => !isShiny(V.sd, x.cid)), main = norms.length ? norms : [myPicks[0]], extra = myPicks.length - main.length;
-    const more = normalsMax() > 1 && norms.length < 2 && V.h[mySeat].some(id => !isShiny(V.sd, id) && !myPicks.some(x => x.cid === id));
-    return `Locked in: ${main.map(x => `${cardName(kindOfId(x.cid), isShiny(V.sd, x.cid))} → ${tn(x.tgt)}`).join(', ')}${extra ? ` + ${extra} shiny extra${extra > 1 ? 's' : ''}` : ''}${more ? '. Pick a second card' : spare ? '. Add a shiny card as an extra?' : ''}`;
+    const more = normalsMax() > 1 && norms.length < normalsMax() && V.h[mySeat].some(id => !isShiny(V.sd, id) && !myPicks.some(x => x.cid === id));
+    return `Locked in: ${main.map(x => `${cardName(kindOfId(x.cid), isShiny(V.sd, x.cid))} → ${tn(x.tgt)}`).join(', ')}${extra ? ` + ${extra} shiny extra${extra > 1 ? 's' : ''}` : ''}${more ? '. Pick another card' : spare ? '. Add a shiny card as an extra?' : ''}`;
   }
   if (myBlind()) return "You're blind! Pick a card by feel";
-  const first = normalsMax() > 1 ? 'Pick 2 cards, each with a target' : 'Pick a card, then a target';
+  const first = normalsMax() > 1 ? `Pick ${normalsMax()} cards, each with a target` : 'Pick a card, then a target';
   return spare ? `${first}. Shiny cards can go as extras` : first;
 }
 function renderPanel() {
   if (!V || V.ph === 'lobby' || (V.ph === 'over' && overShown === V.id)) { panel.classList.add('hidden'); panelKey = 'none'; return; }
   const p = meP(), now = nowMs();
   let eyebrow, title, text = '', tone = '', timer = null;
-  if (V.ph === 'ready') {
+  if (V.ph === 'ready' && dvOn()) {
+    eyebrow = 'The Devil rises'; tone = 'bad';
+    if (amDevil()) { title = "You're the Devil"; text = `You have ${V.dvh || DEVIL_HP} HP. Throw up to ${normalsMax()} cards a clash and cast a curse from your box every clash. Wipe out the team!`; }
+    else {
+      title = p && p.al && p.ro >= 0 ? `Defeat the Devil, ${rolesOf(p).map(r => ROLES[r].name).join(' and ')}` : 'Defeat the Devil';
+      text = `Everyone is one team against ${nameOf(V.dv)}, the Devil. You can only hit the Devil, and your hits on it deal ×${V.hm}.` + (p && p.al && p.ro >= 0 ? ' ' + rolesOf(p).map(r => ROLES[r].desc).join(' ') : '');
+    }
+  } else if (V.ph === 'ready') {
     eyebrow = 'Get ready'; tone = 'warn';
     title = p && p.ro >= 0 ? `You're the ${rolesOf(p).map(r => ROLES[r].name).join(' and the ')}` : 'The fight is about to start';
     text = p && p.ro >= 0 ? rolesOf(p).map(r => ROLES[r].desc).join(' ') : 'Last player standing wins.';
@@ -2326,9 +2843,10 @@ function renderPanel() {
     text = (E ? E.desc + ' ' : '') + (V.xe ? `Summoned by ${nameOf(V.xe - 1)}.` : p && p.al && p.ro >= 0 ? `Your role${p.ro2 >= 0 ? 's' : ''} this round: ${rolesOf(p).map(r => ROLES[r].name).join(' + ')}.` : '');
   } else if (V.ph === 'pick') {
     eyebrow = `Round ${V.r} · Clash ${V.cl} of ${CLASHES}`; title = pickHint(p);
-    const need = aliveIdx().filter(i => !V.pl[i].sk), locked = need.filter(i => V.pl[i].pk).length;
-    const mini = V.mini >= 0 ? MINI[V.mini] : null;
-    text = `${locked} of ${need.length} locked in` + (V.dbl ? ' · Double damage this round' : '') + (mini ? ` · 🌀 ${mini.name}: ${mini.desc}` : '');
+    const need = aliveIdx().filter(i => !V.pl[i].sk && !(V.pl[i].cg > 0)), locked = need.filter(i => V.pl[i].pk).length;
+    const mini = V.mini >= 0 ? MINI[V.mini] : null, curse = dvOn() && V.dvc >= 0 ? DEVIL_EV[V.dvc] : null;
+    const hell = dvOn() ? (curse ? ` · ${curse.icon} ${curse.name}` : '') + (V.hf > 0 && V.dvc !== DV_HELL ? ' · 🔥 Cards burnt' : '') + (V.fb > 0 && V.dvc !== DV_FLASH ? ' · 💥 Flashbang' : '') + (V.de > 0 && V.dvc !== DV_EYES ? " · 👁️ Devil's Eyes" : '') : '';
+    text = (myFlashed() ? 'Your hand is hidden' : `${locked} of ${need.length} locked in`) + (V.dbl ? ' · Double damage this round' : '') + (mini ? ` · 🌀 ${mini.name}: ${mini.desc}` : '') + hell;
     timer = { end: V.phaseEnd, total: PICK_MS };
   } else { eyebrow = 'Clash!'; tone = 'bad'; title = V.ph === 'over' ? 'The final clash' : 'Cards are flying'; }
   if (p && !p.al && seated() && p.bt && V.ph !== 'over') text = outHint(p);
@@ -2344,7 +2862,7 @@ function renderPanel() {
 }
 function updatePips() {
   if (!V || V.ph === 'lobby') { pipsEl.innerHTML = '<span class="pips-text">Last one standing</span>'; return; }
-  pipsEl.innerHTML = `<span class="pips-text">Round ${Math.max(1, V.r)}</span>${V.cl ? `<span class="pips-text opt">Clash ${V.cl}/${CLASHES}</span>` : ''}<span class="pips-text gold">${V.dm === 2 ? 'Ultra Deathmatch · ' : V.dm ? 'Deathmatch · ' : V.fin ? 'Final showdown · ' : ''}${aliveCount()} left</span>`;
+  pipsEl.innerHTML = `<span class="pips-text">Round ${Math.max(1, V.r)}</span>${V.cl ? `<span class="pips-text opt">Clash ${V.cl}/${CLASHES}</span>` : ''}<span class="pips-text gold">${dvOn() ? `😈 Devil fight · ${teamLeft()} vs the Devil` : `${V.dm === 2 ? 'Ultra Deathmatch · ' : V.dm ? 'Deathmatch · ' : V.fin ? 'Final showdown · ' : ''}${aliveCount()} left`}</span>`;
 }
 
 /* ---------- Player input ---------- */
@@ -2357,8 +2875,8 @@ function sendAct(a) {
 function refreshUI() { syncTargets(); layout(); renderAct(); renderPanel(); renderTip(); renderShop(); setTimeout(renderTip, 260); }
 function syncTargets() {
   const p = meP();
-  const ok = !!p && p.al && V.ph === 'pick' && !p.sk && seated();
-  const alive = aliveIdx(), blind = myBlind();
+  const ok = !!p && p.al && V.ph === 'pick' && !p.sk && !(p.cg > 0) && seated();
+  const alive = aliveIdx(), blind = myBlind(), ally = dvOn() && !amDevil();
   const si = sel >= 0 ? kinfo(kindOfId(sel)) : null;
   const deadLive = !!p && !p.al && seated() && ['pick', 'clash', 'event'].includes(V.ph);
   const watching = deadLive && mode === 'watch', betting = deadLive && p.bt === 1 && !mode;
@@ -2378,13 +2896,16 @@ function syncTargets() {
     else if (betting && foe) { on = true; label = 'Bet on ' + V.seats[i].nm; }
     else if (voting && foe) { on = true; label = 'Vote ' + V.seats[i].nm + ' to win'; }
     if (ok) {
-      if (mode === 'stun' && opp) { on = true; label = 'Stun ' + V.seats[i].nm; }
-      else if (mode === 'steal' && opp) { on = true; label = 'Rob ' + V.seats[i].nm; }
-      else if (mode === 'charm' && opp) { on = true; label = 'Charm ' + V.seats[i].nm; }
-      else if (mode === 'charm2' && opp) { on = true; label = (i === charmVictim ? 'Hit themselves' : 'Redirect to ' + V.seats[i].nm); }
+      // Against the Devil the team's abilities and cards only go at the Devil (cards can also break a teammate's cage).
+      const abOpp = opp && (!ally || i === V.dv), caged = ally && opp && V.pl[i].cg > 0;
+      const hitLabel = !ally ? 'Hit ' + V.seats[i].nm : caged ? `Break ${V.seats[i].nm}'s cage (${V.pl[i].cg} HP)` : p.pil > 0 ? `Hit your pillar (${p.pil} HP)` : 'Hit the Devil';
+      if (mode === 'stun' && abOpp) { on = true; label = 'Stun ' + V.seats[i].nm; }
+      else if (mode === 'steal' && abOpp) { on = true; label = 'Rob ' + V.seats[i].nm; }
+      else if (mode === 'charm' && abOpp) { on = true; label = 'Charm ' + V.seats[i].nm; }
+      else if (mode === 'charm2' && opp && (!ally || i === V.dv)) { on = true; label = (i === charmVictim ? 'Hit themselves' : 'Redirect to ' + V.seats[i].nm); }
       else if (!mode && si) {
         if (!blind && si.ty === GEM) { if (i === mySeat) { on = true; label = 'Mirror yourself'; } }
-        else if (opp && !(p.cm & (1 << i))) { on = true; label = 'Hit ' + V.seats[i].nm; }
+        else if ((abOpp || caged) && !(p.cm & (1 << i))) { on = true; label = hitLabel; }
         else if (i === mySeat && !blind && hasRole(p, SAINT) && si.c === GREEN) { on = true; label = 'Heal yourself'; }
       }
     }
@@ -2406,8 +2927,8 @@ function canJoin(id) {
 }
 /* Hotkey A: select every card you can throw this clash (all shiny cards, plus your best normal ones). */
 function selectAll() {
-  const p = meP(); if (!p || p.sk || myBlind()) return;
-  const hand = (V.h[mySeat] || []).filter(id => !myPicks.some(x => x.cid === id) && kinfo(kindOfId(id)).ty !== GEM);
+  const p = meP(); if (!p || p.sk || p.cg > 0 || myBlind()) return;
+  const hand =(V.h[mySeat] || []).filter(id => !myPicks.some(x => x.cid === id) && kinfo(kindOfId(id)).ty !== GEM);
   const shiny = hand.filter(id => isShiny(V.sd, id)), plain = hand.filter(id => !isShiny(V.sd, id)).sort((a, b) => kinfo(kindOfId(b)).n - kinfo(kindOfId(a)).n);
   const lockedN = myPicks.filter(x => !isShiny(V.sd, x.cid)).length;
   const ids = [...plain.slice(0, Math.max(0, normalsMax() - lockedN)), ...shiny];
@@ -2423,7 +2944,7 @@ function startCardDrag(e, id) {
   dragSkipClick = -1;
   if (e.button !== 0 || !V) return;
   const p = meP();
-  if (!p || !p.al || V.ph !== 'pick' || p.sk || !V.h[mySeat] || !V.h[mySeat].includes(id)) return;
+  if (!p || !p.al || V.ph !== 'pick' || p.sk || p.cg > 0 || !V.h[mySeat] || !V.h[mySeat].includes(id)) return;
   onCardClick(id); dragSkipClick = id;
   cardDrag = { adding: selList().includes(id), seen: new Set([id]) };
 }
@@ -2461,7 +2982,7 @@ function onCardClick(id) {
   const p = meP();
   if (!p || !p.al || !V.h[mySeat] || !V.h[mySeat].includes(id)) return;
   // Outside a pick (or while stunned), tapping a card only shows what it does.
-  if (V.ph !== 'pick' || p.sk) { tipCid = tipCid === id ? -1 : id; sfx('click'); renderTip(); return; }
+  if (V.ph !== 'pick' || p.sk || p.cg > 0) { tipCid = tipCid === id ? -1 : id; sfx('click'); renderTip(); return; }
   mode = ''; charmVictim = -1;
   if (myPicks.some(x => x.cid === id)) { myPicks = myPicks.filter(x => x.cid !== id); sel = -1; tipCid = -1; sendAct(['u', id]); sfx('click'); refreshUI(); return; }
   if (!myBlind() && kinfo(kindOfId(id)).ty === GEM) { tipCid = id; lockPick(id, mySeat, true); sfx('lock'); refreshUI(); return; }   // a Mirror locks on you and keeps the rest of your selection
@@ -2548,8 +3069,8 @@ function hostNewSession(seats, df) {
   try { saved = JSON.parse(localStorage.getItem('vd-cfg') || 'null'); } catch (e) {}
   applyCfg(saved);
   const n = Math.max(MIN_P, seats.length);
-  HS = { st: { cfg: cleanCfg(saved), fn: seats.length, mini: -1, hunt: -1, bm: 1, v: 0, id: rid(), sd: 1, n, df, ph: 'lobby', r: 0, cl: 0, tl: 0, ev: -1, dbl: 0, mx: maxHpFor(n), seats, P: [], h: [], cx: null, wn: [], sc: [], ko: [] },
-         P: [], tick: 0, cxId: 0, nextId: 1, lastSeq: [], picks: [], abil: [], botAt: [], phaseEnd: 0, lockedAt: 0, lastPub: 0 };
+  HS = { st: { ...devilIdle(), cfg: cleanCfg(saved), fn: seats.length, mini: -1, hunt: -1, bm: 1, v: 0, id: rid(), sd: 1, n, df, ph: 'lobby', r: 0, cl: 0, tl: 0, ev: -1, dbl: 0, mx: maxHpFor(n), seats, P: [], h: [], cx: null, wn: [], sc: [], ko: [] },
+         P: [], tick: 0, cxId: 0, nextId: 1, lastSeq: [], picks: [], abil: [], botAt: [], phaseEnd: 0, lockedAt: 0, lastPub: 0, dvq: -1, dvPup: 0, dvWr: 0, dvD: 1 };
 }
 function fitWire(w) {
   if (JSON.stringify(w).length <= 3900 || !w.cx) return w;
@@ -2564,7 +3085,7 @@ function hpublish() {
   st.v++;
   if (st.ph === 'lobby') { st.n = Math.max(MIN_P, st.seats.length); st.fn = st.seats.length; st.mx = maxHpFor(st.n); st.P = []; st.h = []; }
   else {
-    st.P = HS.P.map((p, i) => [p.hp, p.sh, p.ro, p.rg, p.su, p.blNow ? 1 : 0, p.burns.reduce((s, b) => s + b[0], 0), p.cu, p.mr, p.cmNow, p.stone, p.ab, p.al, (HS.picks[i] || []).length ? 1 : 0, p.skip ? 1 : 0, ...p.an, p.boost, p.bt, p.reviveAt, p.wt, p.rvl, p.sp, p.vu, p.shown, p.ns, p.vote >= 0 ? 1 : 0, p.km, p.gf, p.sees, p.ro2 == null ? -1 : p.ro2]);
+    st.P = HS.P.map((p, i) => [p.hp, p.sh, p.ro, p.rg, p.su, p.blNow ? 1 : 0, p.burns.reduce((s, b) => s + b[0], 0), p.cu, p.mr, p.cmNow, p.stone, p.ab, p.al, (HS.picks[i] || []).length ? 1 : 0, p.skip ? 1 : 0, ...p.an, p.boost, p.bt, p.reviveAt, p.wt, p.rvl, p.sp, p.vu, p.shown, p.ns, p.vote >= 0 ? 1 : 0, p.km, p.gf, p.sees, p.ro2 == null ? -1 : p.ro2, p.pil || 0, p.cg || 0]);
     st.h = HS.P.map(p => p.h.slice());
     st.tl = Math.max(0, Math.round(HS.phaseEnd - now));
   }
@@ -2579,11 +3100,20 @@ function hpublish() {
   }
 }
 const hAlive = () => HS.P.map((p, i) => (p.al ? i : -1)).filter(i => i >= 0);
-const newId = () => { const id = HS.nextId++; if (HS.nextId > 46000) HS.nextId = 1; return id; };
+/* Card ids stay unique among the cards in play (Switch Up picks ids out of order, and ids wrap around). */
+const idInUse = id => HS.P.some(p => p.h.includes(id));
+const newId = () => { for (let g = 0; g < 46000; g++) { const id = HS.nextId++; if (HS.nextId > 46000) HS.nextId = 1; if (!idInUse(id)) return id; } return HS.nextId++; };
+/* The same card with its shininess flipped (Switch Up): an unused id of the same kind, or failing that any of the other shininess. */
+function flipShiny(id, used) {
+  const sd = HS.st.sd, k = kindOf(sd, id), want = !isShiny(sd, id);
+  for (let t = 0; t < 30000; t++) { const x = 1 + ri(46000); if (!used.has(x) && kindOf(sd, x) === k && isShiny(sd, x) === want) { used.add(x); return x; } }
+  for (let t = 0; t < 3000; t++) { const x = 1 + ri(46000); if (!used.has(x) && isShiny(sd, x) === want) { used.add(x); return x; } }
+  return id;
+}
 function drawTo(p, n) { while (p.h.length < n) p.h.push(newId()); }
 function setBatch(ev) { HS.st.cx = { i: ++HS.cxId, ev }; }
 function assignRoles() {
-  const alive = hFighters(), pool = shuffleArr([...Array(10).keys()]), dual = hc('dual');
+  const alive = hFighters().filter(i => i !== HS.st.dv), pool = shuffleArr([...Array(10).keys()]), dual = hc('dual');
   if (HS.st.dm) { HS.P.forEach(p => { p.rg = 0; p.ab = 0; p.mr = 0; }); return; }   // roles stay locked in the Deathmatch
   HS.P.forEach(p => { p.ro = -1; p.ro2 = -1; p.rg = 0; p.ab = 0; p.mr = 0; });
   alive.forEach((i, k) => {
@@ -2595,6 +3125,19 @@ function assignRoles() {
 function giveRoles(p, ro = ri(10)) { p.ro = ro; p.ro2 = hc('dual') && !HS.st.dm ? (ro + 1 + ri(9)) % 10 : -1; }
 const isBoss = i => !!(HS && HS.st.seats[i] && HS.st.seats[i].boss);
 const hFighters = () => hAlive().filter(i => !isBoss(i));
+/* ---------- The Devil (host) ---------- */
+function devilReset(st) { Object.assign(st, devilIdle()); if (HS) { HS.dvq = -1; HS.dvPup = 0; HS.dvWr = 0; HS.dvD = 1; } }
+const hpCap = i => (i === HS.st.dv ? HS.st.dvh : isBoss(i) ? HS.st.bm : HS.st.mx);
+/* Heal up to x, never past the cap and never down (a 1000 HP Golem or the Devil can sit above the normal max). */
+function healBy(i, x) { const p = HS.P[i], a = Math.max(0, Math.min(hpCap(i) - p.hp, x)); p.hp += a; return a; }
+/* Stun and blind don't stick on Golems or the Devil. */
+const steady = (p, i) => hasRole(p, GOLEM) || (HS.st.dv >= 0 && i === HS.st.dv);
+/* Who s may throw at: in the Devil fight the team hits the Devil or a caged teammate's cage, the Devil hits anyone. */
+const isFoe = (s, t) => { const dv = HS.st.dv; return dv < 0 || s === dv || t === dv || (!!HS.P[t] && HS.P[t].cg > 0 && t !== s); };
+/* Whom a sweep, a breath or a howl reaches. */
+const foesOf = (i, list) => { const dv = HS.st.dv; return list.filter(x => x !== i && (dv < 0 || i === dv || x === dv)); };
+const canThrow = i => !HS.P[i].skip && !(HS.P[i].cg > 0);
+const hNormMax = i => (i === HS.st.dv ? devilThrows(hc('double')) : hc('double') ? 2 : 1);
 function hostStart() {
   if (!HS) return;
   const st = HS.st;
@@ -2608,8 +3151,8 @@ function hostStart() {
   const n = st.seats.length, now = nowMs();
   st.id = rid(); st.sd = ri(2147483647); st.n = n; st.mx = maxHpFor(fn); st.bm = 30 * fn; st.mini = -1; st.hunt = -1;
   HS.bossBack = 0; HS.lastHunt = -1; HS.spn = chaosOn('spirits', fn) ? clamp(CFG.small - fn + 1, 1, 3) : 0; HS.spBase = ri(SPIRITS.length); st.r = 1; st.cl = 0; st.ev = -1; st.dbl = 0; st.cx = null; st.wn = []; st.ko = []; st.sc = st.seats.map(() => [0, 0]);
-  HS.cxId = 0; HS.nextId = 1; HS.lastSeq = st.seats.map(() => 0); HS.picks = []; HS.abil = []; HS.firstKO = false; st.fin = 0; st.vw = []; st.dm = 0; st.xe = 0; HS.gq = []; HS.xev = []; HS.gifts = st.seats.map(() => st.seats.map(() => 0));
-  HS.P = st.seats.map(() => ({ hp: st.mx, sh: 0, ro: -1, rg: 0, su: 0, bl: 0, blNow: false, skip: false, burns: [], cu: 0, mr: 0, mrs: false, boost: 0, bt: 0, bet: -1, reviveAt: 0, wt: -1, rvl: 3, sp: 0, vu: 0, shown: 0, ns: 0, vote: -1, km: 0, gf: 0, sees: 0, ro2: -1, cmNext: 0, cmNow: 0, stone: 0, ab: 0, al: 1, an: Array(10).fill(0), h: [], lastBy: -1, played: false }));
+  devilReset(st); HS.cxId = 0; HS.nextId = 1; HS.lastSeq = st.seats.map(() => 0); HS.picks = []; HS.abil = []; HS.firstKO = false; st.fin = 0; st.vw = []; st.dm = 0; st.xe = 0; HS.gq = []; HS.xev = []; HS.gifts = st.seats.map(() => st.seats.map(() => 0));
+  HS.P = st.seats.map(() => ({ hp: st.mx, sh: 0, ro: -1, rg: 0, su: 0, bl: 0, blNow: false, skip: false, burns: [], cu: 0, mr: 0, mrs: false, boost: 0, bt: 0, bet: -1, reviveAt: 0, wt: -1, rvl: 3, sp: 0, vu: 0, shown: 0, ns: 0, vote: -1, km: 0, gf: 0, sees: 0, ro2: -1, cmNext: 0, cmNow: 0, stone: 0, ab: 0, al: 1, an: Array(10).fill(0), h: [], lastBy: -1, played: false, pil: 0, cg: 0 }));
   HS.P.forEach((p, i) => { if (isBoss(i)) p.hp = st.bm; });
   HS.P.forEach(p => drawTo(p, HAND));
   assignRoles();
@@ -2620,15 +3163,17 @@ function hostStart() {
 function hostTick() {
   if (!HS) return;
   const st = HS.st, now = nowMs();
+  // A pact with the Devil comes due once the results and the Devil's entrance have played.
+  if (st.ph === 'over') { if (st.dvx && now >= HS.phaseEnd) startDevil(now); return; }
   // An extra event a ghost bought hits between clashes, as its own event.
   if ((st.ph === 'ready' || st.ph === 'event') && now >= HS.phaseEnd) { if (st.ph === 'event' && HS.xev.length) runExtraEvent(now); else startPick(now); return; }
   if (st.ph === 'clash' && now >= HS.phaseEnd) { if (st.cl >= CLASHES) newRound(now); else if (HS.xev.length) runExtraEvent(now); else startPick(now); return; }
   if (st.ph !== 'pick') return;
   for (let i = 0; i < HS.P.length; i++) {
     const p = HS.P[i];
-    if (st.seats[i].b && p.al && !p.skip && !(HS.picks[i] || []).length && now >= HS.botAt[i]) { HS.botAt[i] = Infinity; botPick(i); }
+    if (st.seats[i].b && p.al && canThrow(i) && !(HS.picks[i] || []).length && now >= HS.botAt[i]) { HS.botAt[i] = Infinity; botPick(i); }
   }
-  const need = hAlive().filter(i => !HS.P[i].skip && HS.P[i].h.length);
+  const need = hAlive().filter(i => canThrow(i) && HS.P[i].h.length);
   const all = need.every(pickedEnough);
   if (all && !HS.lockedAt) HS.lockedAt = now;
   if (!all) HS.lockedAt = 0;
@@ -2640,9 +3185,10 @@ function hostTick() {
 function pickedEnough(i) {
   const pk = HS.picks[i] || [], p = HS.P[i], sd = HS.st.sd;
   if (!pk.length) return false;
-  if (!hc('double') || p.blNow || isBoss(i)) return true;
+  const max = hNormMax(i);
+  if (max < 2 || p.blNow || isBoss(i)) return true;
   const thrown = pk.filter(x => !isShiny(sd, x.cid)).length, have = p.h.filter(id => !isShiny(sd, id)).length;
-  return thrown >= Math.min(2, have);
+  return thrown >= Math.min(max, have);
 }
 function applyMini(m, now) {
   const st = HS.st, P = HS.P, f = hFighters();
@@ -2700,19 +3246,28 @@ function startPick(now) {
   HS.P.forEach(p => { p.gf = 0; p.sees = 0; });
   const gq = HS.gq || []; HS.gq = [];
   gq.forEach(([s0, a]) => { const e = ghostDo(s0, a); if (e) bev.push(e); });
-  HS.P.forEach(p => {
+  HS.P.forEach((p, i) => {
     if (!p.al) return;
     if (p.shown) p.shown--;
     p.playedN = 0;
-    p.skip = p.su > 0 && !hasRole(p, GOLEM); p.su = Math.max(0, p.su - 1); if (hasRole(p, GOLEM)) p.su = 0;
-    p.blNow = p.bl > 0 && !hasRole(p, GOLEM); p.bl = Math.max(0, p.bl - 1); if (hasRole(p, GOLEM)) p.bl = 0;
+    const firm = steady(p, i);
+    p.skip = p.su > 0 && !firm; p.su = Math.max(0, p.su - 1); if (firm) p.su = 0;
+    p.blNow = p.bl > 0 && !firm; p.bl = Math.max(0, p.bl - 1); if (firm) p.bl = 0;
     p.cmNow = p.cmNext; p.cmNext = 0;
   });
-  // Chaos twists for this clash
+  // The Devil's curses wear off, and its curse for this clash is still to choose.
+  const devil = st.dv >= 0;
+  if (devil) {
+    st.hf = Math.max(0, st.hf - 1); st.fb = Math.max(0, st.fb - 1); st.de = Math.max(0, st.de - 1);
+    st.dcd = st.dcd.map(x => Math.max(0, x - 1)); st.dvc = -1; HS.dvq = -1; HS.dvPup = 0; HS.dvWr = 0;
+    const team = hFighters().filter(i => i !== st.dv);
+    if (team.length && team.every(i => HS.P[i].cg > 0)) team.forEach(i => { HS.P[i].cg = 0; });   // nobody left outside a cage: they all break free
+  }
+  // Chaos twists for this clash (not in the Devil fight)
   st.mini = -1; st.hunt = -1;
-  if (hc('mini')) { const m = ri(MINI.length); st.mini = m; applyMini(m, now); bev.push({ k: 'M', e: m }); }
-  if (hc('bounty')) { const f = hFighters(); if (f.length > 1) { const c = f.filter(x => x !== HS.lastHunt); st.hunt = pick(c.length ? c : f); HS.lastHunt = st.hunt; bev.push({ k: 'hu', t: st.hunt }); } }
-  spiritActs(bev);
+  if (hc('mini') && !devil) { const m = ri(MINI.length); st.mini = m; applyMini(m, now); bev.push({ k: 'M', e: m }); }
+  if (hc('bounty') && !devil) { const f = hFighters(); if (f.length > 1) { const c = f.filter(x => x !== HS.lastHunt); st.hunt = pick(c.length ? c : f); HS.lastHunt = st.hunt; bev.push({ k: 'hu', t: st.hunt }); } }
+  if (!devil) spiritActs(bev);
   const alive = hAlive();
   HS.P.forEach((p, i) => {
     if (!st.seats[i].b || !alive.length || st.seats[i].boss) return;
@@ -2735,6 +3290,17 @@ function botGhost(i, bev) {
   const st = HS.st, p = HS.P[i], live = hFighters();
   if (!live.length) return;
   const tryDo = a => { const e = ghostDo(i, a); if (e) bev.push(e); return e; };
+  // In the Devil fight a knocked-out bot helps its team and trolls the Devil.
+  const dv = st.dv, team = dv >= 0 ? live.filter(x => x !== dv) : live;
+  if (dv >= 0) {
+    if (team.length && Math.random() < 0.35) tryDo(['gf', pick(team)]);
+    if (i % 2 === 0 || Math.random() > 0.4) return;
+    const opts = SHOP.map((_, k) => k).filter(k => SHOP[k].tg === 1 && !shopWhyNot(k, p, st) && (SHOP[k].grp === 'help' ? team.length : HS.P[dv].al && ![K_STUN, K_FOG, K_REROLL].includes(k)));
+    if (!opts.length) return;
+    const k = pick(opts);
+    tryDo(['kb', k, SHOP[k].grp === 'help' ? pick(team) : dv, -1]);
+    return;
+  }
   if (Math.random() < 0.35) tryDo(['gf', pick(live)]);
   if (p.ns) { if (p.vote < 0 && st.fin && !st.dm) p.vote = pick(live); }
   else {
@@ -2746,9 +3312,10 @@ function botGhost(i, bev) {
       if (!p.sp && !T.vu && Math.random() < 0.12) { p.sp = 1; T.vu = CLASHES; bev.push({ k: 'gs', s: i, t: p.wt }); }
     }
   }
+  if (!shopWhyNot(K_DEVIL, p, st) && Math.random() < 0.5) { tryDo(['kb', K_DEVIL, -1, -1]); return; }
   if (!shopWhyNot(K_WIND, p, st)) { tryDo(['kb', K_WIND, -1, -1]); return; }
   if (i % 2 === 0 || Math.random() > 0.3) return;     // half the bots save up for Second Wind
-  const opts = SHOP.map((_, k) => k).filter(k => k !== K_WIND && !shopWhyNot(k, p, st) && (SHOP[k].tg < 2 || live.length >= 2));
+  const opts = SHOP.map((_, k) => k).filter(k => k !== K_WIND && k !== K_DEVIL && !shopWhyNot(k, p, st) && (SHOP[k].tg < 2 || live.length >= 2));
   if (!opts.length) return;
   const k = pick(opts), t = SHOP[k].tg ? pick(live) : -1, rest = live.filter(x => x !== t);
   tryDo(['kb', k, t, rest.length ? pick(rest) : -1]);
@@ -2800,6 +3367,7 @@ function buyItem(seat, k, t, t2) {
       if (st.seats[seat].b) HS.botAt[seat] = nowMs() + rand(800, 2500);
       e.hp = p.hp; break;
     }
+    case K_DEVIL: st.dvp = seat; break;     // comes due when the game ends, if they didn't finish 1st
   }
   p.km -= cost;
   return e;
@@ -2808,9 +3376,9 @@ function buyItem(seat, k, t, t2) {
 function shopEffect(k, t, t2, e) {
   const st = HS.st, P = HS.P, q = P[t];
   if (!q) return false;
-  if ((k === K_STUN || k === K_FOG) && hasRole(q, GOLEM)) { e.im = 1; return false; }
+  if (((k === K_STUN || k === K_FOG) && steady(q, t)) || (k === K_REROLL && t === st.dv)) { e.im = 1; return false; }
   switch (k) {
-    case K_HEAL: { const amt = Math.min(25, Math.max(0, st.mx - q.hp)); q.hp += amt; e.d = [[t, amt, q.hp, q.sh]]; break; }
+    case K_HEAL: { const amt = healBy(t, 25); e.d = [[t, amt, q.hp, q.sh]]; break; }
     case K_SHIELD: q.sh += 15; e.d = [[t, 15, q.hp, q.sh]]; break;
     case K_RAGE: q.boost = Math.max(q.boost, 2); break;
     case K_CLEANSE: q.burns = []; q.cu = 0; q.bl = 0; q.blNow = false; q.su = 0; q.skip = false; break;
@@ -2833,10 +3401,11 @@ function runExtraEvent(now) {
   if (!x || !EVENTS[x.e]) { startPick(now); return; }
   const E = { k: 'E', e: x.e, s: x.s }, ev = [E];
   st.ev = x.e; st.xe = x.s + 1;
-  applyEvent(x.e, alive, E);
+  applyEvent(x.e, alive.filter(i => i !== st.dv), E);     // events leave the Devil alone
   if (!checkKOs(alive, ev)) st.ph = 'event';
   setBatch(ev);
   HS.phaseEnd = now + Math.max(EVENT_MS, batchPlan(ev).end);
+  devilWait(now, ev);
   hpublish();
 }
 const validOpp = (s, t) => Number.isInteger(t) && t >= 0 && t < HS.P.length && t !== s && HS.P[t].al;
@@ -2844,13 +3413,14 @@ function legalPick(seat, cid, t) {
   const p = HS.P[seat], { c, ty } = kinfo(kindOf(HS.st.sd, cid));
   if (ty === GEM) return true;
   if (t === seat) return hasRole(p, SAINT) && c === GREEN;
-  if (t === -1) return hasRole(p, SWORDS) && hAlive().some(i => i !== seat);
-  return validOpp(seat, t) && !(p.cmNow & (1 << t));
+  if (t === -1) return hasRole(p, SWORDS) && foesOf(seat, hAlive()).length > 0;
+  return validOpp(seat, t) && isFoe(seat, t) && !(p.cmNow & (1 << t));
 }
 function legalAbility(seat, t, to, ro) {
+  const dv = HS.st.dv, atDevil = x => dv < 0 || x === dv;     // against the Devil, abilities only go at the Devil
   switch (ro) {
-    case WIZARD: case PIRATE: return validOpp(seat, t);
-    case CHARMER: return validOpp(seat, t) && Number.isInteger(to) && to >= 0 && to < HS.P.length && HS.P[to].al && to !== seat;
+    case WIZARD: case PIRATE: return validOpp(seat, t) && atDevil(t);
+    case CHARMER: return validOpp(seat, t) && atDevil(t) && Number.isInteger(to) && to >= 0 && to < HS.P.length && HS.P[to].al && to !== seat && atDevil(to);
     case PHANTOM: case DRAGON: case WOLF: return true;
     default: return false;
   }
@@ -2891,7 +3461,8 @@ function hostAct(seat, a) {
   }
   if (!p || !p.al || st.ph !== 'pick') return;
   if (a[0] === 'r') { if (hasRole(p, BRUTE)) { p.rg = p.rg ? 0 : 1; setBatch([{ k: 'g', s: seat, on: p.rg }]); hpublish(); } return; }
-  if (p.skip) return;
+  if (a[0] === 'dv') { castDevil(seat, Number(a[1])); return; }
+  if (p.skip || p.cg > 0) return;     // stunned or caged: no cards, no abilities
   if (a[0] === 'p') {
     const cid = Number(a[1]); let t = Number(a[2]);
     if (!Number.isInteger(cid) || !p.h.includes(cid) || !legalPick(seat, cid, t)) return;
@@ -2899,7 +3470,7 @@ function hostAct(seat, a) {
     const sh = isShiny(st.sd, cid);
     // One normal card per clash (two with double throws); shiny cards stack on top as extras.
     let list = (HS.picks[seat] || []).filter(x => x.cid !== cid);
-    if (!sh) { const norms = list.filter(x => !isShiny(st.sd, x.cid)); if (norms.length >= (hc('double') ? 2 : 1)) list = list.filter(x => x !== norms[0]); }
+    if (!sh) { const norms = list.filter(x => !isShiny(st.sd, x.cid)); if (norms.length >= hNormMax(seat)) list = list.filter(x => x !== norms[0]); }
     list.push({ cid, t });
     HS.picks[seat] = list; HS.lockedAt = 0;
     hpublish();
@@ -2917,11 +3488,13 @@ function hostAct(seat, a) {
     A[ro] = { t, to };
   }
 }
-function applyHit(src, t, c, ty, n, mult, bonus, washed, shiny) {
+/* dn: the number the card hits for (Hellfire halves it). holy: the team's multiplier on the Devil (already in mult), for burns. */
+function applyHit(src, t, c, ty, n, mult, bonus, washed, shiny, dn = n, holy = 1) {
   const st = HS.st, q = HS.P[t];
-  let dmg = (n + bonus) * mult, mask = 0, f = 0;
+  let dmg = (dn + bonus) * mult, mask = 0, f = 0;
   if (ty === PEAK) dmg += Math.floor(q.h.length / 2) * mult;
-  for (let cc = 0; cc < 10; cc++) if (q.an[cc] >= ANOM_MAX && (cc !== c || c === GRAY)) { dmg += (ANOM_MAX + n) * mult; q.an[cc] = 0; mask |= 1 << cc; }
+  for (let cc = 0; cc < 10; cc++) if (q.an[cc] >= ANOM_MAX && (cc !== c || c === GRAY)) { dmg += (ANOM_MAX + dn) * mult; q.an[cc] = 0; mask |= 1 << cc; }
+  dmg = Math.round(dmg);
   if (q.rg) dmg *= 2;
   if (hasRole(q, GOLEM) && dmg > 0) dmg = Math.max(1, dmg - 1);
   q.an[c] = Math.min(ANOM_MAX, q.an[c] + (c === ORANGE ? 2 * n : n) * (shiny ? 2 : 1));
@@ -2931,9 +3504,9 @@ function applyHit(src, t, c, ty, n, mult, bonus, washed, shiny) {
   if (t !== src) q.lastBy = src;
   switch (ty) {
     case STAR: shuffleArr(q.h); break;
-    case MOON: if (hasRole(q, GOLEM)) f |= F_IMMUNE; else q.bl = Math.max(q.bl, n >= 4 ? 2 : 1); break;
-    case BOLT: if (hasRole(q, GOLEM)) f |= F_IMMUNE; else q.su = Math.max(q.su, 1); break;
-    case FLAME: q.burns.push([n, BURN_CLASHES, 1, src]); break;
+    case MOON: if (steady(q, t)) f |= F_IMMUNE; else q.bl = Math.max(q.bl, n >= 4 ? 2 : 1); break;
+    case BOLT: if (steady(q, t)) f |= F_IMMUNE; else q.su = Math.max(q.su, 1); break;
+    case FLAME: q.burns.push([dn * Math.max(1, Math.round(holy / 4)), BURN_CLASHES, 1, src]); break;
     case DROP: { const w = Math.min(q.h.length, Math.ceil(n / 2)); shuffleArr(q.h); washed.push(...q.h.splice(0, w)); break; }
     case RING: q.cu = Math.max(q.cu, n); break;
   }
@@ -2944,27 +3517,34 @@ function applyHit(src, t, c, ty, n, mult, bonus, washed, shiny) {
 }
 function resolveCard(src, cid, k, t, rd, ev, vanished, aliveStart, dbl) {
   const st = HS.st, P = HS.P, p = P[src], { c, ty, n } = kinfo(k), anon = c === GRAY, shiny = isShiny(st.sd, cid);
+  const dv = st.dv, ally = dv >= 0 && src !== dv && !isBoss(src);
+  const dn = ally && st.hf > 0 ? Math.ceil(n / 2) : n;     // Hellfire: the team's cards deal half their number
   if (ty === GEM) { p.mr = n; p.mrs = shiny; ev.push({ k: 'gm', s: src, cid, c: k }); return; }
   if (t === src && !rd && hasRole(p, SAINT) && c === GREEN) {
-    const amt = Math.min(st.mx - p.hp, HEAL_PER * n); p.hp += amt;
+    const amt = healBy(src, HEAL_PER * n);
     ev.push({ k: 'h', s: src, cid, c: k, a: amt, hp: p.hp }); return;
   }
   let targets, discards = [];
-  if (t === -1) { targets = aliveStart.filter(x => x !== src); const extra = Math.ceil(p.h.length / 2); shuffleArr(p.h); discards = p.h.splice(0, extra); }
+  if (t === -1) { targets = foesOf(src, aliveStart); const extra = Math.ceil(p.h.length / 2); shuffleArr(p.h); discards = p.h.splice(0, extra); }
   else {
     targets = [t];
     if (st.mini === MINI_RICOCHET) { const more = aliveStart.filter(x => x !== src && x !== t && P[x].al); if (more.length) targets.push(pick(more)); }   // Ricochet
   }
   if (ty === CROWN) p.sh += SHIELD;
-  const mult = (p.rg ? 2 : 1) * (p.boost > 0 ? 2 : 1) * dbl, hits = [], washed = [];
+  const fury = src === dv ? HS.dvD * (HS.dvWr ? 3 : 1) : 1;     // the Devil hits harder at big tables, and triple with Wrath
+  const mult = (p.rg ? 2 : 1) * (p.boost > 0 ? 2 : 1) * dbl * fury, hits = [], washed = [];
   targets.forEach(t0 => {
     if (!P[t0] || !aliveStart.includes(t0)) return;
+    // A thrower's own pillar takes their hits on the Devil; a teammate's cage takes hits on that teammate.
+    if (ally && t0 === dv && p.pil > 0) { const d = Math.min(p.pil, dn * mult * OBJ_MULT); p.pil -= d; hits.push([src, d, 0, F_PILLAR, p.pil, -1, t0]); return; }
+    if (ally && t0 !== src && t0 !== dv && P[t0].cg > 0) { const d = Math.min(P[t0].cg, dn * mult * OBJ_MULT); P[t0].cg -= d; hits.push([t0, d, 0, F_CAGE, P[t0].cg, -1, t0]); return; }
     if (vanished.has(t0) && t0 !== src) { hits.push([t0, 0, 0, F_MISS, P[t0].hp, P[t0].sh, t0]); return; }
     let victim = t0, bonus = 0, fl = 0, sh = shiny;
     if (P[t0].mr > 0 && t0 !== src) { bonus = P[t0].mr; sh = shiny || !!P[t0].mrs; P[t0].mr = 0; P[t0].mrs = false; victim = src; fl |= F_REFL; }
-    const r = applyHit(src, victim, c, ty, n, mult, bonus, washed, sh);
+    const holy = ally && victim === dv ? st.hm : 1;
+    const r = applyHit(src, victim, c, ty, n, mult * holy, bonus, washed, sh, dn, holy);
     hits.push([victim, r.dmg, r.mask, fl | r.f, P[victim].hp, P[victim].sh, t0]);
-    if (ty === HEART && !(fl & F_REFL)) p.hp = Math.min(st.mx, p.hp + n);
+    if (ty === HEART && !(fl & F_REFL)) healBy(src, dn);
   });
   // Loot: hits on the hunted player (bounty) or on The Vindicator earn the thrower shiny cards after the clash.
   if (HS.loot && !isBoss(src)) hits.forEach(h => {
@@ -2987,8 +3567,8 @@ function checkKOs(aliveStart, ev) {
     const p = HS.P[i];
     if (p.al && p.hp <= 0 && isBoss(i)) { bossDown(i, ev); return; }
     if (p.al && p.hp <= 0) {
-      p.al = 0; p.hp = 0; p.h = []; p.sh = 0; p.rg = 0; p.mr = 0; p.burns = []; p.boost = 0; p.cu = 0; kos.push(i); st.ko.push(i);
-      if (st.dm) { p.ns = 1; p.wt = -1; }     // no more showdowns once a Deathmatch starts: just a ghost
+      p.al = 0; p.hp = 0; p.h = []; p.sh = 0; p.rg = 0; p.mr = 0; p.burns = []; p.boost = 0; p.cu = 0; p.pil = 0; p.cg = 0; kos.push(i); st.ko.push(i);
+      if (st.dm || st.dv >= 0) { p.ns = 1; p.wt = -1; }     // no more showdowns once a Deathmatch (or the Devil fight) starts: just a ghost
       if (p.lastBy >= 0 && p.lastBy !== i && st.sc[p.lastBy]) st.sc[p.lastBy][1]++;
     }
   });
@@ -3009,6 +3589,14 @@ function checkKOs(aliveStart, ev) {
         if (st.seats[i].b && left.length) { p.bet = smart ? left.reduce((a, b) => (HS.P[b].hp + HS.P[b].sh < HS.P[a].hp + HS.P[a].sh ? b : a)) : pick(left); p.bt = 2; }
       });
     }
+  }
+  // The Devil fight ends when the Devil falls (the whole team wins, the fallen too) or the team is wiped out.
+  if (st.dv >= 0) {
+    const D = HS.P[st.dv], team = hFighters().filter(i => i !== st.dv);
+    if (D.al && team.length) return false;
+    st.wn = D.al ? [st.dv] : HS.P.map((_, i) => (i !== st.dv && !isBoss(i) ? i : -1)).filter(i => i >= 0);
+    st.vw = []; st.dvx = 0; st.hf = 0; st.fb = 0; st.de = 0; st.dvc = -1;
+    st.ph = 'over'; clearInterval(HS.tick); HS.tick = 0; return true;
   }
   let alive = hFighters();
   if (alive.length <= 1) {
@@ -3071,14 +3659,17 @@ function checkKOs(aliveStart, ev) {
     st.wn = alive.length ? alive : kos;
     // Reverse votes: a spectator whose pick did NOT win, wins. (Votes no longer count once a Deathmatch has been played.)
     st.vw = st.dm ? [] : HS.P.map((p, i) => (p.ns && p.vote >= 0 && !st.wn.includes(p.vote) ? i : -1)).filter(i => i >= 0);
-    st.ph = 'over'; clearInterval(HS.tick); HS.tick = 0; return true;
+    st.ph = 'over';
+    // A ghost who sold their soul and didn't finish 1st rises as the Devil once the results have shown (hostTick keeps running for that).
+    if (st.dvp >= 0 && HS.P[st.dvp] && !st.wn.includes(st.dvp) && !st.vw.includes(st.dvp)) { st.dvx = 1; return true; }
+    clearInterval(HS.tick); HS.tick = 0; return true;
   }
   return false;
 }
 function newShinyId() { for (let k = 0; k < 400; k++) { const id = newId(); if (isShiny(HS.st.sd, id)) return id; } return newId(); }
 function revive(i, ev, final) {
   const st = HS.st, p = HS.P[i];
-  Object.assign(p, { al: 1, hp: Math.ceil(st.mx / 2), sh: 0, an: Array(10).fill(0), burns: [], cu: 0, su: 0, bl: 0, boost: 0, mr: 0, rg: 0, stone: 0, cmNext: 0, cmNow: 0, bt: 0, reviveAt: 0, lastBy: -1, h: [] });
+  Object.assign(p, { al: 1, hp: Math.ceil(st.mx / 2), sh: 0, an: Array(10).fill(0), burns: [], cu: 0, su: 0, bl: 0, boost: 0, mr: 0, rg: 0, stone: 0, cmNext: 0, cmNow: 0, bt: 0, reviveAt: 0, lastBy: -1, h: [], pil: 0, cg: 0 });
   if (final) drawTo(p, HAND); else while (p.h.length < HAND_MAX) p.h.push(newShinyId());
   st.ko = st.ko.filter(x => x !== i);
   ev.push(final ? { k: 'rv', s: i, f: final === 'dm' ? 2 : final === 'sw' ? 3 : final === 'ud' ? 4 : 1 } : { k: 'rv', s: i });
@@ -3091,7 +3682,7 @@ function resolveClash(now) {
   P.forEach((p, i) => { if (p.al && p.vu > 0) vanished.add(i); });
   shuffleArr(aliveStart.slice()).forEach(i => {
     const A = HS.abil[i], p = P[i];
-    if (!A || p.skip) return;
+    if (!A || !canThrow(i)) return;
     rolesOf(p).forEach(ro => {
       const a = A[ro];
       if (!a || (p.ab & (1 << ro))) return;
@@ -3100,13 +3691,15 @@ function resolveClash(now) {
         case PHANTOM: vanished.add(i); ev.push({ k: 'v', s: i }); break;
         case WIZARD: if (!P[a.t] || !P[a.t].al) break; if (hasRole(P[a.t], GOLEM)) ev.push({ k: 'x', s: i, t: a.t, im: 1 }); else { cancelled.add(a.t); ev.push({ k: 'x', s: i, t: a.t }); } break;
         case CHARMER: if (P[a.t] && P[a.t].al && P[a.to] && P[a.to].al) { redirect[a.t] = a.to; ev.push({ k: 'ch', s: i, t: a.t, to: a.to }); } break;
-        case DRAGON: { const tg = aliveStart.filter(x => x !== i); tg.forEach(x => { P[x].an[ORANGE] = Math.min(ANOM_MAX, P[x].an[ORANGE] + 3); }); ev.push({ k: 'dr', s: i, t: tg }); break; }
+        case DRAGON: { const tg = foesOf(i, aliveStart); tg.forEach(x => { P[x].an[ORANGE] = Math.min(ANOM_MAX, P[x].an[ORANGE] + 3); }); ev.push({ k: 'dr', s: i, t: tg }); break; }
         case WOLF: case PIRATE: postAb.push([i, ro]); break;
       }
     });
   });
+  // Brimstone Rain and Soul Drain land as the cards start flying.
+  if (st.dv >= 0 && HS.dvq >= 0) devilStrike(HS.dvq, ev, aliveStart);
   const order = [];
-  aliveStart.forEach(i => { if (!P[i].skip) (HS.picks[i] || []).forEach(pk => order.push([i, pk])); });
+  aliveStart.forEach(i => { if (canThrow(i)) (HS.picks[i] || []).forEach(pk => order.push([i, pk])); });
   shuffleArr(order).forEach(([i, pk]) => {
     const p = P[i], j = p.h.indexOf(pk.cid);
     if (j < 0) return;
@@ -3115,6 +3708,8 @@ function resolveClash(now) {
     if (cancelled.has(i)) { ev.push({ k: 'c', s: kinfo(k).c === GRAY ? -1 : i, cid: pk.cid, c: k, fz: 1, h: [] }); return; }
     let t = pk.t, rd = 0;
     if (redirect[i] !== undefined && kinfo(k).ty !== GEM) { t = redirect[i]; rd = 1; }
+    // Puppet Strings: the team's cards hit a random teammate instead.
+    else if (HS.dvPup && st.dv >= 0 && i !== st.dv && t !== i && kinfo(k).ty !== GEM) { const mates = aliveStart.filter(x => x !== i && x !== st.dv && !isBoss(x) && P[x].al); if (mates.length) { t = pick(mates); rd = 1; } }
     resolveCard(i, pk.cid, k, t, rd, ev, vanished, aliveStart, dbl);
   });
   const cd = [], bd = [];
@@ -3154,35 +3749,37 @@ function resolveClash(now) {
   P.forEach(p => { if (p.boost > 0) p.boost--; if (p.vu > 0) p.vu--; });
   const over = checkKOs(aliveStart, ev);
   if (!over) {
-    hAlive().forEach(i => { const p = P[i]; if (p.stone) { p.stone = 0; return; } for (let k = 0, nd = hc('double') || isBoss(i) ? 2 : 1; k < nd && p.h.length < HAND_MAX; k++) p.h.push(newId()); });
+    hAlive().forEach(i => { const p = P[i], cap = i === st.dv ? DEVIL_HAND_MAX : HAND_MAX; if (i === st.dv) while (p.h.length < DEVIL_HAND / 2) p.h.push(newId()); if (p.stone) { p.stone = 0; return; } for (let k = 0, nd = i === st.dv ? hNormMax(i) : hc('double') || isBoss(i) ? 2 : 1; k < nd && p.h.length < cap; k++) p.h.push(newId()); });
     st.ph = 'clash';
   }
   setBatch(ev);
   HS.phaseEnd = now + batchPlan(ev).end + 400;
+  devilWait(now, ev);
   hpublish();
 }
 function newRound(now) {
   const st = HS.st, P = HS.P;
   st.r++; st.cl = 0; st.dbl = 0;
   const revEv = [];
-  P.forEach((p, i) => { if (!p.al && p.bt === 3 && st.r >= p.reviveAt) revive(i, revEv); });
+  P.forEach((p, i) => { if (!p.al && p.bt === 3 && st.r >= p.reviveAt && st.dv < 0) revive(i, revEv); });
   st.mini = -1; st.hunt = -1;
   // A defeated Vindicator comes back two rounds later, a quarter tougher.
   P.forEach((p, i) => {
-    if (!isBoss(i) || p.al || st.r < (HS.bossBack || 0)) return;
+    if (!isBoss(i) || p.al || st.r < (HS.bossBack || 0) || st.dv >= 0) return;
     st.bm = Math.round(st.bm * 1.25);
     Object.assign(p, { al: 1, hp: st.bm, sh: 0, an: Array(10).fill(0), burns: [], cu: 0, su: 0, bl: 0, h: [], lastBy: -1 });
     revEv.push({ k: 'rv', s: i, f: 5 });
   });
   assignRoles();
   const alive = hAlive();
-  alive.forEach(i => drawTo(P[i], HAND));
+  alive.forEach(i => drawTo(P[i], i === st.dv ? DEVIL_HAND : HAND));
   const e = CFG.events ? ri(EVENTS.length) : -1, ev = [{ k: 'R', r: st.r }, ...revEv], E = { k: 'E', e };
   st.ev = e; st.xe = 0;
-  if (e >= 0) { applyEvent(e, alive, E); ev.push(E); }
+  if (e >= 0) { applyEvent(e, alive.filter(i => i !== st.dv), E); ev.push(E); }     // events leave the Devil alone
   if (!checkKOs(alive, ev)) st.ph = 'event';
   setBatch(ev);
   HS.phaseEnd = now + Math.max(EVENT_MS, batchPlan(ev).end);
+  devilWait(now, ev);
   hpublish();
 }
 function applyEvent(e, alive, E) {
@@ -3191,7 +3788,7 @@ function applyEvent(e, alive, E) {
     case 0: E.d = alive.map(i => { const p = P[i], soak = Math.min(p.sh, 4); p.sh -= soak; p.hp = Math.max(0, p.hp - (4 - soak)); return [i, 4, p.hp, p.sh]; }); break;
     case 1: alive.forEach(i => { P[i].an = P[i].an.map(a => Math.min(ANOM_MAX, a + 3)); }); break;
     case 2: { const hands = alive.map(i => P[i].h); alive.forEach((i, k) => { P[alive[(k + 1) % alive.length]].h = hands[k]; }); break; }
-    case 3: E.d = alive.map(i => { const p = P[i], amt = Math.min(st.mx - p.hp, 8); p.hp += amt; return [i, amt, p.hp, p.sh]; }); break;
+    case 3: E.d = alive.map(i => { const p = P[i], amt = healBy(i, 8); return [i, amt, p.hp, p.sh]; }); break;
     case 4: alive.forEach(i => { P[i].sh += 10; }); break;
     case 5: alive.forEach(i => { if (!hasRole(P[i], GOLEM)) P[i].bl = Math.max(P[i].bl, 1); }); break;
     case 6: st.dbl = 1; break;
@@ -3200,8 +3797,11 @@ function applyEvent(e, alive, E) {
 }
 function botPick(i) {
   if (isBoss(i)) { bossPick(i); return; }
-  const st = HS.st, p = HS.P[i], d = DIFF[st.df] || DIFF.normal;
-  const opps = hAlive().filter(x => x !== i), legalOpps = opps.filter(x => !(p.cmNow & (1 << x)) && !HS.P[x].vu);
+  const st = HS.st, p = HS.P[i], d = DIFF[st.df] || DIFF.normal, dv = st.dv, ally = dv >= 0 && i !== dv;
+  if (i === dv) devilBotCurse(i);
+  // Against the Devil a bot only goes after the Devil (or a caged teammate's cage).
+  const opps = hAlive().filter(x => x !== i && (!ally || x === dv)), legalOpps = opps.filter(x => !(p.cmNow & (1 << x)) && !HS.P[x].vu);
+  const cages = ally ? hAlive().filter(x => x !== i && x !== dv && HS.P[x].cg > 0 && !(p.cmNow & (1 << x))) : [];
   const smart = Math.random() < d.smart, eff = x => HS.P[x].hp + HS.P[x].sh;
   if (opps.length) rolesOf(p).forEach(ro => {
     if ((p.ab & (1 << ro)) || Math.random() >= d.ability) return;
@@ -3209,7 +3809,7 @@ function botPick(i) {
     switch (ro) {
       case WIZARD: A[ro] = { t: smart ? strongest : pick(opps) }; break;
       case PIRATE: A[ro] = { t: opps.reduce((a, b) => (HS.P[b].h.length > HS.P[a].h.length ? b : a)) }; break;
-      case CHARMER: if (opps.length >= 2) { const t = pick(opps); A[ro] = { t, to: pick(opps.filter(x => x !== t)) }; } break;
+      case CHARMER: if (ally) A[ro] = { t: dv, to: dv }; else if (opps.length >= 2) { const t = pick(opps); A[ro] = { t, to: pick(opps.filter(x => x !== t)) }; } break;
       case PHANTOM: if (p.hp < st.mx * 0.6 || Math.random() < 0.3) A[ro] = { t: -1 }; break;
       case DRAGON: A[ro] = { t: -1 }; break;
       case WOLF: if (Math.random() < 0.5) A[ro] = { t: -1 }; break;
@@ -3237,25 +3837,102 @@ function botPick(i) {
         else { const q = HS.P[t], sc = x => x.n + (q.an[x.c] + x.n >= ANOM_MAX ? 3 : 0) + (x.ty === PEAK ? q.h.length / 2 : 0) + (x.sh ? 2 + (q.sh > 0 ? 3 : 0) : 0); card = attack.reduce((a, b) => (sc(b) > sc(a) ? b : a)); }
       } else card = pick(attack);
       if (hasRole(p, SWORDS) && p.h.length >= 4 && opps.length >= 2 && Math.random() < d.ability * 0.5) t = -1;
+      if (cages.length && Math.random() < (smart ? 0.75 : 0.5)) t = pick(cages);     // break a teammate out
       choice = { cid: card.id, t };
-    } else if (gems.length) choice = { cid: gems[0].id, t: i };
+    } else if (attack.length && cages.length) choice = { cid: best(attack).id, t: pick(cages) };
+    else if (gems.length) choice = { cid: gems[0].id, t: i };
   }
   const list = [];
   if (choice && choice.t !== -2 && legalPick(i, choice.cid, choice.t)) {
     if (kinfo(kindOf(st.sd, choice.cid)).ty === GEM) choice.t = i;
     list.push(choice);
   }
-  if (hc('double') && !p.blNow) {   // double throws: a second normal card
+  const nMax = hNormMax(i);
+  for (let extra = 1; extra < nMax && !p.blNow; extra++) {   // double throws (and the Devil): more normal cards
     const used = new Set(list.map(y => y.cid)), rest = cards.filter(x => !x.sh && x.ty !== GEM && !used.has(x.id));
-    if (rest.length && legalOpps.length) { const c2 = smart ? best(rest) : pick(rest), t2 = pick(legalOpps); if (legalPick(i, c2.id, t2)) list.push({ cid: c2.id, t: t2 }); }
+    if (!rest.length || !legalOpps.length) break;
+    const c2 = smart ? best(rest) : pick(rest), t2 = i === dv && smart ? legalOpps.reduce((a, b) => (eff(b) < eff(a) ? b : a)) : pick(legalOpps);
+    if (legalPick(i, c2.id, t2)) list.push({ cid: c2.id, t: t2 });
   }
   if (!p.blNow) cards.forEach(x => {
     if (!x.sh || list.some(y => y.cid === x.id) || Math.random() > (smart ? 0.8 : 0.5)) return;
     const t = x.ty === GEM ? i : (legalOpps.length ? (smart ? legalOpps.reduce((a, b) => (eff(b) < eff(a) ? b : a)) : pick(legalOpps)) : -2);
     if (t !== -2 && legalPick(i, x.id, t)) list.push({ cid: x.id, t });
   });
-  const keep = new Set(list.filter(y => !isShiny(st.sd, y.cid)).slice(0, hc('double') ? 2 : 1));
+  const keep = new Set(list.filter(y => !isShiny(st.sd, y.cid)).slice(0, nMax));
   HS.picks[i] = list.filter(y => isShiny(st.sd, y.cid) || keep.has(y));
+  hpublish();
+}
+/* ---------- The Devil's curses (host) ---------- */
+function castDevil(seat, k) {
+  const st = HS.st, P = HS.P;
+  if (seat !== st.dv || !P[seat] || !P[seat].al || !Number.isInteger(k) || devilWhyNot(k, st, P, isBoss)) return false;
+  const team = hFighters().filter(i => i !== st.dv), e = { k: 'de', s: seat, e: k };
+  st.dvc = k; st.dcd[k] = DEVIL_EV[k].cd;
+  switch (k) {
+    case DV_HELL: st.hf = 3; break;
+    case DV_SWITCH: { const used = new Set(P.flatMap(p => p.h)); team.forEach(i => { P[i].h = P[i].h.map(id => flipShiny(id, used)); clearPicks(i); }); break; }
+    case DV_FLASH: st.fb = CLASHES; break;
+    case DV_EYES: st.de = CLASHES; break;
+    case DV_PILLAR: e.t = team.filter(i => !(P[i].pil > 0)); e.t.forEach(i => { P[i].pil = PILLAR_HP; }); break;
+    case DV_CAGE: {
+      const n = Math.floor(team.length / 2) - team.filter(i => P[i].cg > 0).length;
+      e.t = shuffleArr(team.filter(i => !(P[i].cg > 0))).slice(0, Math.max(0, n));
+      e.t.forEach(i => { P[i].cg = CAGE_HP; clearPicks(i); HS.abil[i] = null; });
+      break;
+    }
+    case DV_RAIN: case DV_DRAIN: HS.dvq = k; break;
+    case DV_PUPPET: HS.dvPup = 1; break;
+    case DV_WRATH: HS.dvWr = 1; break;
+  }
+  setBatch([e]); hpublish();
+  return true;
+}
+/* A bot Devil casts a curse most clashes: Soul Cage and Pillars when the team is big, Brimstone and Drain to finish them off. */
+function devilBotCurse(i) {
+  const st = HS.st, P = HS.P, ok = DEVIL_EV.map((_, k) => k).filter(k => !devilWhyNot(k, st, P, isBoss));
+  if (!ok.length || Math.random() < 0.12) return;
+  const team = hFighters().filter(x => x !== i), low = team.filter(x => P[x].hp <= BRIMSTONE_DMG + 2).length;
+  const want = low && ok.includes(DV_RAIN) ? DV_RAIN : low && ok.includes(DV_DRAIN) ? DV_DRAIN : pick(ok);
+  castDevil(i, want);
+}
+/* Brimstone Rain and Soul Drain hit the whole team as the cards fly. */
+function devilStrike(k, ev, aliveStart) {
+  const st = HS.st, P = HS.P, D = P[st.dv], team = aliveStart.filter(x => x !== st.dv && !isBoss(x) && P[x].al);
+  if (!D || !D.al || !team.length) return;
+  if (k === DV_RAIN) {
+    const d = team.map(i => { const p = P[i], soak = Math.min(p.sh, BRIMSTONE_DMG); p.sh -= soak; p.hp = Math.max(0, p.hp - (BRIMSTONE_DMG - soak)); return [i, BRIMSTONE_DMG, p.hp, p.sh]; });
+    ev.push({ k: 'dd', s: st.dv, e: k, d });
+  } else if (k === DV_DRAIN) {
+    let got = 0;
+    const d = team.map(i => { const p = P[i], x = Math.min(p.hp, DRAIN_HP); p.hp -= x; got += x; return [i, x, p.hp, p.sh]; });
+    const a = healBy(st.dv, got * DRAIN_HEAL);
+    ev.push({ k: 'dd', s: st.dv, e: k, d, a, hp: D.hp });
+  }
+}
+/* While a pact is due, the game sits on its results, then the Devil's entrance, before the Devil fight starts. */
+function devilWait(now, ev) { if (HS.st.dvx) HS.phaseEnd = now + Math.max(1500, batchPlan(ev).end + 900) + DV_BOARD_MS + DV_INTRO_MS; }
+/* The Devil rises: everyone comes back, the buyer as the Devil with 10000 HP, the rest as one team with 50% more HP. */
+function startDevil(now) {
+  const st = HS.st, P = HS.P, dv = st.dvp;
+  st.dvx = 0;
+  if (!P[dv]) { clearInterval(HS.tick); HS.tick = 0; hpublish(); return; }
+  const team = P.map((_, i) => i).filter(i => i !== dv && !isBoss(i));
+  st.dv = dv; st.fin = 0; st.dm = 0; st.vw = []; st.wn = []; st.ko = []; st.xe = 0; st.ev = -1; st.dbl = 0; st.mini = -1; st.hunt = -1; st.cl = 0;
+  st.mx = Math.round(maxHpFor(st.fn) * 1.5); st.dvh = DEVIL_HP; st.hm = holyFor(team.length);
+  st.hf = 0; st.fb = 0; st.de = 0; st.dvc = -1; st.dcd = DEVIL_EV.map(() => 0);
+  HS.dvq = -1; HS.dvPup = 0; HS.dvWr = 0; HS.dvD = devilMultFor(team.length); HS.xev = []; HS.gq = []; HS.bossBack = Infinity;
+  P.forEach((p, i) => {
+    if (isBoss(i)) { Object.assign(p, { al: 0, hp: 0, h: [], sh: 0, burns: [], cu: 0, boost: 0, mr: 0, rg: 0 }); return; }
+    Object.assign(p, { al: 1, hp: i === dv ? DEVIL_HP : st.mx, sh: 0, an: Array(10).fill(0), burns: [], cu: 0, su: 0, bl: 0, blNow: false, skip: false, boost: 0, mr: 0, mrs: false, rg: 0, stone: 0,
+      cmNext: 0, cmNow: 0, bt: 0, bet: -1, reviveAt: 0, lastBy: -1, wt: -1, ns: 1, vote: -1, vu: 0, shown: 0, sees: 0, gf: 0, sp: 1, rvl: 0, pil: 0, cg: 0, ab: 0, h: [] });
+  });
+  P.forEach((p, i) => { if (!isBoss(i)) drawTo(p, i === dv ? DEVIL_HAND : HAND); });
+  assignRoles();
+  HS.picks = []; HS.abil = []; HS.lockedAt = 0;
+  st.ph = 'ready';
+  setBatch([{ k: 'DS', s: dv, t: team, hp: DEVIL_HP, n: st.mx, a: st.hm }]);
+  HS.phaseEnd = now + READY_MS + 2600;
   hpublish();
 }
 function hostToLobby() {
@@ -3263,7 +3940,7 @@ function hostToLobby() {
   clearInterval(HS.tick); HS.tick = 0;
   const st = HS.st;
   st.seats = st.seats.filter(s => !s.x && !s.boss);
-  st.ph = 'lobby'; st.P = []; st.h = []; st.cx = null; st.wn = []; st.ko = []; st.r = 0; st.cl = 0; st.ev = -1; st.dbl = 0; st.id = rid();
+  st.ph = 'lobby'; st.P = []; st.h = []; st.cx = null; st.wn = []; st.ko = []; st.r = 0; st.cl = 0; st.ev = -1; st.dbl = 0; st.id = rid(); devilReset(st);
   HS.P = [];
   hostSeatJoiners();
   hpublish();
@@ -3322,7 +3999,7 @@ function removeSeat(i) { if (!HS || HS.st.ph !== 'lobby' || i <= 0 || !HS.st.sea
    Networking: lobby + tables
    ============================================================ */
 const PHASES = new Set(['lobby', 'ready', 'pick', 'clash', 'event', 'over']);
-const EVK = new Set(['c', 'h', 'gm', 'v', 'x', 'ch', 'dr', 'g', 'w', 'pi', 'cu', 'bn', 'ko', 'E', 'R', 'bt', 'rv', 'sr', 'gs', 'fs', 'dm', 'gf', 'wr', 'kp', 'ud', 'M', 'hu', 'lt', 'bk']);
+const EVK = new Set(['c', 'h', 'gm', 'v', 'x', 'ch', 'dr', 'g', 'w', 'pi', 'cu', 'bn', 'ko', 'E', 'R', 'bt', 'rv', 'sr', 'gs', 'fs', 'dm', 'gf', 'wr', 'kp', 'ud', 'M', 'hu', 'lt', 'bk', 'de', 'dd', 'DS']);
 function enc(a) { return a.map(x => (x % 46656).toString(36).padStart(3, '0')).join(''); }
 function dec(v) { return typeof v === 'string' ? (v.match(/[0-9a-z]{3}/g) || []).map(x => parseInt(x, 36)) : Array.isArray(v) ? v.filter(Number.isInteger) : []; }
 function cleanEv(e, si) {
@@ -3333,13 +4010,14 @@ function cleanEv(e, si) {
   if (e.to !== undefined) { if (si(e.to)) o.to = e.to; else return null; }
   if (e.cid !== undefined) o.cid = clampInt(e.cid, 0, 1e6);
   if (e.c !== undefined) o.c = clampInt(e.c, 0, 499);
-  if (Array.isArray(e.h)) o.h = e.h.slice(0, MAX_P).filter(h => Array.isArray(h) && si(h[0]) && si(h[6])).map(h => [h[0], clampInt(h[1], 0, 9999), clampInt(h[2], 0, 1023), clampInt(h[3], 0, 31), clampInt(h[4], -1, 9999), clampInt(h[5], -1, 9999), h[6]]);
-  if (Array.isArray(e.d)) o.d = e.d.slice(0, MAX_P).filter(d => Array.isArray(d) && si(d[0])).map(d => [d[0], clampInt(d[1], 0, 9999), clampInt(d[2], -1, 9999), clampInt(d[3], -1, 9999)]);
+  if (Array.isArray(e.h)) o.h = e.h.slice(0, MAX_P).filter(h => Array.isArray(h) && si(h[0]) && si(h[6])).map(h => [h[0], clampInt(h[1], 0, 99999), clampInt(h[2], 0, 1023), clampInt(h[3], 0, 127), clampInt(h[4], -1, 99999), clampInt(h[5], -1, 9999), h[6]]);
+  if (Array.isArray(e.d)) o.d = e.d.slice(0, MAX_P).filter(d => Array.isArray(d) && si(d[0])).map(d => [d[0], clampInt(d[1], 0, 9999), clampInt(d[2], -1, 99999), clampInt(d[3], -1, 9999)]);
   if (Array.isArray(e.v)) o.v = e.v.filter(si).slice(0, MAX_P);
   ['x', 'dc'].forEach(k => { if (Array.isArray(e[k])) o[k] = e[k].slice(0, 20).map(v => clampInt(v, 0, 1e6)); });
-  ['sw', 'rd', 'fz', 'an', 'im', 'on', 'a', 'r', 'e', 'hp', 'ok', 'f', 'n', 'sp'].forEach(k => { if (e[k] !== undefined) o[k] = clampInt(e[k], 0, 9999); });
+  ['sw', 'rd', 'fz', 'an', 'im', 'on', 'a', 'r', 'e', 'hp', 'ok', 'f', 'n', 'sp'].forEach(k => { if (e[k] !== undefined) o[k] = clampInt(e[k], 0, k === 'hp' || k === 'a' ? 99999 : 9999); });
   if (o.k === 'c' && (o.c === undefined || o.s === undefined || !o.h)) return null;
-  if (['h', 'gm', 'v', 'x', 'ch', 'dr', 'g', 'w', 'pi', 'bt', 'rv', 'sr', 'gs', 'fs', 'dm', 'gf', 'wr', 'kp', 'ud'].includes(o.k) && o.s === undefined) return null;
+  if (['h', 'gm', 'v', 'x', 'ch', 'dr', 'g', 'w', 'pi', 'bt', 'rv', 'sr', 'gs', 'fs', 'dm', 'gf', 'wr', 'kp', 'ud', 'de', 'dd', 'DS'].includes(o.k) && o.s === undefined) return null;
+  if ((o.k === 'de' || o.k === 'dd') && (o.e === undefined || o.e >= DEVIL_EV.length)) return null;
   if (o.k === 'kp' && (o.a === undefined || o.a >= SHOP.length)) return null;
   if ((o.k === 'h' || o.k === 'gm') && o.c === undefined) return null;
   if (['x', 'pi', 'ch', 'bt', 'sr', 'gs', 'gf', 'wr', 'hu', 'bk'].includes(o.k) && typeof o.t !== 'number') return null;
@@ -3359,7 +4037,7 @@ function cleanState(g) {
     const seatList = v => (Array.isArray(v) ? v.filter(si).slice(0, MAX_P) : []);
     const P = game ? Array.from({ length: ns }, (_, i) => {
       const a = Array.isArray(g.P) && Array.isArray(g.P[i]) ? g.P[i] : [];
-      const out = Array.from({ length: 39 }, (_, j) => clampInt(a[j], j === 2 || j === 28 || j === 38 ? -1 : 0, j === 9 || j === 37 ? 1023 : 1e6));
+      const out = Array.from({ length: 41 }, (_, j) => clampInt(a[j], j === 2 || j === 28 || j === 38 ? -1 : 0, j === 9 || j === 37 ? 1023 : 1e6));
       if (out[38] > 9) out[38] = -1;
       if (out[28] >= ns) out[28] = -1;
       if (out[2] > 9) out[2] = -1;
@@ -3372,6 +4050,8 @@ function cleanState(g) {
     const sc = Array.from({ length: ns }, (_, i) => (Array.isArray(g.sc) && Array.isArray(g.sc[i]) ? [clampInt(g.sc[i][0], 0, 1e6), clampInt(g.sc[i][1], 0, 99)] : [0, 0]));
     return { id: String(g.id || '').slice(0, 40), sd: clampInt(g.sd, 0, 2147483647), n, df: DIFF[g.df] ? g.df : 'normal', ph: g.ph, r: clampInt(g.r, 0, 9999),
       cl: clampInt(g.cl, 0, 10), tl: clampInt(g.tl, 0, 600000), ev: clampInt(g.ev, -1, EVENTS.length - 1), dbl: g.dbl ? 1 : 0, fin: clampInt(g.fin, 0, 99), vw: seatList(g.vw), dm: clampInt(g.dm, 0, 2), cfg: cleanCfg(g.cfg), fn: clampInt(g.fn, 0, MAX_P), mini: clampInt(g.mini, -1, MINI.length - 1), hunt: si(g.hunt) ? g.hunt : -1, bm: clampInt(g.bm, 1, 9999), xe: clampInt(g.xe, 0, MAX_P), mx: clampInt(g.mx, 1, 1000),
+      dv: si(g.dv) ? g.dv : -1, dvp: si(g.dvp) ? g.dvp : -1, dvx: g.dvx ? 1 : 0, dvh: g.dvh == null ? DEVIL_HP : clampInt(g.dvh, 1, 99999), hm: clampInt(g.hm, 1, 99), hf: clampInt(g.hf, 0, 99), fb: clampInt(g.fb, 0, 99), de: clampInt(g.de, 0, 99),
+      dvc: clampInt(g.dvc, -1, DEVIL_EV.length - 1), dcd: DEVIL_EV.map((_, k) => clampInt(Array.isArray(g.dcd) ? g.dcd[k] : 0, 0, 99)),
       seats, P, h, cx, wn: seatList(g.wn), ko: seatList(g.ko), sc };
   } catch (e) { return null; }
 }
@@ -3467,7 +4147,9 @@ function p2pJoin(name, role) {
     };
     const Peer = window.Peer;
     if (!Peer) { fail('unavailable'); return; }
-    const timer = setTimeout(() => fail('timeout'), 20000);
+    // reached: the introduction server answered, so a join that still doesn't open was blocked between the two devices.
+    let reached = false;
+    const timer = setTimeout(() => fail(!hub && reached ? 'blocked' : 'timeout'), 20000);
     const ok = () => { if (settled) return; settled = true; clearTimeout(timer); p2pRooms.add(api); resolve(api); };
     if (hub) {
       peer = new Peer(hubId, { debug: 0 });
@@ -3492,6 +4174,7 @@ function p2pJoin(name, role) {
     } else {
       peer = new Peer({ debug: 0 });
       peer.on('open', () => {
+        reached = true;
         hubConn = peer.connect(hubId, { reliable: true, serialization: 'json' });
         hubConn.on('open', () => { try { hubConn.send({ t: 'hi', id: myNetId }); hubConn.send({ t: 'p', p: mine }); } catch (e) {} ok(); });
         hubConn.on('data', msg => {
@@ -3500,7 +4183,7 @@ function p2pJoin(name, role) {
           else if (msg.t === 'u') upsert(msg.id, msg.p);
           else if (msg.t === 'l') drop(msg.id);
         });
-        const lost = () => { [...others.keys()].forEach(drop); };
+        const lost = () => { if (!settled) { fail('blocked'); return; } [...others.keys()].forEach(drop); };
         hubConn.on('close', lost); hubConn.on('error', lost);
       });
       peer.on('error', e => fail(e && e.type === 'peer-unavailable' ? 'not_found' : 'upstream_error'));
@@ -3563,7 +4246,13 @@ async function joinTable(raw) {
   let r;
   if (room.p2p) toast('Connecting to the table...');
   try { r = await (room.p2p ? room.join('vt-' + code, 'client') : room.join('vt-' + code)); }
-  catch (e) { toast(e && e.code === 'not_found' ? 'No table found with that code.' : "Couldn't join that table. Check the code and your connection."); return; }
+  catch (e) {
+    const c = e && e.code;
+    toast(c === 'not_found' ? 'No table found with that code.'
+      : c === 'blocked' ? "Found the table, but couldn't connect to it: a network in between (often school or work Wi-Fi) is blocking the connection."
+      : "Couldn't join that table. Check the code and your connection.");
+    return;
+  }
   tableRoom = r; tableCode = code; isHost = false; solo = false; inTable = true; hostPeer = null; lastG = null;
   onState(idleState());
   tableRoom.presence({ j: { nm: myName() } }).catch(() => {});
@@ -3806,25 +4495,29 @@ function setCfg(c) {
 }
 function selectCode() { const el = document.querySelector('#tableModal .code'); if (!el) return; const r = document.createRange(); r.selectNodeContents(el); const s = getSelection(); s.removeAllRanges(); s.addRange(r); toast('Code selected. Copy it to share.'); }
 function renderOver() {
+  if (dvScene) return;     // the Devil is breaking these results: leave them be
   const m = $('#overModal');
   const wn = V.wn || [], vw = (V.vw || []).filter(i => !wn.includes(i));
+  const devil = V.dv >= 0, dvWon = devil && wn.length === 1 && wn[0] === V.dv;
   const order = [...wn, ...vw, ...[...(V.ko || [])].reverse().filter(i => !wn.includes(i) && !vw.includes(i))];
   V.seats.forEach((_, i) => { if (!order.includes(i)) order.push(i); });
   for (let k = order.length - 1; k >= 0; k--) if (isBossSeat(order[k])) order.splice(k, 1);   // The Vindicator isn't ranked
   const nm = i => (i === mySeat ? 'You' : esc(V.seats[i].nm));
-  const title = vw.includes(mySeat) ? 'You win! Your vote flipped'
+  const title = devil ? (dvWon ? (V.dv === mySeat ? 'You win as the Devil!' : 'The Devil wins') : wn.includes(mySeat) ? 'You beat the Devil!' : 'The Devil is defeated')
+    : vw.includes(mySeat) ? 'You win! Your vote flipped'
     : wn.length === 1 ? (wn[0] === mySeat ? 'You win!' : `${nm(wn[0])} wins`) : wn.length > 1 ? `${wn.map(nm).join(' & ')} tie` : 'Nobody survived';
   const rows = order.map((i, k) => {
     const s = V.seats[i], win = wn.includes(i) || vw.includes(i), sc = V.sc[i] || [0, 0];
-    return `<div class="rank ${win ? 'win' : ''}"><span class="place">${win ? 1 : k + 1}</span>${avatarHTML(i, !!s.b, win ? 'grin' : 'frown')}<span class="rn">${nm(i)}</span><span class="rc">${vw.includes(i) ? '<span>won by vote</span>' : `${sc[0]} <span>dmg</span> · ${sc[1]} <span>KO</span>`}</span></div>`;
+    return `<div class="rank ${win ? 'win' : ''}"><span class="place">${win ? 1 : k + 1}</span>${avatarHTML(i, !!s.b, win ? 'grin' : 'frown')}<span class="rn">${nm(i)}${devil && i === V.dv ? ' 😈' : ''}</span><span class="rc">${vw.includes(i) ? '<span>won by vote</span>' : `${sc[0]} <span>dmg</span> · ${sc[1]} <span>KO</span>`}</span></div>`;
   }).join('');
   const me = V.sc[mySeat] || [0, 0];
   m.innerHTML = `
     <h2>${title}</h2>
-    <p class="note">The fight lasted ${V.r} round${V.r === 1 ? '' : 's'}${V.fin ? ` and ${V.fin} showdown${V.fin === 1 ? '' : 's'}` : ''}${V.dm === 2 ? ', ending in an Ultra Deathmatch' : V.dm ? ', ending in a Deathmatch' : ''}.${vw.length ? ` ${vw.map(nm).join(', ')} voted against the winner and won too.` : ''}</p>
+    <p class="note">The fight lasted ${V.r} round${V.r === 1 ? '' : 's'}${V.fin ? ` and ${V.fin} showdown${V.fin === 1 ? '' : 's'}` : ''}${V.dm === 2 ? ', ending in an Ultra Deathmatch' : V.dm ? ', ending in a Deathmatch' : ''}.${vw.length ? ` ${vw.map(nm).join(', ')} voted against the winner and won too.` : ''}${devil ? ` Then ${V.dv === mySeat ? 'you' : nm(V.dv)} rose as the Devil and ${dvWon ? 'wiped out everyone' : `${V.dv === mySeat ? 'were' : 'was'} beaten by the team`}.` : ''}</p>
     <div class="ranks">${rows}</div>
     ${mySeat >= 0 ? `<p class="stat-line">You dealt ${me[0]} damage and knocked out ${me[1]} player${me[1] === 1 ? '' : 's'}.</p>` : ''}
-    ${isHost ? `<div class="btn-row"><button class="btn ghost" id="btnToTable" type="button">${solo ? 'Table setup' : 'Back to table'}</button><button class="btn" id="btnAgain" type="button">Fight again</button></div>`
+    ${V.dvx ? `<p class="note dv-due" style="margin-bottom:6px">${V.dvp === mySeat ? '😈 Your deal with the Devil is about to come due...' : 'Tallying the final scores...'}</p>`
+    : isHost ? `<div class="btn-row"><button class="btn ghost" id="btnToTable" type="button">${solo ? 'Table setup' : 'Back to table'}</button><button class="btn" id="btnAgain" type="button">Fight again</button></div>`
              : `<p class="note" style="margin-bottom:14px">Waiting for the host to start the next fight...</p><button class="btn ghost big" id="btnLeave2" type="button">Leave table</button>`}`;
   const again = $('#btnAgain'); if (again) again.addEventListener('click', () => { initAudio(); sfx('click'); hostStart(); });
   const back = $('#btnToTable'); if (back) back.addEventListener('click', () => { sfx('click'); hostToLobby(); });
@@ -3836,6 +4529,7 @@ $('#rulesCards').innerHTML = TYPES.map(t => `<li><svg class="ricon" viewBox="0 0
 $('#rulesColors').innerHTML = COLORS.filter(c => c.fx).map(c => `<li><span class="rdot" style="--c:${c.hex}"></span><span><b>${c.name} (${c.fx}).</b> ${esc(c.fxDesc)}</span></li>`).join('') +
   '<li><span></span><span>Yellow, purple, blue, red and green cards have no extra effect, but Saints heal with green.</span></li>';
 $('#rulesShop').innerHTML = SHOP.map(it => `<li><span>${it.icon}</span><span><b>${esc(it.name)} (${it.cost} karma).</b> ${esc(it.desc)}</span></li>`).join('');
+$('#rulesDevil').innerHTML = DEVIL_EV.map(E => `<li><span>${E.icon}</span><span><b>${esc(E.name)}</b> (every ${E.cd} clashes). ${esc(E.desc)}</span></li>`).join('');
 $('#rulesEvents').innerHTML = EVENTS.map(e => `<li><span></span><span><b>${e.name}.</b> ${esc(e.desc)}</span></li>`).join('');
 
 $('#btnRules').addEventListener('click', () => { initAudio(); sfx('click'); syncOverlays(); $('#rules').classList.add('open'); });
