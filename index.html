@@ -509,6 +509,14 @@ button:focus-visible, input:focus-visible{outline:3px solid var(--gold); outline
 .tag{font-size:.6rem; font-weight:900; letter-spacing:.08em; text-transform:uppercase; padding:3px 7px; border-radius:99px; background:var(--line); color:var(--ink-soft); flex:none}
 .tag.host{background:var(--gold); color:var(--ink)}
 .tag.you{background:var(--blue); color:#fff}
+.tag.devil{background:#ff2d3d; color:#fff}
+.seat-row.devil-pick{background:#ffe3e7; box-shadow:inset 0 0 0 2px #ff2d3d}
+.x-btn.dv-btn-pick{font-size:.85rem; opacity:.55}
+.x-btn.dv-btn-pick:hover{background:#ffccd3; color:inherit; opacity:1}
+.x-btn.dv-btn-pick.on{background:#ff2d3d; opacity:1}
+.chip.devil{background:#ffe3e7; color:#b30f1d}
+.dv-show-note{display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin:0 0 10px; padding:8px 10px; border-radius:14px; background:#fff0f2; color:#7a0717; font-size:.85rem; font-weight:700}
+.dv-show-note span{flex:1; min-width:12em}
 .x-btn{width:26px; height:26px; border-radius:9px; border:0; background:#e1e7f5; color:var(--ink-soft); cursor:pointer; font:900 .9rem/1 var(--f-body); flex:none}
 .x-btn:hover{background:var(--stop); color:#fff}
 .ranks{display:grid; gap:8px; margin:16px 0}
@@ -706,7 +714,8 @@ button:focus-visible, input:focus-visible{outline:3px solid var(--gold); outline
     <ul class="rule-list" id="rulesShop"></ul>
     <p class="section-label">The Devil</p>
     <p class="rules-p">A ghost with 750 karma can <b>Become the Devil</b> (one deal per fight). If they don't finish 1st, the results show for 10 seconds, then the Devil tears them in half and everyone comes back: the buyer as <b>the Devil</b> with 10000 HP, plus 800 for every % of shiny card chance and 200 for every point of karma per clash (21600 with the default settings), and everyone else with 50% more HP than they started with.</p>
-    <p class="rules-p">Everyone else is one team. You can only throw cards and use abilities on the Devil (cards can also break a teammate's cage). Your hits on the Devil deal <b>holy damage</b>: ×5 to ×30, more with fewer players. Hits on pillars and cages deal ×5. The Devil throws 2 normal cards a clash (3 with double throws) plus shiny extras, its cards deal ×5 damage (more against a bigger team), it shrugs off stuns and blindness (a Wizard's Stun still works), and it casts one curse a clash. Beat the Devil and the whole team wins, including players it knocked out. If everyone else falls, the Devil wins. There are no showdowns, bets or chaos twists in the Devil fight.</p>
+    <p class="rules-p">Want to skip straight to it? Turn on <b>Devil Showdown</b> under <b>Game settings</b>, and the host taps 😈 on a seat to choose the Devil (or leaves it random). The fight starts as the Devil fight. The same section sets the Devil's HP, its damage and cards per clash, the team's damage on the Devil and HP, and whether curses have cooldowns, for every Devil fight.</p>
+    <p class="rules-p">Everyone else is one team. You can only throw cards and use abilities on the Devil (cards can also break a teammate's cage). Your hits on the Devil deal <b>holy damage</b>: ×5 to ×30, more with fewer players. Hits on pillars and cages deal ×5. The Devil throws 2 normal cards a clash (3 with double throws) plus shiny extras, its cards deal ×5 damage by default (more against a bigger team), it shrugs off stuns and blindness (a Wizard's Stun still works), and it casts one curse a clash. Beat the Devil and the whole team wins, including players it knocked out. If everyone else falls, the Devil wins. There are no showdowns, bets or chaos twists in the Devil fight.</p>
     <ul class="rule-list" id="rulesDevil"></ul>
     <p class="section-label">Chaos at small tables</p>
     <p class="rules-p">Small fights get extra chaos. Each twist below can be set to Off, <b>Small tables</b> (on when the fight starts with the set number of players or fewer, 6 by default) or Always, under <b>Game settings</b>.</p>
@@ -774,6 +783,15 @@ const CFG_DEF = [
   { k: 'boss', grp: 'Chaos', label: 'The Vindicator', tri: 1, def: 1, hint: 'A boss throws cards at everyone. Hit it for shiny cards' },
   { k: 'spirits', grp: 'Chaos', label: 'Restless spirits', tri: 1, def: 1, hint: "Nobody's ghosts gift and troll from the first clash" },
   { k: 'bounty', grp: 'Chaos', label: 'Bounty', tri: 1, def: 1, hint: 'Each clash, hits on the hunted player earn shiny cards' },
+  // The Devil fight. These apply to every Devil fight, from the shop or from a Devil Showdown.
+  { k: 'dshow', grp: 'The Devil', label: 'Devil Showdown', bool: 1, def: 0, hint: 'Skip the normal fight: start straight in the Devil fight. Pick the Devil with 😈 in the seat list' },
+  { k: 'dseat', hide: 1, min: -1, max: MAX_P - 1, def: 0 },     // the Devil's seat in a Devil Showdown (-1: random), set from the seat list
+  { k: 'dhp', grp: 'The Devil', label: 'Devil HP', vals: [0, 1000, 2500, 5000, 10000, 15000, 20000, 25000, 30000, 40000, 50000, 75000, 99999], def: 0, hint: 'Auto: 10000 + 800 per % shiny chance + 200 per karma per clash' },
+  { k: 'ddmg', grp: 'The Devil', label: 'Devil damage', pre: '×', vals: [1, 2, 3, 4, 5, 6, 8, 10, 15, 20], def: 5, hint: "On every Devil card, plus a bonus against a bigger team" },
+  { k: 'dthrow', grp: 'The Devil', label: 'Devil cards per clash', vals: [0, 1, 2, 3, 4, 5, 6], def: 0, hint: 'Normal cards, plus shiny extras. Auto: 2, or 3 with double throws' },
+  { k: 'tdmg', grp: 'The Devil', label: 'Team damage on the Devil', pre: '×', vals: [0, 1, 2, 3, 5, 8, 10, 15, 20, 30, 40, 50], def: 0, hint: 'Auto: ×5 to ×30, more with fewer players' },
+  { k: 'thp', grp: 'The Devil', label: 'Team HP', vals: [0, 30, 50, 75, 100, 150, 200, 300, 500, 750, 1000], def: 0, hint: 'Auto: 50% more than starting HP' },
+  { k: 'dcd', grp: 'The Devil', label: 'Curse cooldowns', bool: 1, def: 1, hint: 'Off: every curse is ready every clash (still one a clash)' },
 ];
 const TRI = ['Off', 'Small tables', 'Always'];
 const cfgDefaults = () => Object.fromEntries(CFG_DEF.map(d => [d.k, d.def]));
@@ -900,7 +918,7 @@ const SHOP = [
   { name: 'Butterfingers', icon: '🧈', cost: 20, tg: 1, grp: 'troll', desc: 'A player drops 2 random cards.' },
   { name: 'Boo!', icon: '👻', cost: 5, tg: 1, grp: 'troll', desc: 'Spook a player. No real effect.' },
   { name: 'Second Wind', icon: '💖', cost: 250, tg: 0, grp: 'self', desc: 'Come back to life with 30 HP, 5 cards and a random role.' },
-  { name: 'Become the Devil', icon: '😈', cost: 750, tg: 0, grp: 'self', desc: "Sell your soul. If you don't finish 1st, you rise as the Devil with 10000+ HP (more with higher shiny chance and karma) and everyone else fights you together." },
+  { name: 'Become the Devil', icon: '😈', cost: 750, tg: 0, grp: 'self', desc: "Sell your soul. If you don't finish 1st, you rise as the Devil with 10000+ HP (more with higher shiny chance and karma, or as set under Game settings) and everyone else fights you together." },
 ];
 /* The Devil: a ghost who sold their soul and didn't finish 1st comes back once the results have shown, with 10000 HP.
    Everyone else comes back too, as one team against the Devil. The numbers below balance that fight. */
@@ -908,13 +926,14 @@ const DEVIL_HP = 10000, DEVIL_HAND = 10, DEVIL_HAND_MAX = 12, PILLAR_HP = 50, CA
 const DV_BOARD_MS = 10000, DV_INTRO_MS = 7600;        // the results show for 10 seconds, then the Devil climbs out
 const holyFor = team => clamp(Math.round(60 / Math.max(1, team)), 5, 30);    // ×damage on the team's hits against the Devil
 const OBJ_MULT = 5;                                                          // ×damage on the team's hits against pillars and cages
-/* The Devil's HP grows with the table settings that make the team stronger: +800 per % shiny chance, +200 per karma per clash.
-   Capped at 99999, the most a synced HP value can carry. */
+/* The Devil's HP: the "Devil HP" setting, or on Auto it grows with the table settings that make the team stronger:
+   +800 per % shiny chance, +200 per karma per clash. Capped at 99999, the most a synced HP value can carry. */
 const DEVIL_HP_PER_SHINY = 800, DEVIL_HP_PER_KARMA = 200;
-const devilHpFor = () => Math.min(99999, DEVIL_HP + DEVIL_HP_PER_SHINY * CFG.shiny + DEVIL_HP_PER_KARMA * CFG.karma);
-const DEVIL_DMG = 5;                                                         // base ×damage on every one of the Devil's cards
-const devilMultFor = team => DEVIL_DMG * (1 + team / 8);                     // ×damage on the Devil's cards (rounded per hit), more against a bigger team
-const devilThrows = dbl => (dbl ? 3 : 2);                                     // normal cards the Devil throws each clash
+const devilHpFor = (c = CFG) => Math.min(99999, c.dhp || DEVIL_HP + DEVIL_HP_PER_SHINY * c.shiny + DEVIL_HP_PER_KARMA * c.karma);
+const devilMultFor = team => CFG.ddmg * (1 + team / 8);                      // ×damage on the Devil's cards (rounded per hit), more against a bigger team
+const devilThrows = dbl => CFG.dthrow || (dbl ? 3 : 2);                       // normal cards the Devil throws each clash
+const teamHolyFor = team => CFG.tdmg || holyFor(team);                       // the team's ×damage on the Devil, from settings or Auto
+const teamHpFor = fn => CFG.thp || Math.round(maxHpFor(fn) * 1.5);           // the team's HP in the Devil fight, from settings or Auto
 const DV_HELL = 0, DV_SWITCH = 1, DV_FLASH = 2, DV_EYES = 3, DV_PILLAR = 4, DV_CAGE = 5, DV_RAIN = 6, DV_DRAIN = 7, DV_PUPPET = 8, DV_WRATH = 9;
 const DEVIL_EV = [
   { name: 'Hellfire', short: 'Hellfire', icon: '🔥', cd: 4, desc: "Every player's cards burn: they deal half their number for 3 clashes." },
@@ -2199,9 +2218,11 @@ function playDevilStart(e) {
   showBanner('DEFEAT THE DEVIL'); sfx('boom'); sfx('laugh', 1);
   const D = handPt(e.s);
   fxRing(D.x, D.y, '#ff2d2d', 220, 1400, 14); fxSparks(D.x, D.y, '#ff6a00', 80, 7, 1400, -0.02); fxText(D.x, D.y - 60, `${e.hp || DEVIL_HP} HP`, '#ffb3a0', 34, 2200);
-  (e.t || []).forEach((t, k) => { const B = handPt(t); fxPrism(B, 40, 5); fxRing(B.x, B.y, '#ffe27a', 110, 900, 8, k * 80); fxText(B.x, B.y - 40, 'REVIVED!', '#ffe27a', 26, 1600, k * 80); });
+  const show = !!CFG.dshow;     // a Devil Showdown: nobody died or sold a soul, the fight just starts this way
+  (e.t || []).forEach((t, k) => { const B = handPt(t); fxPrism(B, 40, 5); fxRing(B.x, B.y, '#ffe27a', 110, 900, 8, k * 80); fxText(B.x, B.y - 40, show ? 'FIGHT!' : 'REVIVED!', '#ffe27a', 26, 1600, k * 80); });
   say(e.s, 'MWAHAHAHA!', 3000); setMood(e.s, 'grin');
-  pushFeed(`😈 <b>${N(e.s)}</b> sold ${e.s === mySeat ? 'your' : 'their'} soul and rose as <b>the Devil</b> with ${e.hp || DEVIL_HP} HP!`);
+  pushFeed(show ? `😈 <b>Devil Showdown!</b> <b>${N(e.s)}</b> ${e.s === mySeat ? 'are' : 'is'} <b>the Devil</b> with ${e.hp || DEVIL_HP} HP!`
+    : `😈 <b>${N(e.s)}</b> sold ${e.s === mySeat ? 'your' : 'their'} soul and rose as <b>the Devil</b> with ${e.hp || DEVIL_HP} HP!`);
   pushFeed(`Everyone else is back with ${e.n || V.mx} HP. Team up! Your hits on the Devil deal <b>×${e.a || V.hm}</b>.`);
   if (e.s === mySeat) ghostNote(`You are <b>the Devil</b>! Throw up to ${devilThrows(cc('double'))} cards a clash and cast a curse every clash. Wipe them out!`, 'bad', '😈');
   else ghostNote(`<b>${N(e.s)}</b> is <b>the Devil</b>! You're all one team: you can only hit the Devil, and your hits deal ×${e.a || V.hm}.`, '', '😈');
@@ -3148,11 +3169,13 @@ function hostStart() {
   const st = HS.st;
   applyCfg(st.cfg);
   clearInterval(HS.tick);
+  // Devil Showdown: the Devil is picked by seat in the lobby (remember who, since leavers' seats drop out below).
+  const show = !!CFG.dshow, dvWho = show && CFG.dseat >= 0 ? st.seats.filter(s => !s.boss)[CFG.dseat] : null;
   st.seats = st.seats.filter(s => !s.x && !s.boss);
   if (st.seats.length < MIN_P) { toast(`You need at least ${MIN_P} players. Add bots to fill seats.`); hostToLobby(); return; }
-  // The Vindicator takes a seat of its own (a chaos setting); it is never a player and can't win.
+  // The Vindicator takes a seat of its own (a chaos setting); it is never a player and can't win. Not in a Devil Showdown.
   const fn = st.seats.length; st.fn = fn;
-  if (chaosOn('boss', fn) && fn < MAX_P) st.seats.push({ p: '', nm: BOSS_NAME, b: 1, x: 0, boss: 1 });
+  if (!show && chaosOn('boss', fn) && fn < MAX_P) st.seats.push({ p: '', nm: BOSS_NAME, b: 1, x: 0, boss: 1 });
   const n = st.seats.length, now = nowMs();
   st.id = rid(); st.sd = ri(2147483647); st.n = n; st.mx = maxHpFor(fn); st.bm = 30 * fn; st.mini = -1; st.hunt = -1;
   HS.bossBack = 0; HS.lastHunt = -1; HS.spn = chaosOn('spirits', fn) ? clamp(CFG.small - fn + 1, 1, 3) : 0; HS.spBase = ri(SPIRITS.length); st.r = 1; st.cl = 0; st.ev = -1; st.dbl = 0; st.cx = null; st.wn = []; st.ko = []; st.sc = st.seats.map(() => [0, 0]);
@@ -3160,6 +3183,14 @@ function hostStart() {
   HS.P = st.seats.map(() => ({ hp: st.mx, sh: 0, ro: -1, rg: 0, su: 0, bl: 0, blNow: false, skip: false, burns: [], cu: 0, mr: 0, mrs: false, boost: 0, bt: 0, bet: -1, reviveAt: 0, wt: -1, rvl: 3, sp: 0, vu: 0, shown: 0, ns: 0, vote: -1, km: 0, gf: 0, sees: 0, ro2: -1, cmNext: 0, cmNow: 0, stone: 0, ab: 0, al: 1, an: Array(10).fill(0), h: [], lastBy: -1, played: false, pil: 0, cg: 0 }));
   HS.P.forEach((p, i) => { if (isBoss(i)) p.hp = st.bm; });
   HS.P.forEach(p => drawTo(p, HAND));
+  if (show) {
+    // Straight into the Devil fight: the picked seat (or a random one) rises as the Devil.
+    const at = dvWho ? st.seats.indexOf(dvWho) : -1;
+    st.dvp = at >= 0 ? at : ri(fn);
+    startDevil(now);
+    HS.tick = setInterval(hostTick, 150);
+    return;
+  }
   assignRoles();
   st.ph = 'ready'; HS.phaseEnd = now + READY_MS;
   hpublish();
@@ -3873,7 +3904,7 @@ function castDevil(seat, k) {
   const st = HS.st, P = HS.P;
   if (seat !== st.dv || !P[seat] || !P[seat].al || !Number.isInteger(k) || devilWhyNot(k, st, P, isBoss)) return false;
   const team = hFighters().filter(i => i !== st.dv), e = { k: 'de', s: seat, e: k };
-  st.dvc = k; st.dcd[k] = DEVIL_EV[k].cd;
+  st.dvc = k; st.dcd[k] = CFG.dcd ? DEVIL_EV[k].cd : 0;
   switch (k) {
     case DV_HELL: st.hf = 3; break;
     case DV_SWITCH: { const used = new Set(P.flatMap(p => p.h)); team.forEach(i => { P[i].h = P[i].h.map(id => flipShiny(id, used)); clearPicks(i); }); break; }
@@ -3924,7 +3955,7 @@ function startDevil(now) {
   if (!P[dv]) { clearInterval(HS.tick); HS.tick = 0; hpublish(); return; }
   const team = P.map((_, i) => i).filter(i => i !== dv && !isBoss(i));
   st.dv = dv; st.fin = 0; st.dm = 0; st.vw = []; st.wn = []; st.ko = []; st.xe = 0; st.ev = -1; st.dbl = 0; st.mini = -1; st.hunt = -1; st.cl = 0;
-  st.mx = Math.round(maxHpFor(st.fn) * 1.5); st.dvh = devilHpFor(); st.hm = holyFor(team.length);
+  st.mx = teamHpFor(st.fn); st.dvh = devilHpFor(); st.hm = teamHolyFor(team.length);
   st.hf = 0; st.fb = 0; st.de = 0; st.dvc = -1; st.dcd = DEVIL_EV.map(() => 0);
   HS.dvq = -1; HS.dvPup = 0; HS.dvWr = 0; HS.dvD = devilMultFor(team.length); HS.xev = []; HS.gq = []; HS.bossBack = Infinity;
   P.forEach((p, i) => {
@@ -3998,7 +4029,13 @@ function hostOnPeers(ch) {
 }
 function freeBotName() { return randomBotName(new Set(HS.st.seats.map(s => String(s.nm).toLowerCase()))); }
 function addBot() { if (!HS || HS.st.ph !== 'lobby' || HS.st.seats.length >= MAX_P) return; HS.st.seats.push({ p: '', nm: freeBotName(), b: 1, x: 0 }); sfx('join'); hpublish(); }
-function removeSeat(i) { if (!HS || HS.st.ph !== 'lobby' || i <= 0 || !HS.st.seats[i] || !HS.st.seats[i].b) return; HS.st.seats.splice(i, 1); sfx('click'); hpublish(); }
+function removeSeat(i) {
+  if (!HS || HS.st.ph !== 'lobby' || i <= 0 || !HS.st.seats[i] || !HS.st.seats[i].b) return;
+  HS.st.seats.splice(i, 1);
+  // Keep the Devil Showdown pick on the same player: seats after i move up one, and a removed Devil goes back to random.
+  const ds = HS.st.cfg.dseat; if (ds >= i) HS.st.cfg = { ...HS.st.cfg, dseat: ds === i ? -1 : ds - 1 };
+  sfx('click'); hpublish();
+}
 
 /* ============================================================
    Networking: lobby + tables
@@ -4410,17 +4447,22 @@ function renderTable() {
     return;
   }
   const n = V.seats.length, host = isHost, sizeN = Math.max(MIN_P, n);
+  // Devil Showdown: who plays the Devil (-1: picked at random when the fight starts).
+  const show = !!CFG.dshow, dvAt = show && CFG.dseat >= 0 && CFG.dseat < n ? CFG.dseat : -1;
   const rows = V.seats.map((s, i) => `
-    <div class="seat-row">${avatarHTML(i, !!s.b)}<span class="sn">${esc(s.nm)}</span>
-      ${i === 0 && !solo ? '<span class="tag host">Host</span>' : ''}${i === mySeat ? '<span class="tag you">You</span>' : ''}${s.b ? '<span class="tag">Bot</span>' : ''}
+    <div class="seat-row${i === dvAt ? ' devil-pick' : ''}">${avatarHTML(i, !!s.b)}<span class="sn">${esc(s.nm)}</span>
+      ${i === dvAt ? '<span class="tag devil">😈 Devil</span>' : ''}${i === 0 && !solo ? '<span class="tag host">Host</span>' : ''}${i === mySeat ? '<span class="tag you">You</span>' : ''}${s.b ? '<span class="tag">Bot</span>' : ''}
+      ${host && show ? `<button class="x-btn dv-btn-pick${i === dvAt ? ' on' : ''}" type="button" data-dvpick="${i}" aria-pressed="${i === dvAt}" aria-label="Make ${esc(s.nm)} the Devil" title="Make ${esc(s.nm)} the Devil">😈</button>` : ''}
       ${host && s.b && i > 0 ? `<button class="x-btn" type="button" data-rm="${i}" aria-label="Remove ${esc(s.nm)}">✕</button>` : ''}
     </div>`).join('') + (n < MAX_P ? `<div class="seat-row empty">${MAX_P - n} open seat${MAX_P - n === 1 ? '' : 's'}</div>` : '');
+  const showNote = !show ? '' : `<div class="dv-show-note"><span>😈 <b>Devil Showdown</b>: ${dvAt >= 0 ? `<b>${esc(V.seats[dvAt].nm)}</b> will be the Devil` : 'the Devil is picked at random'}. Everyone else teams up.</span>${host ? `<button class="btn ghost sm" id="btnDvRandom" type="button"${dvAt < 0 ? ' disabled' : ''}>Random</button>` : ''}</div>`;
   const need = MIN_P - n, notSeated = !host && mySeat < 0;
   m.innerHTML = `
     <h2>${solo ? 'Table setup' : 'Table'}</h2>
     ${!solo ? `<div class="code-row"><span class="code">${esc(tableCode.toUpperCase())}</span>${host ? '<button class="btn ghost sm" id="btnCopy" type="button">Copy code</button>' : ''}</div>
       <p class="note">${host ? (room && room.p2p ? 'Friends open this site, press <b>Play with friends</b> and type this code.' : 'Friends join from <b>Play with friends</b> with this code. They need access to this page on claude.ai.') : 'You joined this table.'}</p>` : ''}
-    <div class="chips"><span class="chip">${sizeN} players</span><span class="chip">${maxHpFor(sizeN)} HP each</span><span class="chip">${HAND}-card hands</span><span class="chip">${CLASHES} clashes a round</span><span class="chip">${PICK_MS / 1000}s picks</span>${chaosChip(n)}</div>
+    <div class="chips"><span class="chip">${sizeN} players</span><span class="chip">${maxHpFor(sizeN)} HP each</span><span class="chip">${HAND}-card hands</span><span class="chip">${CLASHES} clashes a round</span><span class="chip">${PICK_MS / 1000}s picks</span>${show ? `<span class="chip devil">😈 Devil Showdown · ${devilHpFor()} HP</span>` : chaosChip(n)}</div>
+    ${showNote}
     <div class="seat-list">${rows}</div>
     ${host ? `
       <p class="section-label">Bot difficulty</p>
@@ -4430,11 +4472,13 @@ function renderTable() {
       ${need > 0 ? `<p class="note warn" style="margin-bottom:12px">Add ${need} more player${need === 1 ? '' : 's'} or bot${need === 1 ? '' : 's'} to start.</p>` : ''}
       <div class="btn-row" style="margin-bottom:10px">
         <button class="btn gold" id="btnAddBot" type="button" ${n >= MAX_P ? 'disabled' : ''}>Add bot</button>
-        <button class="btn" id="btnStart" type="button" ${need > 0 ? 'disabled' : ''}>Start fight</button>
+        <button class="btn" id="btnStart" type="button" ${need > 0 ? 'disabled' : ''}>${show ? 'Start Devil Showdown' : 'Start fight'}</button>
       </div>` : `<p class="note ${notSeated ? 'warn' : ''}" style="margin-bottom:14px">${notSeated ? 'This table is full right now. You can wait here, or leave.' : 'Waiting for the host to start the fight...'}</p>`}
     ${rulesHTML(host, sizeN)}
     <button class="btn ghost big" id="btnLeave" type="button">${solo ? 'Back to menu' : 'Leave table'}</button>`;
   m.querySelectorAll('[data-rm]').forEach(b => b.addEventListener('click', () => removeSeat(Number(b.dataset.rm))));
+  m.querySelectorAll('[data-dvpick]').forEach(b => b.addEventListener('click', () => setCfg({ ...HS.st.cfg, dseat: Number(b.dataset.dvpick) }, true)));
+  const dvr = $('#btnDvRandom'); if (dvr) dvr.addEventListener('click', () => setCfg({ ...HS.st.cfg, dseat: -1 }, true));
   const rd = $('#rulesBox'); if (rd) rd.addEventListener('toggle', () => { rulesOpen = rd.open; });
   m.querySelectorAll('[data-cfg]').forEach(b => b.addEventListener('click', () => stepCfg(b.dataset.cfg, Number(b.dataset.d))));
   const rs = $('#btnCfgReset'); if (rs) rs.addEventListener('click', () => setCfg(cfgDefaults()));
@@ -4462,14 +4506,18 @@ let rulesOpen = false;
 function cfgText(d, v, sizeN) {
   if (d.bool) return v ? 'On' : 'Off';
   if (d.tri) return TRI[v] || 'Off';
-  if (d.pre) return d.pre + v;
   if (d.k === 'hp' && !v) return `Auto (${60 + 5 * sizeN})`;
+  if (d.k === 'dhp' && !v) return `Auto (${devilHpFor()})`;
+  if (d.k === 'thp' && !v) return `Auto (${teamHpFor(sizeN)})`;
+  if (d.k === 'tdmg' && !v) return `Auto (×${holyFor(sizeN - 1)})`;
+  if (d.k === 'dthrow' && !v) return `Auto (${devilThrows(chaosOn('double', sizeN))})`;
+  if (d.pre) return d.pre + v;
   return v + (d.unit || '');
 }
 function rulesHTML(host, sizeN) {
-  const c = (V && V.cfg) || CFG, changed = CFG_DEF.filter(d => c[d.k] !== d.def).length;
+  const c = (V && V.cfg) || CFG, shown = CFG_DEF.filter(d => !d.hide), changed = shown.filter(d => c[d.k] !== d.def).length;
   let grp = '';
-  const rows = CFG_DEF.map(d => {
+  const rows = shown.map(d => {
     const v = c[d.k], head = d.grp !== grp ? `<div class="cfg-grp">${(grp = d.grp)}</div>` : '';
     const lo = d.tri ? v <= 0 : d.vals ? v <= d.vals[0] : v <= d.min, hi = d.tri ? v >= 2 : d.vals ? v >= d.vals[d.vals.length - 1] : v >= d.max;
     const ctl = !host ? `<span class="cfg-val">${esc(cfgText(d, v, sizeN))}</span>`
@@ -4492,11 +4540,11 @@ function stepCfg(k, dir) {
   if (k === 'handMax' && c.handMax < c.hand) c.hand = c.handMax;
   setCfg(c);
 }
-function setCfg(c) {
+function setCfg(c, keepRules) {
   if (!HS || HS.st.ph !== 'lobby') return;
   HS.st.cfg = cleanCfg(c);
   try { localStorage.setItem('vd-cfg', JSON.stringify(HS.st.cfg)); } catch (e) {}
-  sfx('click'); rulesOpen = true; hpublish();
+  sfx('click'); if (!keepRules) rulesOpen = true; hpublish();
 }
 function selectCode() { const el = document.querySelector('#tableModal .code'); if (!el) return; const r = document.createRange(); r.selectNodeContents(el); const s = getSelection(); s.removeAllRanges(); s.addRange(r); toast('Code selected. Copy it to share.'); }
 function renderOver() {
@@ -4518,7 +4566,7 @@ function renderOver() {
   const me = V.sc[mySeat] || [0, 0];
   m.innerHTML = `
     <h2>${title}</h2>
-    <p class="note">The fight lasted ${V.r} round${V.r === 1 ? '' : 's'}${V.fin ? ` and ${V.fin} showdown${V.fin === 1 ? '' : 's'}` : ''}${V.dm === 2 ? ', ending in an Ultra Deathmatch' : V.dm ? ', ending in a Deathmatch' : ''}.${vw.length ? ` ${vw.map(nm).join(', ')} voted against the winner and won too.` : ''}${devil ? ` Then ${V.dv === mySeat ? 'you' : nm(V.dv)} rose as the Devil and ${dvWon ? 'wiped out everyone' : `${V.dv === mySeat ? 'were' : 'was'} beaten by the team`}.` : ''}</p>
+    <p class="note">The fight lasted ${V.r} round${V.r === 1 ? '' : 's'}${V.fin ? ` and ${V.fin} showdown${V.fin === 1 ? '' : 's'}` : ''}${V.dm === 2 ? ', ending in an Ultra Deathmatch' : V.dm ? ', ending in a Deathmatch' : ''}.${vw.length ? ` ${vw.map(nm).join(', ')} voted against the winner and won too.` : ''}${devil ? ` ${CFG.dshow ? `It was a Devil Showdown: ${V.dv === mySeat ? 'you' : nm(V.dv)} played the Devil` : `Then ${V.dv === mySeat ? 'you' : nm(V.dv)} rose as the Devil`} and ${dvWon ? 'wiped out everyone' : `${V.dv === mySeat ? 'were' : 'was'} beaten by the team`}.` : ''}</p>
     <div class="ranks">${rows}</div>
     ${mySeat >= 0 ? `<p class="stat-line">You dealt ${me[0]} damage and knocked out ${me[1]} player${me[1] === 1 ? '' : 's'}.</p>` : ''}
     ${V.dvx ? `<p class="note dv-due" style="margin-bottom:6px">${V.dvp === mySeat ? '😈 Your deal with the Devil is about to come due...' : 'Tallying the final scores...'}</p>`
