@@ -353,6 +353,7 @@ button:focus-visible, input:focus-visible{outline:3px solid var(--gold); outline
 .p-timer{height:8px; background:#e5eaf6; border-radius:99px; overflow:hidden; margin-top:9px}
 .p-timer i{display:block; height:100%; border-radius:99px; background:linear-gradient(90deg,var(--gold),#ff8a3d); transform-origin:0 50%; animation:drain linear forwards}
 @keyframes drain{from{transform:scaleX(var(--from,1))} to{transform:scaleX(0)}}
+.p-timer.fast i{background:linear-gradient(90deg,#3ad07a,#1fa85a)}
 .feed{display:grid; gap:3px; margin-top:9px; font-size:.76rem; font-weight:800; color:var(--ink-soft); text-align:left}
 .feed div{white-space:nowrap; overflow:hidden; text-overflow:ellipsis; animation:feedIn .3s}
 .feed div:last-child{color:var(--ink)}
@@ -713,7 +714,7 @@ button:focus-visible, input:focus-visible{outline:3px solid var(--gold); outline
     <p class="rules-p">Knocked-out players are <b>ghosts</b>. Every clash, each ghost can <b>gift one shiny card</b> to any player still alive, and earns <b>10 karma</b>. A ghost watching someone (their <b>watchee</b>) can, up to 3 times, show the watchee another player's cards. Only the watchee sees them, for that clash. A player who comes back from a bet keeps the old reveal instead: it shows the watchee's cards to everyone for a clash. Moves made between picks happen when the next pick starts.</p>
     <ul class="rule-list" id="rulesShop"></ul>
     <p class="section-label">The Devil</p>
-    <p class="rules-p">A ghost with 750 karma can <b>Become the Devil</b> (one deal per fight). If they don't finish 1st, the results show for 10 seconds, then the Devil tears them in half and everyone comes back: the buyer as <b>the Devil</b> with 10000 HP, plus 800 for every % of shiny card chance and 200 for every point of karma per clash (21600 with the default settings), and everyone else with 50% more HP than they started with.</p>
+    <p class="rules-p">A ghost with 750 karma can <b>Become the Devil</b> (one deal per fight). If they don't finish 1st, the results show for 10 seconds, then the Devil tears them in half and everyone comes back: the buyer as <b>the Devil</b> with 10000 HP, plus 300 for every % of shiny card chance and 200 for every point of karma per clash (15600 with the default settings), and everyone else with 50% more HP than they started with.</p>
     <p class="rules-p">Want to skip straight to it? Turn on <b>Devil Showdown</b> under <b>Game settings</b>, and the host taps 😈 on a seat to choose the Devil (or leaves it random). The fight starts as the Devil fight. The same section sets the Devil's HP, its damage and cards per clash, the team's damage on the Devil and HP, and whether curses have cooldowns, for every Devil fight.</p>
     <p class="rules-p">Everyone else is one team. You can only throw cards and use abilities on the Devil (cards can also break a teammate's cage). Your hits on the Devil deal <b>holy damage</b>: ×5 to ×30, more with fewer players. Hits on pillars and cages deal ×5. The Devil throws 2 normal cards a clash (3 with double throws) plus shiny extras, its cards deal ×5 damage by default (more against a bigger team), it shrugs off stuns and blindness (a Wizard's Stun still works), and it casts one curse a clash. Beat the Devil and the whole team wins, including players it knocked out. If everyone else falls, the Devil wins. There are no showdowns, bets or chaos twists in the Devil fight.</p>
     <ul class="rule-list" id="rulesDevil"></ul>
@@ -758,10 +759,12 @@ const RM = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)'
 
 /* ---------- Rules in numbers ---------- */
 const MIN_P = 4, MAX_P = 10, READY_MS = 3000, EVENT_MS = 3400, HEAL_PER = 3, CURSE_DMG = 2;
+const LOCK_MS = 1500;     // once everyone's locked in (and "End picks early" is on), the cards fly this long after
 /* Table settings. The host picks them in table setup; they travel with the game state, so every player's page
    switches to the host's numbers (applyCfg) before it draws or checks anything. */
 const CFG_DEF = [
   { k: 'pick', grp: 'Timing', label: 'Pick time', unit: 's', min: 3, max: 30, def: 8, hint: 'Seconds to pick each clash' },
+  { k: 'early', grp: 'Timing', label: 'End picks early', bool: 1, def: 1, hint: "When everyone's locked in, the cards fly 1.5s later. Off: every pick uses the full time" },
   { k: 'clashes', grp: 'Timing', label: 'Clashes per round', min: 1, max: 10, def: 5 },
   { k: 'hand', grp: 'Cards', label: 'Starting hand', min: 3, max: 8, def: 5, hint: 'Cards dealt at the start of each round' },
   { k: 'handMax', grp: 'Cards', label: 'Hand limit', min: 4, max: 10, def: 7, hint: 'You stop drawing at this many' },
@@ -786,7 +789,7 @@ const CFG_DEF = [
   // The Devil fight. These apply to every Devil fight, from the shop or from a Devil Showdown.
   { k: 'dshow', grp: 'The Devil', label: 'Devil Showdown', bool: 1, def: 0, hint: 'Skip the normal fight: start straight in the Devil fight. Pick the Devil with 😈 in the seat list' },
   { k: 'dseat', hide: 1, min: -1, max: MAX_P - 1, def: 0 },     // the Devil's seat in a Devil Showdown (-1: random), set from the seat list
-  { k: 'dhp', grp: 'The Devil', label: 'Devil HP', vals: [0, 1000, 2500, 5000, 10000, 15000, 20000, 25000, 30000, 40000, 50000, 75000, 99999], def: 0, hint: 'Auto: 10000 + 800 per % shiny chance + 200 per karma per clash' },
+  { k: 'dhp', grp: 'The Devil', label: 'Devil HP', vals: [0, 1000, 2500, 5000, 10000, 15000, 20000, 25000, 30000, 40000, 50000, 75000, 99999], def: 0, hint: 'Auto: 10000 + 300 per % shiny chance + 200 per karma per clash' },
   { k: 'ddmg', grp: 'The Devil', label: 'Devil damage', pre: '×', vals: [1, 2, 3, 4, 5, 6, 8, 10, 15, 20], def: 5, hint: "On every Devil card, plus a bonus against a bigger team" },
   { k: 'dthrow', grp: 'The Devil', label: 'Devil cards per clash', vals: [0, 1, 2, 3, 4, 5, 6], def: 0, hint: 'Normal cards, plus shiny extras. Auto: 2, or 3 with double throws' },
   { k: 'tdmg', grp: 'The Devil', label: 'Team damage on the Devil', pre: '×', vals: [0, 1, 2, 3, 5, 8, 10, 15, 20, 30, 40, 50], def: 0, hint: 'Auto: ×5 to ×30, more with fewer players' },
@@ -927,8 +930,8 @@ const DV_BOARD_MS = 10000, DV_INTRO_MS = 7600;        // the results show for 10
 const holyFor = team => clamp(Math.round(60 / Math.max(1, team)), 5, 30);    // ×damage on the team's hits against the Devil
 const OBJ_MULT = 5;                                                          // ×damage on the team's hits against pillars and cages
 /* The Devil's HP: the "Devil HP" setting, or on Auto it grows with the table settings that make the team stronger:
-   +800 per % shiny chance, +200 per karma per clash. Capped at 99999, the most a synced HP value can carry. */
-const DEVIL_HP_PER_SHINY = 800, DEVIL_HP_PER_KARMA = 200;
+   +300 per % shiny chance, +200 per karma per clash. Capped at 99999, the most a synced HP value can carry. */
+const DEVIL_HP_PER_SHINY = 300, DEVIL_HP_PER_KARMA = 200;
 const devilHpFor = (c = CFG) => Math.min(99999, c.dhp || DEVIL_HP + DEVIL_HP_PER_SHINY * c.shiny + DEVIL_HP_PER_KARMA * c.karma);
 const devilMultFor = team => CFG.ddmg * (1 + team / 8);                      // ×damage on the Devil's cards (rounded per hit), more against a bigger team
 const devilThrows = dbl => CFG.dthrow || (dbl ? 3 : 2);                       // normal cards the Devil throws each clash
@@ -1122,6 +1125,7 @@ function decode(s) {
   const now = nowMs();
   s.pl = (s.P || []).map(a => ({ hp: a[0], sh: a[1], ro: a[2], rg: a[3], su: a[4], bl: a[5], bn: a[6], cu: a[7], mr: a[8], cm: a[9], st: a[10], ab: a[11], al: a[12], pk: a[13], sk: a[14], an: a.slice(15, 25), boost: a[25] || 0, bt: a[26] || 0, ra: a[27] || 0, wt: a[28] == null ? -1 : a[28], rvl: a[29] || 0, sp: a[30] || 0, vu: a[31] || 0, shown: a[32] || 0, ns: a[33] || 0, voted: a[34] || 0, km: a[35] || 0, gf: a[36] || 0, sees: a[37] || 0, ro2: a[38] == null ? -1 : a[38], pil: a[39] || 0, cg: a[40] || 0 }));
   s.phaseEnd = now + (s.tl || 0);
+  s.lockEnd = s.lk ? now + s.lk : 0;     // everyone's locked in: the cards fly at lockEnd, before phaseEnd
   return s;
 }
 const meP = () => (V && mySeat >= 0 && V.pl && V.pl[mySeat]) || null;
@@ -2872,16 +2876,20 @@ function renderPanel() {
     const need = aliveIdx().filter(i => !V.pl[i].sk && !(V.pl[i].cg > 0)), locked = need.filter(i => V.pl[i].pk).length;
     const mini = V.mini >= 0 ? MINI[V.mini] : null, curse = dvOn() && V.dvc >= 0 ? DEVIL_EV[V.dvc] : null;
     const hell = dvOn() ? (curse ? ` · ${curse.icon} ${curse.name}` : '') + (V.hf > 0 && V.dvc !== DV_HELL ? ' · 🔥 Cards burnt' : '') + (V.fb > 0 && V.dvc !== DV_FLASH ? ' · 💥 Flashbang' : '') + (V.de > 0 && V.dvc !== DV_EYES ? " · 👁️ Devil's Eyes" : '') : '';
-    text = (myFlashed() ? 'Your hand is hidden' : `${locked} of ${need.length} locked in`) + (V.dbl ? ' · Double damage this round' : '') + (mini ? ` · 🌀 ${mini.name}: ${mini.desc}` : '') + hell;
-    timer = { end: V.phaseEnd, total: PICK_MS };
+    text = (myFlashed() ? 'Your hand is hidden' : V.lk ? "Everyone's locked in!" : `${locked} of ${need.length} locked in`) + (V.dbl ? ' · Double damage this round' : '') + (mini ? ` · 🌀 ${mini.name}: ${mini.desc}` : '') + hell;
+    timer = { end: V.phaseEnd, total: PICK_MS, fast: V.lk ? V.lockEnd : 0 };
   } else { eyebrow = 'Clash!'; tone = 'bad'; title = V.ph === 'over' ? 'The final clash' : 'Cards are flying'; }
   if (p && !p.al && seated() && p.bt && V.ph !== 'over') text = outHint(p);
-  const key = [V.id, V.ph, V.r, V.cl, title, text, feedVer].join('|');
+  const key = [V.id, V.ph, V.r, V.cl, title, text, feedVer, V.ph === 'pick' && V.lk ? V.lq : 0].join('|');
   if (key === panelKey) return;
   const fresh = !panelKey.startsWith(`${V.id}|${V.ph}|${V.r}|${V.cl}|`);
   panelKey = key;
   let timerHTML = '';
-  if (timer) { const left = Math.max(0, timer.end - now); timerHTML = `<div class="p-timer"><i style="animation-duration:${left}ms;--from:${(left / timer.total).toFixed(3)}"></i></div>`; }
+  if (timer) {
+    // Normally the bar drains with the pick clock. Once everyone's locked in, it drains from where it is to empty by the time the cards fly.
+    const left = Math.max(0, timer.end - now), run = timer.fast ? Math.max(0, Math.min(left, timer.fast - now)) : left;
+    timerHTML = `<div class="p-timer${timer.fast ? ' fast' : ''}"><i style="animation-duration:${run}ms;--from:${clamp(left / timer.total, 0, 1).toFixed(3)}"></i></div>`;
+  }
   panel.innerHTML = `<span class="p-grip" title="Drag to move. Double-click to reset.">⠿</span><span class="p-eyebrow ${tone}">${esc(eyebrow)}</span><h2 class="p-title">${esc(title)}</h2>${text ? `<p class="p-text">${esc(text)}</p>` : ''}${timerHTML}${feed.length && V.ph !== 'ready' ? `<div class="feed">${feed.join('')}</div>` : ''}`;
   panel.classList.remove('hidden');
   if (fresh) { panel.classList.remove('pop'); void panel.offsetWidth; panel.classList.add('pop'); }
@@ -3111,9 +3119,12 @@ function hpublish() {
   st.v++;
   if (st.ph === 'lobby') { st.n = Math.max(MIN_P, st.seats.length); st.fn = st.seats.length; st.mx = maxHpFor(st.n); st.P = []; st.h = []; }
   else {
-    st.P = HS.P.map((p, i) => [p.hp, p.sh, p.ro, p.rg, p.su, p.blNow ? 1 : 0, p.burns.reduce((s, b) => s + b[0], 0), p.cu, p.mr, p.cmNow, p.stone, p.ab, p.al, (HS.picks[i] || []).length ? 1 : 0, p.skip ? 1 : 0, ...p.an, p.boost, p.bt, p.reviveAt, p.wt, p.rvl, p.sp, p.vu, p.shown, p.ns, p.vote >= 0 ? 1 : 0, p.km, p.gf, p.sees, p.ro2 == null ? -1 : p.ro2, p.pil || 0, p.cg || 0]);
+    st.P = HS.P.map((p, i) => [p.hp, p.sh, p.ro, p.rg, p.su, p.blNow ? 1 : 0, p.burns.reduce((s, b) => s + b[0], 0), p.cu, p.mr, p.cmNow, p.stone, p.ab, p.al, st.ph === 'pick' && pickedEnough(i) ? 1 : 0,p.skip ? 1 : 0, ...p.an, p.boost, p.bt, p.reviveAt, p.wt, p.rvl, p.sp, p.vu, p.shown, p.ns, p.vote >= 0 ? 1 : 0, p.km, p.gf, p.sees, p.ro2 == null ? -1 : p.ro2, p.pil || 0, p.cg || 0]);
     st.h = HS.P.map(p => p.h.slice());
     st.tl = Math.max(0, Math.round(HS.phaseEnd - now));
+    // Everyone's locked in: how long until the cards fly (0 when not), and which lock-in this is.
+    st.lk = st.ph === 'pick' && CFG.early && HS.lockedAt ? Math.max(1, Math.min(st.tl, Math.round(HS.lockedAt + LOCK_MS - now))) : 0;
+    st.lq = HS.lockSeq || 0;
   }
   HS.lastPub = now;
   const snap = JSON.parse(JSON.stringify(st));
@@ -3211,15 +3222,17 @@ function hostTick() {
   }
   const need = hAlive().filter(i => canThrow(i) && HS.P[i].h.length);
   const all = need.every(pickedEnough);
-  if (all && !HS.lockedAt) HS.lockedAt = now;
-  if (!all) HS.lockedAt = 0;
-  // Once everyone is locked in, wait a moment so players can still stack shiny extras.
-  if (now >= HS.phaseEnd || (HS.lockedAt && now - HS.lockedAt > 1500)) { resolveClash(now); return; }
+  // Publish when everyone locks in (or someone takes a card back), so every page drains its timer bar to the real end.
+  if (all && !HS.lockedAt) { HS.lockedAt = now; HS.lockSeq = (HS.lockSeq || 0) + 1; if (CFG.early) hpublish(); }
+  if (!all && HS.lockedAt) { HS.lockedAt = 0; if (CFG.early) hpublish(); }
+  // Once everyone is locked in, wait a moment so players can still stack shiny extras (unless picks always use the full time).
+  if (now >= HS.phaseEnd || (CFG.early && HS.lockedAt && now - HS.lockedAt > LOCK_MS)) { resolveClash(now); return; }
   if (now - HS.lastPub > 1000) hpublish();
 }
 /* Done picking: with double throws, a player is done once they've thrown 2 normal cards (or every normal card they have). */
 function pickedEnough(i) {
   const pk = HS.picks[i] || [], p = HS.P[i], sd = HS.st.sd;
+  if (HS.st.seats[i].b && HS.botAt[i] === Infinity) return true;     // a bot has made its whole pick (it never adds more later)
   if (!pk.length) return false;
   const max = hNormMax(i);
   if (max < 2 || p.blNow || isBoss(i)) return true;
@@ -4091,7 +4104,7 @@ function cleanState(g) {
     if (g.cx && typeof g.cx === 'object' && Array.isArray(g.cx.ev)) cx = { i: clampInt(g.cx.i, 0, 1e9), ev: g.cx.ev.slice(0, 60).map(e => cleanEv(e, si)).filter(Boolean) };
     const sc = Array.from({ length: ns }, (_, i) => (Array.isArray(g.sc) && Array.isArray(g.sc[i]) ? [clampInt(g.sc[i][0], 0, 1e6), clampInt(g.sc[i][1], 0, 99)] : [0, 0]));
     return { id: String(g.id || '').slice(0, 40), sd: clampInt(g.sd, 0, 2147483647), n, df: DIFF[g.df] ? g.df : 'normal', ph: g.ph, r: clampInt(g.r, 0, 9999),
-      cl: clampInt(g.cl, 0, 10), tl: clampInt(g.tl, 0, 600000), ev: clampInt(g.ev, -1, EVENTS.length - 1), dbl: g.dbl ? 1 : 0, fin: clampInt(g.fin, 0, 99), vw: seatList(g.vw), dm: clampInt(g.dm, 0, 2), cfg: cleanCfg(g.cfg), fn: clampInt(g.fn, 0, MAX_P), mini: clampInt(g.mini, -1, MINI.length - 1), hunt: si(g.hunt) ? g.hunt : -1, bm: clampInt(g.bm, 1, 9999), xe: clampInt(g.xe, 0, MAX_P), mx: clampInt(g.mx, 1, 1000),
+      cl: clampInt(g.cl, 0, 10), tl: clampInt(g.tl, 0, 600000), lk: clampInt(g.lk, 0, 600000), lq: clampInt(g.lq, 0, 1e9),ev: clampInt(g.ev, -1, EVENTS.length - 1), dbl: g.dbl ? 1 : 0, fin: clampInt(g.fin, 0, 99), vw: seatList(g.vw), dm: clampInt(g.dm, 0, 2), cfg: cleanCfg(g.cfg), fn: clampInt(g.fn, 0, MAX_P), mini: clampInt(g.mini, -1, MINI.length - 1), hunt: si(g.hunt) ? g.hunt : -1, bm: clampInt(g.bm, 1, 9999), xe: clampInt(g.xe, 0, MAX_P), mx: clampInt(g.mx, 1, 1000),
       dv: si(g.dv) ? g.dv : -1, dvp: si(g.dvp) ? g.dvp : -1, dvx: g.dvx ? 1 : 0, dvh: g.dvh == null ? DEVIL_HP : clampInt(g.dvh, 1, 99999), hm: clampInt(g.hm, 1, 99), hf: clampInt(g.hf, 0, 99), fb: clampInt(g.fb, 0, 99), de: clampInt(g.de, 0, 99),
       dvc: clampInt(g.dvc, -1, DEVIL_EV.length - 1), dcd: DEVIL_EV.map((_, k) => clampInt(Array.isArray(g.dcd) ? g.dcd[k] : 0, 0, 99)),
       seats, P, h, cx, wn: seatList(g.wn), ko: seatList(g.ko), sc };
