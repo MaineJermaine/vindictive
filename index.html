@@ -705,8 +705,8 @@ button:focus-visible, input:focus-visible{outline:3px solid var(--gold); outline
     <p class="rules-p">Knocked-out players are <b>ghosts</b>. Every clash, each ghost can <b>gift one shiny card</b> to any player still alive, and earns <b>10 karma</b>. A ghost watching someone (their <b>watchee</b>) can, up to 3 times, show the watchee another player's cards. Only the watchee sees them, for that clash. A player who comes back from a bet keeps the old reveal instead: it shows the watchee's cards to everyone for a clash. Moves made between picks happen when the next pick starts.</p>
     <ul class="rule-list" id="rulesShop"></ul>
     <p class="section-label">The Devil</p>
-    <p class="rules-p">A ghost with 750 karma can <b>Become the Devil</b> (one deal per fight). If they don't finish 1st, the results show for 10 seconds, then the Devil tears them in half and everyone comes back: the buyer as <b>the Devil</b> with 10000 HP, and everyone else with 50% more HP than they started with.</p>
-    <p class="rules-p">Everyone else is one team. You can only throw cards and use abilities on the Devil (cards can also break a teammate's cage). Your hits on the Devil deal <b>holy damage</b>: ×5 to ×30, more with fewer players. Hits on pillars and cages deal ×5. The Devil throws 2 normal cards a clash (3 with double throws) plus shiny extras, its cards hit harder against a bigger team, it shrugs off stuns and blindness (a Wizard's Stun still works), and it casts one curse a clash. Beat the Devil and the whole team wins, including players it knocked out. If everyone else falls, the Devil wins. There are no showdowns, bets or chaos twists in the Devil fight.</p>
+    <p class="rules-p">A ghost with 750 karma can <b>Become the Devil</b> (one deal per fight). If they don't finish 1st, the results show for 10 seconds, then the Devil tears them in half and everyone comes back: the buyer as <b>the Devil</b> with 10000 HP, plus 800 for every % of shiny card chance and 200 for every point of karma per clash (21600 with the default settings), and everyone else with 50% more HP than they started with.</p>
+    <p class="rules-p">Everyone else is one team. You can only throw cards and use abilities on the Devil (cards can also break a teammate's cage). Your hits on the Devil deal <b>holy damage</b>: ×5 to ×30, more with fewer players. Hits on pillars and cages deal ×5. The Devil throws 2 normal cards a clash (3 with double throws) plus shiny extras, its cards deal ×5 damage (more against a bigger team), it shrugs off stuns and blindness (a Wizard's Stun still works), and it casts one curse a clash. Beat the Devil and the whole team wins, including players it knocked out. If everyone else falls, the Devil wins. There are no showdowns, bets or chaos twists in the Devil fight.</p>
     <ul class="rule-list" id="rulesDevil"></ul>
     <p class="section-label">Chaos at small tables</p>
     <p class="rules-p">Small fights get extra chaos. Each twist below can be set to Off, <b>Small tables</b> (on when the fight starts with the set number of players or fewer, 6 by default) or Always, under <b>Game settings</b>.</p>
@@ -900,7 +900,7 @@ const SHOP = [
   { name: 'Butterfingers', icon: '🧈', cost: 20, tg: 1, grp: 'troll', desc: 'A player drops 2 random cards.' },
   { name: 'Boo!', icon: '👻', cost: 5, tg: 1, grp: 'troll', desc: 'Spook a player. No real effect.' },
   { name: 'Second Wind', icon: '💖', cost: 250, tg: 0, grp: 'self', desc: 'Come back to life with 30 HP, 5 cards and a random role.' },
-  { name: 'Become the Devil', icon: '😈', cost: 750, tg: 0, grp: 'self', desc: "Sell your soul. If you don't finish 1st, you rise as the Devil with 10000 HP and everyone else fights you together." },
+  { name: 'Become the Devil', icon: '😈', cost: 750, tg: 0, grp: 'self', desc: "Sell your soul. If you don't finish 1st, you rise as the Devil with 10000+ HP (more with higher shiny chance and karma) and everyone else fights you together." },
 ];
 /* The Devil: a ghost who sold their soul and didn't finish 1st comes back once the results have shown, with 10000 HP.
    Everyone else comes back too, as one team against the Devil. The numbers below balance that fight. */
@@ -908,7 +908,12 @@ const DEVIL_HP = 10000, DEVIL_HAND = 10, DEVIL_HAND_MAX = 12, PILLAR_HP = 50, CA
 const DV_BOARD_MS = 10000, DV_INTRO_MS = 7600;        // the results show for 10 seconds, then the Devil climbs out
 const holyFor = team => clamp(Math.round(60 / Math.max(1, team)), 5, 30);    // ×damage on the team's hits against the Devil
 const OBJ_MULT = 5;                                                          // ×damage on the team's hits against pillars and cages
-const devilMultFor = team => 1 + team / 8;                                   // ×damage on the Devil's cards (rounded per hit), more against a bigger team
+/* The Devil's HP grows with the table settings that make the team stronger: +800 per % shiny chance, +200 per karma per clash.
+   Capped at 99999, the most a synced HP value can carry. */
+const DEVIL_HP_PER_SHINY = 800, DEVIL_HP_PER_KARMA = 200;
+const devilHpFor = () => Math.min(99999, DEVIL_HP + DEVIL_HP_PER_SHINY * CFG.shiny + DEVIL_HP_PER_KARMA * CFG.karma);
+const DEVIL_DMG = 5;                                                         // base ×damage on every one of the Devil's cards
+const devilMultFor = team => DEVIL_DMG * (1 + team / 8);                     // ×damage on the Devil's cards (rounded per hit), more against a bigger team
 const devilThrows = dbl => (dbl ? 3 : 2);                                     // normal cards the Devil throws each clash
 const DV_HELL = 0, DV_SWITCH = 1, DV_FLASH = 2, DV_EYES = 3, DV_PILLAR = 4, DV_CAGE = 5, DV_RAIN = 6, DV_DRAIN = 7, DV_PUPPET = 8, DV_WRATH = 9;
 const DEVIL_EV = [
@@ -3912,26 +3917,26 @@ function devilStrike(k, ev, aliveStart) {
 }
 /* While a pact is due, the game sits on its results, then the Devil's entrance, before the Devil fight starts. */
 function devilWait(now, ev) { if (HS.st.dvx) HS.phaseEnd = now + Math.max(1500, batchPlan(ev).end + 900) + DV_BOARD_MS + DV_INTRO_MS; }
-/* The Devil rises: everyone comes back, the buyer as the Devil with 10000 HP, the rest as one team with 50% more HP. */
+/* The Devil rises: everyone comes back, the buyer as the Devil (devilHpFor), the rest as one team with 50% more HP. */
 function startDevil(now) {
   const st = HS.st, P = HS.P, dv = st.dvp;
   st.dvx = 0;
   if (!P[dv]) { clearInterval(HS.tick); HS.tick = 0; hpublish(); return; }
   const team = P.map((_, i) => i).filter(i => i !== dv && !isBoss(i));
   st.dv = dv; st.fin = 0; st.dm = 0; st.vw = []; st.wn = []; st.ko = []; st.xe = 0; st.ev = -1; st.dbl = 0; st.mini = -1; st.hunt = -1; st.cl = 0;
-  st.mx = Math.round(maxHpFor(st.fn) * 1.5); st.dvh = DEVIL_HP; st.hm = holyFor(team.length);
+  st.mx = Math.round(maxHpFor(st.fn) * 1.5); st.dvh = devilHpFor(); st.hm = holyFor(team.length);
   st.hf = 0; st.fb = 0; st.de = 0; st.dvc = -1; st.dcd = DEVIL_EV.map(() => 0);
   HS.dvq = -1; HS.dvPup = 0; HS.dvWr = 0; HS.dvD = devilMultFor(team.length); HS.xev = []; HS.gq = []; HS.bossBack = Infinity;
   P.forEach((p, i) => {
     if (isBoss(i)) { Object.assign(p, { al: 0, hp: 0, h: [], sh: 0, burns: [], cu: 0, boost: 0, mr: 0, rg: 0 }); return; }
-    Object.assign(p, { al: 1, hp: i === dv ? DEVIL_HP : st.mx, sh: 0, an: Array(10).fill(0), burns: [], cu: 0, su: 0, bl: 0, blNow: false, skip: false, boost: 0, mr: 0, mrs: false, rg: 0, stone: 0,
+    Object.assign(p, { al: 1, hp: i === dv ? st.dvh : st.mx, sh: 0, an: Array(10).fill(0), burns: [], cu: 0, su: 0, bl: 0, blNow: false, skip: false, boost: 0, mr: 0, mrs: false, rg: 0, stone: 0,
       cmNext: 0, cmNow: 0, bt: 0, bet: -1, reviveAt: 0, lastBy: -1, wt: -1, ns: 1, vote: -1, vu: 0, shown: 0, sees: 0, gf: 0, sp: 1, rvl: 0, pil: 0, cg: 0, ab: 0, h: [] });
   });
   P.forEach((p, i) => { if (!isBoss(i)) drawTo(p, i === dv ? DEVIL_HAND : HAND); });
   assignRoles();
   HS.picks = []; HS.abil = []; HS.lockedAt = 0;
   st.ph = 'ready';
-  setBatch([{ k: 'DS', s: dv, t: team, hp: DEVIL_HP, n: st.mx, a: st.hm }]);
+  setBatch([{ k: 'DS', s: dv, t: team, hp: st.dvh, n: st.mx, a: st.hm }]);
   HS.phaseEnd = now + READY_MS + 2600;
   hpublish();
 }
